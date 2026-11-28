@@ -62,39 +62,3 @@
 .wp-block-column.is-style-no-padding {
 	padding: 0; // !important;
 }
-
-/* ==========================================================================
-   COLUMNS: CENTER ON MOBILE OVERRIDE
-   ========================================================================== */
-
-@media only screen and (max-width: #{ (breakpoints.$break-large - 1) }) {
-
-	/* Center on mobile & tablet stack */
-	.wp-block-columns.is-style-center-on-mobile {
-		row-gap: var(--wp--preset--spacing--20); //var(--wp--preset--spacing--30);
-
-		// 1. Override all text nodes, blockquotes, cite tags, & WP alignment classes
-		&,
-		*,
-		cite {
-			text-align: center !important;
-		}
-
-		// 2. Center block-level media & containers (Figures, Images, Blockquotes)
-		:is(figure, img, video, .wp-block-image, blockquote) {
-			margin-left: auto !important;
-			margin-right: auto !important;
-		}
-
-		// 3. Center flex layout groups (Buttons, Social Links, Navigation Rows)
-		:is(.is-layout-flex, .wp-block-buttons, .wp-block-social-links, .wp-block-navigation, .wp-block-navigation__container) {
-			justify-content: center !important;
-			--navigation-layout-justify: center;
-		}
-
-		.wp-block-navigation-item {
-			justify-content: center !important;
-			text-align: center !important;
-		}
-	}
-}

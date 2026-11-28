@@ -658,9 +658,6 @@ img.size-cropped-slim,
 /* Overrides flat-blocks default opacity to prevent linked images 
    from dimming mid-flight during kinetic scale/zoom transforms */
 .wp-block-image a:hover, .wp-block-image a:focus-visible, .wp-block-image a:active,
-figure > a:hover,
-figure > a:focus-visible,
-figure > a:active,
 .wp-block-post-featured-image a:hover,
 .wp-block-post-featured-image a:focus-visible,
 .wp-block-post-featured-image a:active,
@@ -899,7 +896,7 @@ figure > a:active,
 :has(.size-cropped-ultrawide)) .wp-block-cover__image-background {
   animation-name: luminaPanZoomSlimLoop;
   animation-duration: calc(6.2s * var(--wp--custom--animation--motion--duration-factor, 1));
-  transform: translate3d(calc(-1*(-1 * 4.5% * var(--wp--custom--animation--motion--pan-intensity, 1))), calc(-1 * 7.2% * var(--wp--custom--animation--motion--pan-intensity, 1)), 0) scale(calc(1 + max(2 * 7.2% * var(--wp--custom--animation--motion--pan-intensity, 1) + 0.02, (1.18 - 1) * var(--wp--custom--animation--motion--zoom-intensity, 1))));
+  transform: translate3d(calc(-1*(-1 * 4.5% * var(--wp--custom--animation--motion--pan-intensity, 1))), calc(-1 * 7.2% * var(--wp--custom--animation--motion--pan-intensity, 1)), 0) scale(calc(1 + max(2 * 0.072 * var(--wp--custom--animation--motion--pan-intensity, 1) + 0.02, (1.18 - 1) * var(--wp--custom--animation--motion--zoom-intensity, 1))));
 }
 
 /* ==========================================================================
@@ -1200,7 +1197,13 @@ ol.is-style-list-dividers,
 }
 @media (max-width: 768px) {
   .wp-block-heading a {
-    transition: background-size 0s 10s;
+    transition: background-size 0s 1s;
+  }
+}
+@media (forced-colors: active) {
+  .wp-block-heading a {
+    text-decoration: underline !important;
+    background-image: none;
   }
 }
 .wp-block-heading a:hover, .wp-block-heading a:focus-visible, .wp-block-heading a:active {
@@ -1227,7 +1230,13 @@ ol.is-style-list-dividers,
 }
 @media (max-width: 768px) {
   .wp-block-site-title a {
-    transition: background-size 0s 10s;
+    transition: background-size 0s 1s;
+  }
+}
+@media (forced-colors: active) {
+  .wp-block-site-title a {
+    text-decoration: underline !important;
+    background-image: none;
   }
 }
 .wp-block-site-title a:hover, .wp-block-site-title a:focus-visible, .wp-block-site-title a:active {
@@ -1254,7 +1263,13 @@ ol.is-style-list-dividers,
 }
 @media (max-width: 768px) {
   .wp-block-post-title a {
-    transition: background-size 0s 10s;
+    transition: background-size 0s 1s;
+  }
+}
+@media (forced-colors: active) {
+  .wp-block-post-title a {
+    text-decoration: underline !important;
+    background-image: none;
   }
 }
 .wp-block-post-title a:hover, .wp-block-post-title a:focus-visible, .wp-block-post-title a:active {
@@ -1281,7 +1296,13 @@ ol.is-style-list-dividers,
 }
 @media (max-width: 768px) {
   .wp-block-latest-posts.is-grid .wp-block-latest-posts__post-title {
-    transition: background-size 0s 10s;
+    transition: background-size 0s 1s;
+  }
+}
+@media (forced-colors: active) {
+  .wp-block-latest-posts.is-grid .wp-block-latest-posts__post-title {
+    text-decoration: underline !important;
+    background-image: none;
   }
 }
 .wp-block-latest-posts.is-grid .wp-block-latest-posts__post-title:hover, .wp-block-latest-posts.is-grid .wp-block-latest-posts__post-title:focus-visible, .wp-block-latest-posts.is-grid .wp-block-latest-posts__post-title:active {

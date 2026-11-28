@@ -189,9 +189,14 @@ $link-color: var(--wp--custom--color--heading--separator, var(--wp--preset--colo
         
         // Mobile Override Block
         @media (max-width: 768px) {
-            // EXIT PHASE: When the finger lifts, hold the line at 100% for 10 seconds 
+            // EXIT PHASE: Hold the line briefly while the linked page begins loading.
             // before letting it snap back. This blocks the ugly mid-way freeze loop.
-            transition: background-size 0s 10s;
+            transition: background-size 0s 1s;
+        }
+
+        @media (forced-colors: active) {
+            text-decoration: underline !important;
+            background-image: none;
         }
 
         &:hover,

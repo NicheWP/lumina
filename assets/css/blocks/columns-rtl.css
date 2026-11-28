@@ -46,30 +46,3 @@
 .wp-block-column.is-style-no-padding {
   padding: 0;
 }
-
-/* ==========================================================================
-   COLUMNS: CENTER ON MOBILE OVERRIDE
-   ========================================================================== */
-@media only screen and (max-width: 959px) {
-  /* Center on mobile & tablet stack */
-  .wp-block-columns.is-style-center-on-mobile {
-    row-gap: var(--wp--preset--spacing--20);
-  }
-  .wp-block-columns.is-style-center-on-mobile,
-  .wp-block-columns.is-style-center-on-mobile *,
-  .wp-block-columns.is-style-center-on-mobile cite {
-    text-align: center !important;
-  }
-  .wp-block-columns.is-style-center-on-mobile :is(figure, img, video, .wp-block-image, blockquote) {
-    margin-right: auto !important;
-    margin-left: auto !important;
-  }
-  .wp-block-columns.is-style-center-on-mobile :is(.is-layout-flex, .wp-block-buttons, .wp-block-social-links, .wp-block-navigation, .wp-block-navigation__container) {
-    justify-content: center !important;
-    --navigation-layout-justify: center;
-  }
-  .wp-block-columns.is-style-center-on-mobile .wp-block-navigation-item {
-    justify-content: center !important;
-    text-align: center !important;
-  }
-}

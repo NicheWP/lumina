@@ -5,7 +5,7 @@
 /* Overrides flat-blocks default opacity to prevent linked images 
    from dimming mid-flight during kinetic scale/zoom transforms */
 .wp-block-image a,
-figure > a,
+// figure > a,
 .wp-block-post-featured-image a,
 .wp-block-latest-posts__featured-image a,
 .wp-block-media-text__media a {
