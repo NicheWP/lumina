@@ -1,14 +1,12 @@
 /*-----------------------------------------------------------------------------
 # Post Terms:
 -----------------------------------------------------------------------------*/
-@use "../mixins/icons" as icons;;
-
+@use "../mixins/icons" as icons;
 @include icons.svg-icon(
 	$class: 'wp-block-post-terms.taxonomy-category',
 	$icon: 'category',
 	$location: 'before'
 );
-
 @include icons.svg-icon(
 	$class: 'wp-block-post-terms.taxonomy-post_tag',
 	$icon: 'tag',
