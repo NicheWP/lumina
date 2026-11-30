@@ -222,14 +222,10 @@ $gradient-surfaces: (
 	'red': 'red'
 ) !default;
 
-/// Lighten brightness filter metric applied to link hover and focus states.
-///
-/// @group Colors Configuration
-/// @type String
+// Lighten brightness filter metric applied to link hover and focus states.
+/// @ignore
 // $filter-link-lighten: var(--wp--custom--color--highlight-alt--lighten, saturate(0.35) brightness(2.75)) !default;
 
-/// Darken brightness filter metric applied to link hover and focus states.
-///
-/// @group Colors Configuration
-/// @type String
+// Darken brightness filter metric applied to link hover and focus states.
+/// @ignore
 // $filter-link-darken:  var(--wp--custom--color--highlight--darken, brightness(0.40) saturate(1.15)) !default;

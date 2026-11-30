@@ -29,10 +29,18 @@ $image-border-padding: 0px;
 		
 			&:has(figcaption)::before,
 			& figcaption {
-				bottom: calc(1px + $image-border-padding); 
-				left: calc(1px + $image-border-padding);
-				padding: calc(1px + $image-border-padding) 0;
-				width: calc(100% - 2 * (1px + $image-border-padding));
+
+				@if "#{$image-border-padding}" != "0" and "#{$image-border-padding}" != "0px" {
+					bottom: calc(1px + #{$image-border-padding});
+					left: calc(1px + #{$image-border-padding});
+					padding: calc(1px + #{$image-border-padding}) 0;
+					width: calc(100% - 2 * (1px + #{$image-border-padding}));
+				} @else {
+					bottom: 1px;
+					left: 1px;
+					padding: 1px 0;
+					width: calc(100% - 2px);
+				}
 				border-bottom-left-radius: var(--wp--custom--border--radius, var(--wp--preset--border-radius--lg));
 				border-bottom-right-radius: var(--wp--custom--border--radius, var(--wp--preset--border-radius--lg));
 			}

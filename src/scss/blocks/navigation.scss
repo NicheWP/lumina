@@ -9,7 +9,6 @@
 ==============================================================================*/
 
 // Shared link target selector covering standard links, buttons, and page-list links
-// $nav-link-targets: ":is(a, button, .wp-block-navigation-item__content, .wp-block-pages-list__item__link)";
 $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list__item__link)";
 
 /*-----------------------------------------------------------------------------
@@ -27,16 +26,12 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 
 	.wp-block-navigation__responsive-container:not(.is-menu-open) :is(.wp-block-navigation__submenu-container, .wp-block-pages-list__submenu-container) {
 		border: 1px solid var(--wp--custom--color--border, color-mix(in srgb, currentColor 15%, transparent));
-// 		border: 1px solid color-mix(in srgb, var(--wp--custom--color--navigation--text, var(--wp--preset--color--almost-black)) 15%, transparent);
 		box-shadow: var(--wp--custom--shadow--dropdown, 0 12px 32px rgba(0, 0, 0, 0.12));
 	}
 }
 
 /* 2. Non-colored Desktop Navigation Wrapper */
 .site-header:not(.has-background):not([class*='is-style-glass']) {
-// .site-header:not([class*='is-style-glass']) .wp-block-navigation {
-// 	background: transparent;
-
 	position: relative;
 	color: var(--wp--custom--color--navigation--text, var(--wp--preset--color--contrast));
 
@@ -63,14 +58,9 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 			transparent
 		);
 		color: var(--wp--custom--color--navigation--text, var(--wp--preset--color--contrast));
-		
 		border: 1px solid var(--wp--custom--color--border, color-mix(in srgb, currentColor 15%, transparent));
-// 		border: 1px solid color-mix(in srgb, var(--wp--custom--color--navigation--text, var(--wp--preset--color--almost-black)) 15%, transparent);
 		box-shadow: var(--wp--custom--shadow--dropdown, 0 12px 32px rgba(0, 0, 0, 0.12));
 		backdrop-filter: var(--wp--custom--color--navigation--blur, none);
-// 		padding: 0 !important;
-// 		border-radius: var(--wp--preset--border-radius--lg, 16px);
-// 		overflow: hidden;
 	}
 
 	// Open Mobile Overlay Drawer
@@ -245,7 +235,6 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 	width: 16px;
 	height: 16px;
 
-// 	@media (min-width: #{breakpoints.$break-small}) and (max-width: #{breakpoints.$break-medium - 1px}) {
 	@media (min-width: #{breakpoints.$break-small}) and (max-width: #{breakpoints.$break-large - 1px}) {
 		margin: 14px;
 	}
@@ -283,44 +272,30 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 	.wp-block-navigation-item,
 	.wp-block-pages-list__item {
 
-		// A. Item Has Background -> Bold on Current & Hover
-// 		&.has-background {
-// 			&.current-menu-item > #{$nav-link-targets} {
-// 				font-weight: var(--wp--custom--typography--font-weight--medium, 400);
-// 			}
-// 			
-// // 			& > #{$nav-link-targets}:hover,
-// // 			&:hover > .wp-block-navigation__submenu-icon {
-// // 				font-weight: var(--wp--custom--typography--font-weight--medium, 400);
-// // 			}		
-// 		}
-		
-		// B. Item Has NO Background -> Apply Accent Highlight Color on Current & Hover
-// 		&:not(.has-background) {
-			&.current-menu-item > #{$nav-link-targets},
-			&.current-menu-ancestor > #{$nav-link-targets} {
+		// Apply Accent Highlight Color on Current & Hover
+		// (Targets inner __label on standard links, or direct <a> on Page List / Home links)
+		&.current-menu-item > #{$nav-link-targets},
+		&.current-menu-ancestor > #{$nav-link-targets} {
 
-				.wp-block-navigation-item__label {
-					color: var(--wp--custom--color--navigation--highlight, var(--wp--preset--color--highlight-alt));
-				}
-			}
-			
-			> #{$nav-link-targets}:hover,
-			> #{$nav-link-targets}:focus-visible {
-// 				color: var(--wp--custom--color--navigation--highlight, var(--wp--preset--color--highlight-alt));
-
-				.wp-block-navigation-item__label {
-					color: var(--wp--custom--color--navigation--highlight, var(--wp--preset--color--highlight-alt));
-// 					opacity: var(--wp--custom--color--link--hover-opacity, 0.75);
-				}
-			}
-
-			&:hover > .wp-block-navigation__submenu-icon,
-			&:has(> :focus-visible) > .wp-block-navigation__submenu-icon {
+			&:is(.wp-block-pages-list__item__link, .wp-block-home-link__content),
+			.wp-block-navigation-item__label {
 				color: var(--wp--custom--color--navigation--highlight, var(--wp--preset--color--highlight-alt));
-// 				opacity: var(--wp--custom--color--link--hover-opacity, 0.75);
 			}
-// 		}
+		}
+
+		> #{$nav-link-targets}:hover,
+		> #{$nav-link-targets}:focus-visible {
+
+			&:is(.wp-block-pages-list__item__link, .wp-block-home-link__content),
+			.wp-block-navigation-item__label {
+				color: var(--wp--custom--color--navigation--highlight, var(--wp--preset--color--highlight-alt));
+			}
+		}
+
+		&:hover > .wp-block-navigation__submenu-icon,
+		&:has(> :focus-visible) > .wp-block-navigation__submenu-icon {
+			color: var(--wp--custom--color--navigation--highlight, var(--wp--preset--color--highlight-alt));
+		}
 	}
 
 	// Submenu Flyout Item Layout (Row targets handle ALL padding flush to card edges)
@@ -336,9 +311,7 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 			> .wp-block-navigation-submenu__toggle {
 				background: transparent;
 				box-shadow: none;
-// 				padding: 0.7em 1.25em; /* Edge-to-edge target padding */
 				display: block;
-// 				width: 100%;
 			}
 		}
 	}
@@ -369,8 +342,6 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 		// Hover state: Label opacity transition ONLY
 		> #{$nav-link-targets}:hover,
 		> #{$nav-link-targets}:focus-visible {
-// 			color: inherit;
-// 			font-weight: inherit;
 
 			.wp-block-navigation-item__label {
 				opacity: var(--wp--custom--color--link--hover-opacity, 0.75);

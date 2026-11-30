@@ -1,4 +1,10 @@
 #!/bin/zsh
+# Title: Build & Maintenance Scripts Catalog Generator
+# Description: Reads documentation headers from CLI utility scripts and generates docs/scripts.html and docs/scripts.md.
+# Parameter: No arguments required; run directly or through npm.
+# Usage:
+#   ./utils/docs-scripts.sh
+#   npm run docs:scripts
 
 # Scope paths to theme root
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -10,7 +16,10 @@ HTML_FILE="${DOCS_DIR}/scripts.html"
 mkdir -p "$DOCS_DIR"
 
 python3 - << 'EOF' "$THEME_ROOT" "$MD_FILE" "$HTML_FILE"
-import os, sys, re
+import html
+import os
+import re
+import sys
 
 theme_root = sys.argv[1]
 md_file = sys.argv[2]
@@ -18,156 +27,76 @@ html_file = sys.argv[3]
 
 utils_dir = os.path.join(theme_root, "utils")
 
-# Comprehensive structured metadata for core Lumina CLI utilities
-script_knowledge_base = {
-    "crop-images.py": {
-        "title": "Image Cropper, Rescaler & EXIF Embedder",
-        "description": "Recursively scans raw images, crops to a configured aspect ratio and positional anchor (center, top, or bottom), resizes using Lanczos resampling, embeds EXIF metadata (Title, Credit, License), and exports WebP files with macOS extended attribute preservation.",
-        "params": [
-            "<code>CROP=center|top|bottom|none</code> — Positional crop anchor strategy (default: center)",
-            "<code>TARGET_W=1600 TARGET_H=900</code> — Output aspect ratio & pixel dimensions",
-            "<code>QUALITY=85</code> — WebP compression quality percentage",
-            "<code>SOURCE_DIR=path</code> — Input directory containing raw stock photos",
-            "<code>OUTPUT_DIR=path</code> — Target destination directory for processed images"
-        ],
-        "usage": """# 1. Default Widescreen Run (1600x900 Center Crop):
-python3 utils/crop-images.py
-
-# 2. Portrait Headshots (1200x1600 Top-Anchored Crop):
-CROP=top TARGET_W=1200 TARGET_H=1600 SOURCE_DIR="./zz_unused/raw-headshots" python3 utils/crop-images.py
-
-# 3. Pass-through Mode (No cropping, EXIF embedding & WebP conversion only):
-CROP=none SOURCE_DIR="./zz_unused/raw-photos" python3 utils/crop-images.py"""
-    },
-
-    "dir-tree.sh": {
-        "title": "Directory Tree Visualizer",
-        "description": "Generates a clean ASCII visual directory tree structure for specified theme folders, ignoring hidden system files and dotfiles.",
-        "params": [
-            "<code>[target_dir]</code> — Optional relative directory path to inspect (defaults to theme root <code>.</code>)"
-        ],
-        "usage": """# Inspect assets directory
-./utils/dir-tree.sh assets/images
-
-# Inspect block patterns directory
-./utils/dir-tree.sh patterns"""
-    },
-
-    "docs-parts.sh": {
-        "title": "Template Parts Documentation Generator",
-        "description": "Parses <code>theme.json</code> templateParts metadata and scans the <code>/parts</code> directory to generate both <code>docs/parts.html</code> and <code>docs/parts.md</code>.",
-        "params": [
-            "No arguments required. Executed directly or via NPM scripts."
-        ],
-        "usage": """./utils/docs-parts.sh
-
-# Or via NPM:
-npm run docs:parts"""
-    },
-
-    "docs-patterns.sh": {
-        "title": "Block Patterns Catalog Generator",
-        "description": "Parses DocBlock metadata headers (Title, Slug, Categories, Description) across all PHP pattern files in <code>/patterns</code> to generate <code>docs/patterns.html</code> and <code>docs/patterns.md</code>.",
-        "params": [
-            "No arguments required. Executed directly or via NPM scripts."
-        ],
-        "usage": """./utils/docs-patterns.sh
-
-# Or via NPM:
-npm run docs:patterns"""
-    },
-
-    "docs-scripts.sh": {
-        "title": "Build & Maintenance Scripts Catalog Generator",
-        "description": "Parses header documentation, parameters, and usage blocks across all CLI utility scripts in <code>/utils</code> to compile <code>docs/scripts.html</code> and <code>docs/scripts.md</code>.",
-        "params": [
-            "No arguments required. Executed directly or via NPM scripts."
-        ],
-        "usage": """./utils/docs-scripts.sh
-
-# Or via NPM:
-npm run docs:scripts"""
-    },
-
-    "docs-templates.sh": {
-        "title": "Page Templates Catalog Generator",
-        "description": "Scans the <code>/templates</code> directory and cross-references <code>theme.json</code> customTemplates metadata to generate <code>docs/templates.html</code> and <code>docs/templates.md</code>.",
-        "params": [
-            "No arguments required. Executed directly or via NPM scripts."
-        ],
-        "usage": """./utils/docs-templates.sh
-
-# Or via NPM:
-npm run docs:templates"""
-    },
-
-    "docs-variables.sh": {
-        "title": "Custom CSS Variables Specification Generator",
-        "description": "Sweeps <code>theme.json</code>, style variation JSON files, SCSS partials, PHP functions, and JS scripts to generate <code>docs/variables.html</code> and <code>docs/variables.md</code> with multi-tier fallback resolution and file reference badges.",
-        "params": [
-            "No arguments required. Executed directly or via NPM scripts."
-        ],
-        "usage": """./utils/docs-variables.sh
-
-# Or via NPM:
-npm run docs:variables"""
-    },
-
-    "docs-theme.sh": {
-        "title": "Theme Design Tokens Reference Generator",
-        "description": "Reads configurable dotted JSON paths from <code>theme.json</code> and color style variations to generate <code>docs/theme.html</code> and <code>docs/theme.md</code>.",
-        "params": [
-            "Edit the JSON_SECTIONS list in the script to include additional JSON paths."
-        ],
-        "usage": """./utils/docs-theme.sh
-
-# Or via NPM:
-npm run docs:theme"""
-    },
-
-    "generate-test-pattern-page.sh": {
-        "title": "Master Test Pattern Generator",
-        "description": "Combines active PHP block pattern calls into a single master test layout (<code>patterns/99-page-all-patterns-TEST.php</code>) for rapid visual auditing in the Site Editor.",
-        "params": [
-            "<code>[subfolder]</code> — Optional pattern subfolder name to restrict test page generation (e.g., <code>01-heroes</code>)"
-        ],
-        "usage": """# 1. Sweep all active pattern directories:
-./utils/generate-test-pattern-page.sh
-
-# 2. Sweep a specific category subfolder:
-./utils/generate-test-pattern-page.sh 01-heroes"""
-    },
-
-    "patterns2php.sh": {
-        "title": "Lumina Theme Pattern Converter",
-        "description": "Converts raw HTML block layouts from <code>/patterns/html</code> (or <code>/parts</code>) into production-ready WordPress PHP pattern files in <code>/patterns/converted</code> with <code>esc_html_e()</code> i18n translation functions, asset URI helpers, and clean Block Types comment manifests.",
-        "params": [
-            "<code>-f</code> or <code>--force</code> — Force overwrite existing PHP pattern files",
-            "<code>[filter_keyword]</code> — Filter conversion to files matching a specific string (e.g., <code>hero</code>)",
-            "<code>[custom_folder]</code> — Target custom relative source directory (e.g., <code>parts</code>)"
-        ],
-        "usage": """# 1. Default Run (Skip existing PHP patterns):
-./utils/patterns2php.sh
-
-# 2. Force Overwrite (-f / --force):
-./utils/patterns2php.sh --force
-
-# 3. Filter by Filename Keyword:
-./utils/patterns2php.sh hero
-
-# 4. Target Custom Directory (e.g., Template Parts) with Force Overwrite:
-./utils/patterns2php.sh parts header -f"""
-    },
-
-    "theme-zip.sh": {
-        "title": "Versioned WordPress Theme ZIP Builder",
-        "description": "Builds production assets and packages the theme runtime files into a version-named installable ZIP, excluding development, demo, and scratch files.",
-        "params": [
-            "No arguments required. Reads the theme version from the <code>Version:</code> header in <code>style.css</code>."
-        ],
-        "usage": """npm run theme-zip"""
+def parse_script_header(path):
+    fields = {
+        "title": "",
+        "description": [],
+        "params": [],
+        "usage": [],
     }
-}
+    active_field = None
+
+    with open(path, encoding="utf-8") as source:
+        for line_number, raw_line in enumerate(source):
+            if line_number > 80:
+                break
+
+            line = raw_line.rstrip("\n")
+            if line.startswith("#!"):
+                continue
+            if not line.startswith("#"):
+                break
+
+            comment = line[1:]
+            if comment.startswith(" "):
+                comment = comment[1:]
+
+            marker = re.match(
+                r"^(Title|Description|Parameter|Usage):\s*(.*)$",
+                comment,
+            )
+            if marker:
+                field, value = marker.groups()
+                key = {
+                    "Title": "title",
+                    "Description": "description",
+                    "Parameter": "params",
+                    "Usage": "usage",
+                }[field]
+
+                active_field = key
+                if key == "params":
+                    fields[key].append(value.strip())
+                elif key == "title":
+                    fields[key] = value.strip()
+                elif key == "description":
+                    fields[key].append(value.strip())
+                elif value.strip():
+                    fields[key].append(value.strip())
+                continue
+
+            if active_field in ("description", "usage"):
+                fields[active_field].append(comment.strip())
+
+            if not comment.strip():
+                active_field = None
+
+    fields["description"] = " ".join(fields["description"]).strip()
+    fields["usage"] = "\n".join(fields["usage"]).strip()
+
+    missing = [
+        key for key in ("title", "description")
+        if not fields[key]
+    ]
+    if not fields["usage"]:
+        missing.append("usage")
+    if missing:
+        raise ValueError(
+            f"{os.path.basename(path)} is missing documentation: "
+            + ", ".join(missing)
+        )
+
+    return fields
 
 script_records = []
 
@@ -184,27 +113,16 @@ if os.path.exists(utils_dir):
         rel_path = f"utils/{filename}"
         stype = "Shell" if ext in ('.sh', '.zsh') else ("Python" if ext == '.py' else "JavaScript")
 
-        # Fallback dynamic parsing if script isn't in static knowledge base
-        if filename in script_knowledge_base:
-            kb = script_knowledge_base[filename]
-            title = kb["title"]
-            description = kb["description"]
-            params = kb["params"]
-            usage = kb["usage"]
-        else:
-            title = filename.replace('-', ' ').replace('.sh', '').replace('.py', '').title()
-            description = f"Build and maintenance utility script for {filename}."
-            params = []
-            usage = f"./utils/{filename}"
+        header = parse_script_header(fpath)
 
         script_records.append({
             "name": filename,
-            "title": title,
+            "title": header["title"],
             "path": rel_path,
             "type": stype,
-            "description": description,
-            "params": params,
-            "usage": usage
+            "description": header["description"],
+            "params": header["params"],
+            "usage": header["usage"],
         })
 
 # Write scripts.md
@@ -287,21 +205,24 @@ for s in script_records:
     
     params_html = ""
     if s['params']:
-        items = "".join([f"<li>{p}</li>" for p in s['params']])
+        items = "".join([f"<li>{html.escape(p)}</li>" for p in s['params']])
         params_html = f'<div class="params-header">Options &amp; Parameters:</div><ul class="params-list">{items}</ul>'
 
-    usage_html = f'<div class="params-header">Usage Examples:</div><pre>{s["usage"]}</pre>'
+    usage_html = (
+        '<div class="params-header">Usage Examples:</div>'
+        f'<pre>{html.escape(s["usage"])}</pre>'
+    )
 
     html_content += f"""				<tr>
-					<td><strong><code>{s['name']}</code></strong></td>
+					<td><strong><code>{html.escape(s['name'])}</code></strong></td>
 					<td><span class="badge {tclass}">{s['type']}</span></td>
 					<td>
-						<div class="script-title">{s['title']}</div>
-						<div class="desc-text">{s['description']}</div>
+						<div class="script-title">{html.escape(s['title'])}</div>
+						<div class="desc-text">{html.escape(s['description'])}</div>
 						{params_html}
 						{usage_html}
 					</td>
-					<td><code>{s['path']}</code></td>
+					<td><code>{html.escape(s['path'])}</code></td>
 				</tr>
 """
 

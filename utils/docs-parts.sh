@@ -1,4 +1,10 @@
 #!/bin/zsh
+# Title: Template Parts Documentation Generator
+# Description: Parses theme.json templateParts metadata and scans the parts directory to generate docs/parts.html and docs/parts.md.
+# Parameter: No arguments required; run directly or through npm.
+# Usage:
+#   ./utils/docs-parts.sh
+#   npm run docs:parts
 
 # Scope paths
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

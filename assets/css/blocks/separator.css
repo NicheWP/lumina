@@ -48,7 +48,7 @@
 .wp-block-separator {
   /* FIX to center separators when user selects alignfull on them */
 }
-.wp-block-separator .wp-block-separator.alignfull {
+.wp-block-separator.alignfull {
   margin-left: auto !important;
   margin-right: auto !important;
 }

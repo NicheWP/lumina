@@ -52,7 +52,7 @@
 
 //* Columns no Gap */
 .wp-block-columns.is-style-no-gap,
-.wp-block-columns.is-style-no-gap .wp-block-column:not(.has-background),
+.wp-block-columns.is-style-no-gap > .wp-block-column:not(.has-background),
 .wp-block-columns.is-style-no-gap.has-background:not(.has-global-padding) {
 	gap: 0 !important;
 	padding: 0 !important;

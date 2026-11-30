@@ -1,4 +1,10 @@
 #!/bin/zsh
+# Title: Page Templates Catalog Generator
+# Description: Scans the templates directory and cross-references theme.json customTemplates metadata to generate docs/templates.html and docs/templates.md.
+# Parameter: No arguments required; run directly or through npm.
+# Usage:
+#   ./utils/docs-templates.sh
+#   npm run docs:templates
 
 # Scope paths
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

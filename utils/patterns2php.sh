@@ -1,4 +1,14 @@
 #!/bin/zsh
+# Title: Lumina Theme Pattern Converter
+# Description: Converts HTML block layouts into production-ready WordPress PHP patterns with translation helpers, asset URI helpers, and block comment manifests.
+# Parameter: -f or --force - Overwrite existing converted PHP pattern files.
+# Parameter: [filter_keyword] - Convert only filenames containing a keyword such as hero.
+# Parameter: [custom_folder] - Use a custom relative source directory such as parts.
+# Usage:
+#   ./utils/patterns2php.sh
+#   ./utils/patterns2php.sh --force
+#   ./utils/patterns2php.sh hero
+#   ./utils/patterns2php.sh parts header -f
 
 # ==============================================================================
 # Lumina Theme Pattern Converter (patterns2php.sh)

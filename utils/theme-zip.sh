@@ -1,4 +1,10 @@
 #!/bin/sh
+# Title: Versioned WordPress Theme ZIP Builder
+# Description: Packages the theme runtime files into a version-named installable ZIP while excluding development and scratch files.
+# Parameter: No arguments required; reads the Version header from style.css.
+# Usage:
+#   npm run theme-zip
+
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)

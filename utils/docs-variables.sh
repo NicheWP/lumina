@@ -1,4 +1,10 @@
 #!/bin/zsh
+# Title: Custom CSS Variables Specification Generator
+# Description: Scans theme.json, style variations, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/variables.html and docs/variables.md.
+# Parameter: No arguments required; run directly or through npm.
+# Usage:
+#   ./utils/docs-variables.sh
+#   npm run docs:variables
 
 # Scope paths
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

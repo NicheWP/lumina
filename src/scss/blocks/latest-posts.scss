@@ -33,12 +33,12 @@
 	margin-bottom: 0;
 }
 
-/* Override horizontal padding on mobile (600px) */
-@media only screen and (max-width: #{ (breakpoints.$break-small) }) {
-	
+/* Override horizontal padding on mobile (< 600px) */
+@media only screen and (max-width: #{ (breakpoints.$break-small - 1) }) {
+
 	.wp-block-latest-posts.is-grid li {
-        margin-right: 0;
-    }
+		margin-right: 0;
+	}
 }
 
 /*-----------------------------------------------------------------------------

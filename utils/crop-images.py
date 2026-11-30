@@ -1,4 +1,16 @@
 #!/usr/bin/env python3
+# Title: Image Cropper, Rescaler & EXIF Embedder
+# Description: Recursively crops and resizes source images, embeds EXIF metadata, preserves macOS extended attributes, and exports WebP files.
+# Parameter: CROP=center|top|bottom|none - Positional crop anchor strategy (default: center).
+# Parameter: TARGET_W=1600 TARGET_H=900 - Output pixel dimensions and aspect ratio.
+# Parameter: QUALITY=85 - WebP compression quality percentage.
+# Parameter: SOURCE_DIR=path - Input directory containing source images.
+# Parameter: OUTPUT_DIR=path - Destination directory for processed images.
+# Usage:
+#   python3 utils/crop-images.py
+#   CROP=top TARGET_W=1200 TARGET_H=1600 SOURCE_DIR="./zz_unused/raw-headshots" python3 utils/crop-images.py
+#   CROP=none SOURCE_DIR="./zz_unused/raw-photos" python3 utils/crop-images.py
+
 """
 ==============================================================================
 IMAGE CENTER/POSITIONAL CROPPER, RESCALER & EXIF METADATA EMBEDDER

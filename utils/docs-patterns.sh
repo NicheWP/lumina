@@ -1,4 +1,10 @@
 #!/bin/zsh
+# Title: Block Patterns Catalog Generator
+# Description: Parses DocBlock metadata across PHP pattern files and generates docs/patterns.html and docs/patterns.md.
+# Parameter: No arguments required; run directly or through npm.
+# Usage:
+#   ./utils/docs-patterns.sh
+#   npm run docs:patterns
 
 # Scope paths
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

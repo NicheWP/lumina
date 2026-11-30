@@ -1,7 +1,10 @@
 #!/bin/zsh
 # Title: Theme Design Tokens Reference Generator
 # Description: Generates HTML and Markdown references for selected JSON sections in theme.json and color style variations.
-# Usage: ./utils/docs-theme.sh
+# Parameter: Edit JSON_SECTIONS in this script to include additional JSON paths.
+# Usage:
+#   ./utils/docs-theme.sh
+#   npm run docs:theme
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 THEME_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
