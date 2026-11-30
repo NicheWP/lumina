@@ -26,7 +26,7 @@ if ( ! function_exists( 'lumina_theme_support' ) ) :
 
 		// Theme widths from CSS and theme.json
 		$full_size    = apply_filters( 'lumina_full_size', 1600 );
-		$wide_size    = apply_filters( 'lumina_content_size', 1146 );
+		$wide_size    = apply_filters( 'lumina_wide_size', 1146 );
 		$content_size = apply_filters( 'lumina_content_size', 760 );
 
 		// Full width images: 16:9 and ultrawide 21:9

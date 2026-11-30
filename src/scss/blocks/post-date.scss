@@ -1,8 +1,7 @@
 /*-----------------------------------------------------------------------------
 # Post Date
 -----------------------------------------------------------------------------*/
-@use "../icons/icons" as icons;;
-
+@use "../mixins/icons" as icons;
 @include icons.svg-icon(
 	$class: 'wp-block-post-date',
 // 	$icon: 'calendar-alt',

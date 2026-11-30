@@ -14,13 +14,13 @@ img {
 	flex-shrink: 0; 
 }
 
-/* Core Latest Posts Featured Image Reset */
-.wp-block-latest-posts__featured-image img {
-	width: 100% !important;
-	max-width: 100% !important;
-	height: auto !important;
-	object-fit: cover;
-}
+// /* Core Latest Posts Featured Image Reset */
+// .wp-block-latest-posts__featured-image img {
+	// width: 100% !important;
+	// max-width: 100% !important;
+// 	height: auto !important;
+// 	object-fit: cover;
+// }
 
 /* Global Theme Aspect Ratios */
 
@@ -28,11 +28,11 @@ img {
 img.size-cropped-full,
 img.size-cropped-large,
 img.size-cropped-thumbnail,
-img.size-large,
+// img.size-large,
 .size-cropped-full img,
 .size-cropped-large img,
-.size-cropped-thumbnail img,
-.size-large img {
+.size-cropped-thumbnail img { //,
+// .size-large img {
 	aspect-ratio: 16 / 9;
 	object-fit: cover;
 	width: 100%;

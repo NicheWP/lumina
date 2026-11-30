@@ -1,0 +1,25 @@
+/* Center descendants after a Columns block fully collapses to one column. */
+@mixin stacked {
+	row-gap: var(--wp--preset--spacing--20);
+
+	&,
+	*,
+	cite {
+		text-align: center !important;
+	}
+
+	:is(figure, img, video, .wp-block-image, blockquote) {
+		margin-left: auto !important;
+		margin-right: auto !important;
+	}
+
+	:is(.is-layout-flex, .wp-block-buttons, .wp-block-social-links, .wp-block-navigation, .wp-block-navigation__container) {
+		justify-content: center !important;
+		--navigation-layout-justify: center;
+	}
+
+	.wp-block-navigation-item {
+		justify-content: center !important;
+		text-align: center !important;
+	}
+}

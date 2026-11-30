@@ -2,10 +2,8 @@
 # LUMINA Navigation: Custom Block Styles (navigation_dividers.scss)
 --------------------------------------------------------------*/
 
-/* Declare divider color variable locked to contrast token (prevents link hover currentColor bleed) */
-// $nav-divider-color: color-mix(in srgb, var(--wp--preset--color--contrast, inherit) 15%, transparent);
+/* Dynamic divider color bound to contextual currentColor */
 $nav-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, currentColor 18%, transparent));
-// $nav-divider-color: color-mix(in srgb, var(--wp--custom--color--navigation--text, var(--wp--preset--color--contrast)) 18%, transparent);
 
 /* Desktop Submenu Dividers */
 .wp-block-navigation.is-style-nav-dividers .wp-block-navigation__responsive-container:not(.is-menu-open) {
@@ -36,7 +34,6 @@ $nav-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, current
 
 /* Reset dropdown menu padding when expanded on mobile overlay nav */
 .wp-block-navigation.is-style-nav-dividers .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .has-child .wp-block-navigation__submenu-container {
-// 	padding: 0;
 	padding-top: 0;
 	padding-bottom: 0;
 }
@@ -66,19 +63,22 @@ $nav-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, current
 			padding-bottom: 0.5em;
 		}
 
-		/* Top-level parent nav items (has-child) */
-		.wp-block-navigation-item.has-child > .wp-block-navigation-item__content {
-			width: 100%;
-			border-bottom: 1px solid $nav-divider-color;
+		/* Parent nav items (has-child):
+		   Resolve divider color on the <li> (neutral container ink) and inherit it
+		   on <a> so link hover/active color shifts never bleed into the border */
+		.wp-block-navigation-item.has-child {
+			border-bottom-color: $nav-divider-color;
 
-//			/* Lock border color so link hover state doesn't turn line teal */
-// 			&:hover {
-// 				border-bottom-color: inherit; //$nav-divider-color;
-// 			}
+			> .wp-block-navigation-item__content {
+				width: 100%;
+				border-bottom: 1px solid;
+				border-bottom-color: inherit;
+			}
 		}
 
 		/* Text Alignment & Flex Justification */
 		&.items-justified-right {
+
 			.wp-block-navigation-item,
 			.wp-block-navigation-item__content {
 				text-align: right;
@@ -87,6 +87,7 @@ $nav-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, current
 		}
 
 		&.items-justified-left {
+
 			.wp-block-navigation-item,
 			.wp-block-navigation-item__content {
 				text-align: left;
@@ -95,6 +96,7 @@ $nav-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, current
 		}
 
 		&.items-justified-center {
+
 			.wp-block-navigation-item,
 			.wp-block-navigation-item__content {
 				text-align: center;

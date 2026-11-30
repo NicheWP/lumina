@@ -1,8 +1,7 @@
 /*-----------------------------------------------------------------------------
 # Post Time to Read
 -----------------------------------------------------------------------------*/
-@use "../icons/icons" as icons;;
-
+@use "../mixins/icons" as icons;
 @include icons.svg-icon(
 	$class: 'wp-block-post-time-to-read',
 // 	$icon: 'clock',

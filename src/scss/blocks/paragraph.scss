@@ -3,15 +3,15 @@
 -----------------------------------------------------------------------------*/
 
 // Mixin for icons
-@use "../icons/icons" as icons;;
+@use "../mixins/icons" as icons;
 
 // WordPress breakpoints
 // @use "@wordpress/base-styles/breakpoints";
 
 /* Padding for colored backgrounds on paragraphs */
 p.has-background,
-.wp-block-paragraph.has-background { 
-	padding: var(--wp--preset--spacing--40) 
+.wp-block-paragraph.has-background {
+	padding: var(--wp--preset--spacing--40);
 }
 
 /* Adjust padding on mobile and tablet (782px) */

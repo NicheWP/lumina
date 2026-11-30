@@ -4,6 +4,7 @@
 /**
  * Breakpoints & Media Queries
  */
+/* Center descendants after a Columns block fully collapses to one column. */
 /* ==========================================================================
    LUMINA: Master Columns & Gutter Dividers Engine (columns_dividers.scss)
    ========================================================================== */
@@ -230,13 +231,54 @@
     width: auto !important;
     max-width: none !important;
   }
+  /* Explicitly centered 2-up layouts collapse before their content becomes cramped. */
+  .wp-block-columns.is-style-center-on-mobile:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.is-style-keep-2-up) {
+    flex-direction: column !important;
+    flex-wrap: wrap !important;
+    /* stylelint-disable-next-line no-descending-specificity */
+  }
+  .wp-block-columns.is-style-center-on-mobile:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.is-style-keep-2-up) > .wp-block-column {
+    flex-basis: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .wp-block-columns.is-style-center-on-mobile:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.is-style-keep-2-up) {
+    row-gap: var(--wp--preset--spacing--20);
+  }
+  .wp-block-columns.is-style-center-on-mobile:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.is-style-keep-2-up),
+  .wp-block-columns.is-style-center-on-mobile:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.is-style-keep-2-up) *,
+  .wp-block-columns.is-style-center-on-mobile:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.is-style-keep-2-up) cite {
+    text-align: center !important;
+  }
+  .wp-block-columns.is-style-center-on-mobile:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.is-style-keep-2-up) :is(figure, img, video, .wp-block-image, blockquote) {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .wp-block-columns.is-style-center-on-mobile:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.is-style-keep-2-up) :is(.is-layout-flex, .wp-block-buttons, .wp-block-social-links, .wp-block-navigation, .wp-block-navigation__container) {
+    justify-content: center !important;
+    --navigation-layout-justify: center;
+  }
+  .wp-block-columns.is-style-center-on-mobile:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.is-style-keep-2-up) .wp-block-navigation-item {
+    justify-content: center !important;
+    text-align: center !important;
+  }
 }
 /* --- B. Standard Column Stacking (600px to 781px / $break-small to $break-medium - 1) ---
  *    Matches WordPress Core's 782px ($break-medium) default collapse threshold.
  *    Standard 3-column & plain 2-column layouts remain side-by-side from 782px to 959px.
  */
 @media (min-width: 600px) and (max-width: 781px) {
-  /* Standard 3-Column Container -> Stack to Single Column on Portrait Tablet */
+  /* Plain 2-Column Container -> Default Stacking on Portrait Tablet */
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.has-background):not(.is-style-keep-2-up):not(.is-style-gutter-dividers):not(:has(> .wp-block-column:is(.has-background, .is-style-rounded-border, .is-style-rounded-corners, .is-style-outline-border, .is-style-card, .has-border-color, [class*=has-border-color]))) {
+    flex-direction: column !important;
+    flex-wrap: wrap !important;
+  }
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.has-background):not(.is-style-keep-2-up):not(.is-style-gutter-dividers):not(:has(> .wp-block-column:is(.has-background, .is-style-rounded-border, .is-style-rounded-corners, .is-style-outline-border, .is-style-card, .has-border-color, [class*=has-border-color]))) > .wp-block-column {
+    flex-basis: 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  /* Standard 3-column container -> stack to one column */
   .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)) {
     flex-direction: column !important;
     flex-wrap: wrap !important;
@@ -245,6 +287,26 @@
     flex-basis: 100% !important;
     width: 100% !important;
     max-width: 100% !important;
+  }
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)).is-style-center-on-mobile {
+    row-gap: var(--wp--preset--spacing--20);
+  }
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)).is-style-center-on-mobile,
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)).is-style-center-on-mobile *,
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)).is-style-center-on-mobile cite {
+    text-align: center !important;
+  }
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)).is-style-center-on-mobile :is(figure, img, video, .wp-block-image, blockquote) {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)).is-style-center-on-mobile :is(.is-layout-flex, .wp-block-buttons, .wp-block-social-links, .wp-block-navigation, .wp-block-navigation__container) {
+    justify-content: center !important;
+    --navigation-layout-justify: center;
+  }
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)).is-style-center-on-mobile .wp-block-navigation-item {
+    justify-content: center !important;
+    text-align: center !important;
   }
   /* Hairlines for standard 3-column containers stacked on portrait tablet */
   .wp-block-columns.is-style-gutter-dividers:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)) > .wp-block-column:not(:first-child)::before {
@@ -258,16 +320,6 @@
     background-color: var(--wp--custom--color--divider, color-mix(in srgb, currentColor 18%, transparent));
     z-index: 2;
     pointer-events: none;
-  }
-  /* Plain 2-Column Container -> Default Stacking on Portrait Tablet */
-  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.has-background):not(.is-style-keep-2-up):not(.is-style-gutter-dividers):not(:has(> .wp-block-column:is(.has-background, .is-style-rounded-border, .is-style-rounded-corners, .is-style-outline-border, .is-style-card, .has-border-color, [class*=has-border-color]))) {
-    flex-direction: column !important;
-    flex-wrap: wrap !important;
-  }
-  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.has-background):not(.is-style-keep-2-up):not(.is-style-gutter-dividers):not(:has(> .wp-block-column:is(.has-background, .is-style-rounded-border, .is-style-rounded-corners, .is-style-outline-border, .is-style-card, .has-border-color, [class*=has-border-color]))) > .wp-block-column {
-    flex-basis: 100% !important;
-    width: 100% !important;
-    max-width: 100% !important;
   }
 }
 /* -------------------------------------------------------------------------
@@ -284,6 +336,26 @@
     flex-basis: 100% !important;
     width: 100% !important;
     max-width: 100% !important;
+  }
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile).is-style-center-on-mobile {
+    row-gap: var(--wp--preset--spacing--20);
+  }
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile).is-style-center-on-mobile,
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile).is-style-center-on-mobile *,
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile).is-style-center-on-mobile cite {
+    text-align: center !important;
+  }
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile).is-style-center-on-mobile :is(figure, img, video, .wp-block-image, blockquote) {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile).is-style-center-on-mobile :is(.is-layout-flex, .wp-block-buttons, .wp-block-social-links, .wp-block-navigation, .wp-block-navigation__container) {
+    justify-content: center !important;
+    --navigation-layout-justify: center;
+  }
+  .wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile).is-style-center-on-mobile .wp-block-navigation-item {
+    justify-content: center !important;
+    text-align: center !important;
   }
   /* Horizontal hairlines strictly for standard stacked GUTTER DIVIDERS on mobile */
   .wp-block-columns.is-style-gutter-dividers:not(.is-not-stacked-on-mobile) > .wp-block-column::after {
