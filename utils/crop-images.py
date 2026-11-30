@@ -3,13 +3,14 @@
 # Description: Recursively crops and resizes source images, embeds EXIF metadata, preserves macOS extended attributes, and exports WebP files.
 # Parameter: CROP=center|top|bottom|none - Positional crop anchor strategy (default: center).
 # Parameter: TARGET_W=1600 TARGET_H=900 - Output pixel dimensions and aspect ratio.
+# Parameter: LOGO_W=256 - Maximum output width for assets in logo directories, with proportional height.
 # Parameter: QUALITY=85 - WebP compression quality percentage.
 # Parameter: SOURCE_DIR=path - Input directory containing source images.
 # Parameter: OUTPUT_DIR=path - Destination directory for processed images.
 # Usage:
-#   python3 utils/crop-images.py
-#   CROP=top TARGET_W=1200 TARGET_H=1600 SOURCE_DIR="./zz_unused/raw-headshots" python3 utils/crop-images.py
-#   CROP=none SOURCE_DIR="./zz_unused/raw-photos" python3 utils/crop-images.py
+#   npm run images:crop
+#   npm run images:crop -- (pass no arguments; configure behavior with environment variables)
+#   CROP=none SOURCE_DIR="./zz_unused/raw-photos" npm run images:crop
 
 """
 ==============================================================================
@@ -24,6 +25,7 @@ intelligently parses structured filenames into EXIF metadata, and exports WebP f
   - Files starting with text (e.g., female-01_portrait_...) -> Retains prefix before '_' (female-01.webp)
 
 PER-DIRECTORY DEFAULT CROP SIZES:
+  - /logo                 : 256px wide, proportional height, no crop
   - /team & /testimonials : 1200x1600 (3:4 Portrait Headshot)
   - All other folders     : 1600x900  (Standard Widescreen / Screenshots)
 
@@ -62,7 +64,9 @@ import os
 import sys
 import plistlib
 import subprocess
+from io import BytesIO
 from PIL import Image
+from resvg_py import svg_to_bytes
 
 # ==============================================================================
 # PATH RESOLUTION & CONFIGURATION FROM ENVIRONMENT VARIABLES
@@ -77,6 +81,7 @@ DEFAULT_OUTPUT_BASE = os.path.abspath(os.path.join(SCRIPT_DIR, "../assets/images
 
 QUALITY = int(os.environ.get("QUALITY", "85"))
 OUTPUT_FORMAT = os.environ.get("OUTPUT_FORMAT", "webp").lower()
+LOGO_W = int(os.environ.get("LOGO_W", "256"))
 
 # Positional Crop Strategy: "center" (default), "top" (headroom priority), "bottom", or "none"/"passthrough"
 CROP = os.environ.get("CROP", os.environ.get("GRAVITY", "center")).lower()
@@ -85,7 +90,7 @@ NO_CROP = os.environ.get("NO_CROP", "0").lower() in ("1", "true", "yes") or CROP
 SOURCE_DIR = os.path.abspath(os.environ.get("SOURCE_DIR", DEFAULT_SOURCE))
 OUTPUT_DIR = os.path.abspath(os.environ.get("OUTPUT_DIR", DEFAULT_OUTPUT_BASE))
 
-VALID_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff")
+VALID_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff", ".svg")
 
 
 def get_target_dimensions(rel_path):
@@ -94,6 +99,10 @@ def get_target_dimensions(rel_path):
     - /team and /testimonials -> 1200x1600
     - Default (including /screenshots) -> 1600x900
     """
+    top_folder = rel_path.split(os.sep)[0].lower() if rel_path not in (".", "") else ""
+    if top_folder == "logo":
+        return LOGO_W, 0
+
     # Check if custom TARGET_W or TARGET_H were explicitly requested via environment variables
     custom_w = os.environ.get("TARGET_W")
     custom_h = os.environ.get("TARGET_H")
@@ -114,12 +123,21 @@ def get_target_dimensions(rel_path):
     if rel_path == "." or not rel_path:
         return 1600, 900
     
-    top_folder = rel_path.split(os.sep)[0].lower()
-    
     if top_folder in ("team", "testimonials"):
         return 1200, 1600
     else:
         return 1600, 900
+
+
+def open_source_image(src_path, target_w):
+    if os.path.splitext(src_path)[1].lower() != ".svg":
+        return Image.open(src_path)
+
+    png_data = svg_to_bytes(
+        svg_path=src_path,
+        width=target_w,
+    )
+    return Image.open(BytesIO(png_data))
 
 
 def get_mac_where_from_url(filepath):
@@ -252,9 +270,11 @@ for current_root, dirs, files in os.walk(SOURCE_DIR):
 
     # Resolve target dimensions for this specific folder
     target_w, target_h = get_target_dimensions(rel_path)
-    target_ratio = target_w / target_h
+    is_logo = rel_path.split(os.sep)[0].lower() == "logo"
+    target_ratio = target_w / target_h if target_h else None
 
-    print(f"📁 Folder: {display_folder} ({len(source_files)} image(s)) -> Target: {target_w}x{target_h}")
+    target_label = f"{target_w}px wide (auto height)" if target_h == 0 else f"{target_w}x{target_h}"
+    print(f"📁 Folder: {display_folder} ({len(source_files)} image(s)) -> Target: {target_label}")
 
     for idx, filename in enumerate(source_files, start=1):
         src_path = os.path.join(current_root, filename)
@@ -272,7 +292,7 @@ for current_root, dirs, files in os.walk(SOURCE_DIR):
         out_path = os.path.join(target_out_dir, out_filename)
 
         try:
-            with Image.open(src_path) as img:
+            with open_source_image(src_path, target_w * 2) as img:
                 exif_data = img.getexif()
 
                 meta = parse_filename_metadata(filename, src_path)
@@ -289,7 +309,16 @@ for current_root, dirs, files in os.walk(SOURCE_DIR):
 
                 orig_w, orig_h = img.size
 
-                if NO_CROP:
+                if is_logo:
+                    final_img = img.copy()
+                    if final_img.width > LOGO_W:
+                        target_height = round(final_img.height * LOGO_W / final_img.width)
+                        final_img = final_img.resize(
+                            (LOGO_W, target_height),
+                            getattr(Image, "Resampling", Image).LANCZOS,
+                        )
+                    proc_status = f"Logo ({final_img.width}x{final_img.height})"
+                elif NO_CROP:
                     final_img = img
                     proc_status = f"Native ({orig_w}x{orig_h})"
                 else:

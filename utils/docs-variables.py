@@ -1,26 +1,20 @@
-#!/bin/zsh
+#!/usr/bin/env python3
 # Title: Custom CSS Variables Specification Generator
 # Description: Scans theme.json, style variations, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/variables.html and docs/variables.md.
 # Parameter: No arguments required; run directly or through npm.
 # Usage:
-#   ./utils/docs-variables.sh
+#   python3 ./utils/docs-variables.py
 #   npm run docs:variables
 
-# Scope paths
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-THEME_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-DOCS_DIR="${THEME_ROOT}/docs"
-MD_FILE="${DOCS_DIR}/variables.md"
-HTML_FILE="${DOCS_DIR}/variables.html"
+import os, json, re, bisect
+from pathlib import Path
 
-mkdir -p "$DOCS_DIR"
-
-python3 - << 'EOF' "$THEME_ROOT" "$MD_FILE" "$HTML_FILE"
-import os, json, re, sys, bisect
-
-theme_root = sys.argv[1]
-md_file = sys.argv[2]
-html_file = sys.argv[3]
+THEME_ROOT = Path(__file__).resolve().parent.parent
+DOCS_DIR = THEME_ROOT / "docs"
+DOCS_DIR.mkdir(parents=True, exist_ok=True)
+theme_root = str(THEME_ROOT)
+md_file = str(DOCS_DIR / "variables.md")
+html_file = str(DOCS_DIR / "variables.html")
 
 def camel_to_kebab(s):
     # Convert camelCase and snake_case to kebab-case
@@ -393,4 +387,3 @@ with open(html_file, 'w', encoding='utf-8') as f:
     f.write(html_content)
 
 print(f"🎉 Successfully generated {md_file} and {html_file}")
-EOF

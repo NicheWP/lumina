@@ -42,6 +42,7 @@ Thumbs.db
 *-TEST-*
 *-TEST.*
 *-TEST
+!utils/generate-test-pattern-page.py
 zz_unused
 patterns/html
 patterns/converted

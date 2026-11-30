@@ -1,29 +1,22 @@
-#!/bin/zsh
+#!/usr/bin/env python3
 # Title: Build & Maintenance Scripts Catalog Generator
 # Description: Reads documentation headers from CLI utility scripts and generates docs/scripts.html and docs/scripts.md.
 # Parameter: No arguments required; run directly or through npm.
 # Usage:
-#   ./utils/docs-scripts.sh
+#   python3 ./utils/docs-scripts.py
 #   npm run docs:scripts
 
-# Scope paths to theme root
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-THEME_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-DOCS_DIR="${THEME_ROOT}/docs"
-MD_FILE="${DOCS_DIR}/scripts.md"
-HTML_FILE="${DOCS_DIR}/scripts.html"
-
-mkdir -p "$DOCS_DIR"
-
-python3 - << 'EOF' "$THEME_ROOT" "$MD_FILE" "$HTML_FILE"
 import html
 import os
 import re
-import sys
+from pathlib import Path
 
-theme_root = sys.argv[1]
-md_file = sys.argv[2]
-html_file = sys.argv[3]
+THEME_ROOT = Path(__file__).resolve().parent.parent
+DOCS_DIR = THEME_ROOT / "docs"
+DOCS_DIR.mkdir(parents=True, exist_ok=True)
+theme_root = str(THEME_ROOT)
+md_file = str(DOCS_DIR / "scripts.md")
+html_file = str(DOCS_DIR / "scripts.html")
 
 utils_dir = os.path.join(theme_root, "utils")
 
@@ -44,10 +37,13 @@ def parse_script_header(path):
             line = raw_line.rstrip("\n")
             if line.startswith("#!"):
                 continue
-            if not line.startswith("#"):
+            if line.startswith("#"):
+                comment = line[1:]
+            elif line.startswith("//"):
+                comment = line[2:]
+            else:
                 break
 
-            comment = line[1:]
             if comment.startswith(" "):
                 comment = comment[1:]
 
@@ -237,4 +233,3 @@ with open(html_file, 'w', encoding='utf-8') as f:
     f.write(html_content)
 
 print(f"🎉 Successfully generated {md_file} and {html_file}")
-EOF

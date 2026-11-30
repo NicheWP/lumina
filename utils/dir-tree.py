@@ -3,8 +3,8 @@
 # Description: Generates a clean ASCII visual directory tree for a theme folder while ignoring hidden system files and dotfiles.
 # Parameter: [target_dir] - Optional relative directory path to inspect (defaults to the theme root).
 # Usage:
-#   ./utils/dir-tree.sh assets/images
-#   ./utils/dir-tree.sh patterns
+#   npm run dir-tree
+#   npm run dir-tree -- assets/images
 
 import os
 import sys

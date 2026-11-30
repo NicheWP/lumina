@@ -1,28 +1,20 @@
-#!/bin/zsh
+#!/usr/bin/env python3
 # Title: Theme Design Tokens Reference Generator
 # Description: Generates HTML and Markdown references for selected JSON sections in theme.json and color style variations.
 # Parameter: Edit JSON_SECTIONS in this script to include additional JSON paths.
 # Usage:
-#   ./utils/docs-theme.sh
+#   python3 ./utils/docs-theme.py
 #   npm run docs:theme
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-THEME_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-DOCS_DIR="${THEME_ROOT}/docs"
-MD_FILE="${DOCS_DIR}/theme.md"
-HTML_FILE="${DOCS_DIR}/theme.html"
-
-mkdir -p "$DOCS_DIR"
-
-python3 - "$THEME_ROOT" "$MD_FILE" "$HTML_FILE" <<'PY'
 import html
 import json
-import sys
 from pathlib import Path
 
-theme_root = Path(sys.argv[1])
-md_file = Path(sys.argv[2])
-html_file = Path(sys.argv[3])
+theme_root = Path(__file__).resolve().parent.parent
+docs_dir = theme_root / "docs"
+docs_dir.mkdir(parents=True, exist_ok=True)
+md_file = docs_dir / "theme.md"
+html_file = docs_dir / "theme.html"
 
 # Add dotted JSON paths here to include more theme settings in the reference.
 JSON_SECTIONS = [
@@ -264,4 +256,3 @@ html_document = f"""<!DOCTYPE html>
 md_file.write_text("\n".join(md_lines), encoding="utf-8")
 html_file.write_text(html_document, encoding="utf-8")
 print(f"Generated {md_file.relative_to(theme_root)} and {html_file.relative_to(theme_root)}")
-PY
