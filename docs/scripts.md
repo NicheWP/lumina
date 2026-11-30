@@ -39,10 +39,9 @@ npm run docs:variables
 npm run patterns:test-page
 npm run patterns:test-page -- 01-banners
 ``` | `utils/generate-test-pattern-page.py` |
-| **`patterns2php.py`** | `Python` | **Lumina NicheWP Theme Pattern Converter**<br>Converts HTML block layouts into production-ready WordPress PHP patterns with translation helpers, asset URI helpers, and block comment manifests.<br><br>**Options & Parameters:**<br>• -f or --force - Overwrite existing converted PHP pattern files.<br>• [filter_keyword] - Convert only filenames containing a keyword such as hero.<br>• [custom_folder] - Use a custom relative source directory such as parts.<br><br>**Usage:**<br>```bash
+| **`patterns2php.py`** | `Python` | **Lumina Theme Pattern Converter**<br>Converts HTML block layouts into production-ready WordPress PHP patterns with translation helpers, asset URI helpers, and block comment manifests.<br><br>**Options & Parameters:**<br>• -f or --force - Overwrite existing converted PHP pattern files.<br>• [filter_keyword] - Convert only filenames containing a keyword such as hero.<br>• [custom_folder] - Use a custom relative source directory such as parts.<br><br>**Usage:**<br>```bash
 npm run patterns:convert
 npm run patterns:convert -- --force
 npm run patterns:convert -- hero
 npm run patterns:convert -- parts header -f
 ``` | `utils/patterns2php.py` |
-

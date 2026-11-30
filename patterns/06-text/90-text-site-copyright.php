@@ -1,9 +1,9 @@
 <?php
 /**
- * Title: Lumina NicheWP Text Site Copyright
+ * Title: Lumina Text Site Copyright
  * Description: Text Site Copyright
- * Slug: lumina-nichewp/text-site-copyright
- * Categories: lumina-nichewp, text
+ * Slug: lumina/text-site-copyright
+ * Categories: lumina, text
  */
 ?>
 

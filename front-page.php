@@ -19,7 +19,7 @@
  * but also sets the blog page to use the home.html instead of the index.html 
  * template.
  *
- * @package lumina-nichewp
+ * @package lumina
  * @since 1.0
  */
 

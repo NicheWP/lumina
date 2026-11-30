@@ -23,7 +23,7 @@
 		}
 
 		// 2. Sine ease-in-out: Immediate motion response on frame 1 + soft landing
-		$.easing.lumina-nichewpSmooth = function(p) {
+		$.easing.luminaSmooth = function(p) {
 			return 0.5 - Math.cos(p * Math.PI) / 2;
 		};
 
@@ -101,7 +101,7 @@
 
 			$('html, body').animate({
 				scrollTop: destination
-			}, duration, 'lumina-nichewpSmooth');
+			}, duration, 'luminaSmooth');
 		}
 
 		// 5. Direct URL Hash Navigation (e.g., https://nichewp.com/about/#contact-form)

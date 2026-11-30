@@ -2,8 +2,8 @@
 /**
  * Title: Social Icons
  * Description: Social Icons
- * Slug: lumina-nichewp/text-social-icons
- * Categories: lumina-nichewp, buttons
+ * Slug: lumina/text-social-icons
+ * Categories: lumina, buttons
  * Block Types: core/social-links
  */
 ?>

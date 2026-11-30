@@ -2,11 +2,11 @@
 /**
  * Title: Site Description
  * Description: Site Description
- * Slug: lumina-nichewp/text-site-description
- * Categories: lumina-nichewp, text
+ * Slug: lumina/text-site-description
+ * Categories: lumina, text
  * BlockTypes: core/paragraph 
  */
 ?>
 <!-- wp:paragraph -->
-<p><?php esc_html_e("A refined visual studio inspired by natural light, organic depth, and spatial harmony.", "lumina-nichewp"); ?></p>
+<p><?php esc_html_e("A refined visual studio inspired by natural light, organic depth, and spatial harmony.", "lumina"); ?></p>
 <!-- /wp:paragraph -->

@@ -2,8 +2,8 @@
 /**
  * Title: Image Portfolio
  * Description: Image Portfolio
- * Slug: lumina-nichewp/image-portfolio
- * Categories: lumina-nichewp, media
+ * Slug: lumina/image-portfolio
+ * Categories: lumina, media
  * Block Types: core/image
  */
 ?>
