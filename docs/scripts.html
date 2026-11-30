@@ -63,7 +63,7 @@
 					<td>
 						<div class="script-title">Image Cropper, Rescaler &amp; EXIF Embedder</div>
 						<div class="desc-text">Recursively crops and resizes source images, embeds EXIF metadata, preserves macOS extended attributes, and exports WebP files.</div>
-						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>CROP=center|top|bottom|none - Positional crop anchor strategy (default: center).</li><li>TARGET_W=1600 TARGET_H=900 - Output pixel dimensions and aspect ratio.</li><li>LOGO_W=256 - Maximum output width for assets in logo directories, with proportional height.</li><li>QUALITY=85 - WebP compression quality percentage.</li><li>SOURCE_DIR=path - Input directory containing source images.</li><li>OUTPUT_DIR=path - Destination directory for processed images.</li></ul>
+						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>CROP=center|top|bottom|none - Positional crop anchor strategy (default: center).</li><li>TARGET_W=1600 TARGET_H=900 - Custom dimensions; only valid with SOURCE_DIR pointing to one leaf image folder.</li><li>LOGO_W=256 - Maximum output width for assets in logo directories, with proportional height.</li><li>QUALITY=85 - WebP compression quality percentage.</li><li>SOURCE_DIR=path - Input directory containing source images.</li><li>OUTPUT_DIR=path - Destination directory for processed images.</li></ul>
 						<div class="params-header">Usage Examples:</div><pre>npm run images:crop
 npm run images:crop -- (pass no arguments; configure behavior with environment variables)
 CROP=none SOURCE_DIR=&quot;./zz_unused/raw-photos&quot; npm run images:crop</pre>

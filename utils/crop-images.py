@@ -2,7 +2,7 @@
 # Title: Image Cropper, Rescaler & EXIF Embedder
 # Description: Recursively crops and resizes source images, embeds EXIF metadata, preserves macOS extended attributes, and exports WebP files.
 # Parameter: CROP=center|top|bottom|none - Positional crop anchor strategy (default: center).
-# Parameter: TARGET_W=1600 TARGET_H=900 - Output pixel dimensions and aspect ratio.
+# Parameter: TARGET_W=1600 TARGET_H=900 - Custom dimensions; only valid with SOURCE_DIR pointing to one leaf image folder.
 # Parameter: LOGO_W=256 - Maximum output width for assets in logo directories, with proportional height.
 # Parameter: QUALITY=85 - WebP compression quality percentage.
 # Parameter: SOURCE_DIR=path - Input directory containing source images.
@@ -93,6 +93,47 @@ OUTPUT_DIR = os.path.abspath(os.environ.get("OUTPUT_DIR", DEFAULT_OUTPUT_BASE))
 VALID_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tiff", ".svg")
 
 
+def image_directories(root):
+    directories = set()
+    for current_root, dirs, files in os.walk(root):
+        dirs[:] = [directory for directory in dirs if not directory.startswith(".")]
+        if any(
+            not filename.startswith(".") and filename.lower().endswith(VALID_EXTS)
+            for filename in files
+        ):
+            directories.add(os.path.abspath(current_root))
+    return directories
+
+
+def validate_custom_dimensions():
+    if not (os.environ.get("TARGET_W") or os.environ.get("TARGET_H")):
+        return
+
+    if not os.environ.get("SOURCE_DIR"):
+        print("❌ Error: TARGET_W/TARGET_H require an explicit SOURCE_DIR.")
+        print("   Target one image folder, for example SOURCE_DIR='./src/images/team'.")
+        sys.exit(1)
+
+    source_dirs = image_directories(SOURCE_DIR)
+    if len(source_dirs) != 1 or os.path.abspath(SOURCE_DIR) not in source_dirs:
+        print("❌ Error: TARGET_W/TARGET_H can only be used with a single image folder.")
+        print("   Point SOURCE_DIR directly at one leaf folder; do not target a recursive parent.")
+        sys.exit(1)
+
+    if os.path.basename(SOURCE_DIR).lower() == "logo":
+        print("❌ Error: Use LOGO_W for logo resizing; TARGET_W/TARGET_H are for cropped images.")
+        sys.exit(1)
+
+    try:
+        width = int(os.environ.get("TARGET_W", "1600"))
+        height = int(os.environ.get("TARGET_H", "900"))
+        if width <= 0 or height <= 0:
+            raise ValueError
+    except ValueError:
+        print("❌ Error: TARGET_W and TARGET_H must be positive integers.")
+        sys.exit(1)
+
+
 def get_target_dimensions(rel_path):
     """
     Determines target crop dimensions based on the folder path.
@@ -108,13 +149,6 @@ def get_target_dimensions(rel_path):
     custom_h = os.environ.get("TARGET_H")
     
     if custom_w or custom_h:
-        # Restriction: Custom sizes are only permitted when targeting a specific subfolder (not root recursive sweep)
-        if rel_path == "." or rel_path == "":
-            print("❌ Error: Passing custom TARGET_W/TARGET_H via environment variables is only permitted")
-            print("   when targeting a specific subfolder (e.g., SOURCE_DIR='./src/images/team').")
-            sys.exit(1)
-        
-        # If running on a specific subfolder with custom overrides
         w = int(custom_w) if custom_w else 1600
         h = int(custom_h) if custom_h else 900
         return w, h
@@ -224,6 +258,8 @@ def parse_filename_metadata(filename, src_path):
 if not os.path.exists(SOURCE_DIR):
     print(f"❌ Error: Source folder '{SOURCE_DIR}' does not exist.")
     sys.exit(1)
+
+validate_custom_dimensions()
 
 crop_mode_str = "PASSTHROUGH (No Crop)" if NO_CROP else f"CROP [{CROP.upper()}] (Per-Directory Auto-Sizes)"
 print(f"🚀 Sweeping subdirectories in '{SOURCE_DIR}' [{crop_mode_str}]")

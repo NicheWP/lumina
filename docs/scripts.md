@@ -2,7 +2,7 @@
 
 | Script Name | Language | Description & Usage | File Location |
 | :--- | :--- | :--- | :--- |
-| **`crop-images.py`** | `Python` | **Image Cropper, Rescaler & EXIF Embedder**<br>Recursively crops and resizes source images, embeds EXIF metadata, preserves macOS extended attributes, and exports WebP files.<br><br>**Options & Parameters:**<br>• CROP=center|top|bottom|none - Positional crop anchor strategy (default: center).<br>• TARGET_W=1600 TARGET_H=900 - Output pixel dimensions and aspect ratio.<br>• LOGO_W=256 - Maximum output width for assets in logo directories, with proportional height.<br>• QUALITY=85 - WebP compression quality percentage.<br>• SOURCE_DIR=path - Input directory containing source images.<br>• OUTPUT_DIR=path - Destination directory for processed images.<br><br>**Usage:**<br>```bash
+| **`crop-images.py`** | `Python` | **Image Cropper, Rescaler & EXIF Embedder**<br>Recursively crops and resizes source images, embeds EXIF metadata, preserves macOS extended attributes, and exports WebP files.<br><br>**Options & Parameters:**<br>• CROP=center|top|bottom|none - Positional crop anchor strategy (default: center).<br>• TARGET_W=1600 TARGET_H=900 - Custom dimensions; only valid with SOURCE_DIR pointing to one leaf image folder.<br>• LOGO_W=256 - Maximum output width for assets in logo directories, with proportional height.<br>• QUALITY=85 - WebP compression quality percentage.<br>• SOURCE_DIR=path - Input directory containing source images.<br>• OUTPUT_DIR=path - Destination directory for processed images.<br><br>**Usage:**<br>```bash
 npm run images:crop
 npm run images:crop -- (pass no arguments; configure behavior with environment variables)
 CROP=none SOURCE_DIR="./zz_unused/raw-photos" npm run images:crop
