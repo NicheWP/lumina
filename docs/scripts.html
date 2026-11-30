@@ -61,140 +61,126 @@
 					<td><strong><code>crop-images.py</code></strong></td>
 					<td><span class="badge badge-python">Python</span></td>
 					<td>
-						<div class="script-title">Image Cropper, Rescaler & EXIF Embedder</div>
-						<div class="desc-text">Recursively scans raw images, crops to a configured aspect ratio and positional anchor (center, top, or bottom), resizes using Lanczos resampling, embeds EXIF metadata (Title, Credit, License), and exports WebP files with macOS extended attribute preservation.</div>
-						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li><code>CROP=center|top|bottom|none</code> — Positional crop anchor strategy (default: center)</li><li><code>TARGET_W=1600 TARGET_H=900</code> — Output aspect ratio & pixel dimensions</li><li><code>QUALITY=85</code> — WebP compression quality percentage</li><li><code>SOURCE_DIR=path</code> — Input directory containing raw stock photos</li><li><code>OUTPUT_DIR=path</code> — Target destination directory for processed images</li></ul>
-						<div class="params-header">Usage Examples:</div><pre># 1. Default Widescreen Run (1600x900 Center Crop):
-python3 utils/crop-images.py
-
-# 2. Portrait Headshots (1200x1600 Top-Anchored Crop):
-CROP=top TARGET_W=1200 TARGET_H=1600 SOURCE_DIR="./zz_unused/raw-headshots" python3 utils/crop-images.py
-
-# 3. Pass-through Mode (No cropping, EXIF embedding & WebP conversion only):
-CROP=none SOURCE_DIR="./zz_unused/raw-photos" python3 utils/crop-images.py</pre>
+						<div class="script-title">Image Cropper, Rescaler &amp; EXIF Embedder</div>
+						<div class="desc-text">Recursively crops and resizes source images, embeds EXIF metadata, preserves macOS extended attributes, and exports WebP files.</div>
+						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>CROP=center|top|bottom|none - Positional crop anchor strategy (default: center).</li><li>TARGET_W=1600 TARGET_H=900 - Custom dimensions; only valid with SOURCE_DIR pointing to one leaf image folder.</li><li>LOGO_W=256 - Maximum output width for assets in logo directories, with proportional height.</li><li>QUALITY=85 - WebP compression quality percentage.</li><li>SOURCE_DIR=path - Input directory containing source images.</li><li>OUTPUT_DIR=path - Destination directory for processed images.</li></ul>
+						<div class="params-header">Usage Examples:</div><pre>npm run images:crop
+npm run images:crop -- (pass no arguments; configure behavior with environment variables)
+CROP=none SOURCE_DIR=&quot;./zz_unused/raw-photos&quot; npm run images:crop</pre>
 					</td>
 					<td><code>utils/crop-images.py</code></td>
 				</tr>
 				<tr>
-					<td><strong><code>dir-tree.sh</code></strong></td>
-					<td><span class="badge badge-shell">Shell</span></td>
+					<td><strong><code>dir-tree.py</code></strong></td>
+					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Directory Tree Visualizer</div>
-						<div class="desc-text">Generates a clean ASCII visual directory tree structure for specified theme folders, ignoring hidden system files and dotfiles.</div>
-						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li><code>[target_dir]</code> — Optional relative directory path to inspect (defaults to theme root <code>.</code>)</li></ul>
-						<div class="params-header">Usage Examples:</div><pre># Inspect assets directory
-./utils/dir-tree.sh assets/images
-
-# Inspect block patterns directory
-./utils/dir-tree.sh patterns</pre>
+						<div class="desc-text">Generates a clean ASCII visual directory tree for a theme folder while ignoring hidden system files and dotfiles.</div>
+						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>[target_dir] - Optional relative directory path to inspect (defaults to the theme root).</li></ul>
+						<div class="params-header">Usage Examples:</div><pre>npm run dir-tree
+npm run dir-tree -- assets/images</pre>
 					</td>
-					<td><code>utils/dir-tree.sh</code></td>
+					<td><code>utils/dir-tree.py</code></td>
 				</tr>
 				<tr>
-					<td><strong><code>docs-parts.sh</code></strong></td>
-					<td><span class="badge badge-shell">Shell</span></td>
+					<td><strong><code>docs-parts.py</code></strong></td>
+					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Template Parts Documentation Generator</div>
-						<div class="desc-text">Parses <code>theme.json</code> templateParts metadata and scans the <code>/parts</code> directory to generate both <code>docs/parts.html</code> and <code>docs/parts.md</code>.</div>
-						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required. Executed directly or via NPM scripts.</li></ul>
-						<div class="params-header">Usage Examples:</div><pre>./utils/docs-parts.sh
-
-# Or via NPM:
+						<div class="desc-text">Parses theme.json templateParts metadata and scans the parts directory to generate docs/parts.html and docs/parts.md.</div>
+						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required; run directly or through npm.</li></ul>
+						<div class="params-header">Usage Examples:</div><pre>python3 ./utils/docs-parts.py
 npm run docs:parts</pre>
 					</td>
-					<td><code>utils/docs-parts.sh</code></td>
+					<td><code>utils/docs-parts.py</code></td>
 				</tr>
 				<tr>
-					<td><strong><code>docs-patterns.sh</code></strong></td>
-					<td><span class="badge badge-shell">Shell</span></td>
+					<td><strong><code>docs-patterns.py</code></strong></td>
+					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Block Patterns Catalog Generator</div>
-						<div class="desc-text">Parses DocBlock metadata headers (Title, Slug, Categories, Description) across all PHP pattern files in <code>/patterns</code> to generate <code>docs/patterns.html</code> and <code>docs/patterns.md</code>.</div>
-						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required. Executed directly or via NPM scripts.</li></ul>
-						<div class="params-header">Usage Examples:</div><pre>./utils/docs-patterns.sh
-
-# Or via NPM:
+						<div class="desc-text">Parses DocBlock metadata across PHP pattern files and generates docs/patterns.html and docs/patterns.md.</div>
+						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required; run directly or through npm.</li></ul>
+						<div class="params-header">Usage Examples:</div><pre>./utils/docs-patterns.py
 npm run docs:patterns</pre>
 					</td>
-					<td><code>utils/docs-patterns.sh</code></td>
+					<td><code>utils/docs-patterns.py</code></td>
 				</tr>
 				<tr>
-					<td><strong><code>docs-scripts.sh</code></strong></td>
-					<td><span class="badge badge-shell">Shell</span></td>
+					<td><strong><code>docs-scripts.py</code></strong></td>
+					<td><span class="badge badge-python">Python</span></td>
 					<td>
-						<div class="script-title">Build & Maintenance Scripts Catalog Generator</div>
-						<div class="desc-text">Parses header documentation, parameters, and usage blocks across all CLI utility scripts in <code>/utils</code> to compile <code>docs/scripts.html</code> and <code>docs/scripts.md</code>.</div>
-						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required. Executed directly or via NPM scripts.</li></ul>
-						<div class="params-header">Usage Examples:</div><pre>./utils/docs-scripts.sh
-
-# Or via NPM:
+						<div class="script-title">Build &amp; Maintenance Scripts Catalog Generator</div>
+						<div class="desc-text">Reads documentation headers from CLI utility scripts and generates docs/scripts.html and docs/scripts.md.</div>
+						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required; run directly or through npm.</li></ul>
+						<div class="params-header">Usage Examples:</div><pre>python3 ./utils/docs-scripts.py
 npm run docs:scripts</pre>
 					</td>
-					<td><code>utils/docs-scripts.sh</code></td>
+					<td><code>utils/docs-scripts.py</code></td>
 				</tr>
 				<tr>
-					<td><strong><code>docs-templates.sh</code></strong></td>
-					<td><span class="badge badge-shell">Shell</span></td>
+					<td><strong><code>docs-templates.py</code></strong></td>
+					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Page Templates Catalog Generator</div>
-						<div class="desc-text">Scans the <code>/templates</code> directory and cross-references <code>theme.json</code> customTemplates metadata to generate <code>docs/templates.html</code> and <code>docs/templates.md</code>.</div>
-						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required. Executed directly or via NPM scripts.</li></ul>
-						<div class="params-header">Usage Examples:</div><pre>./utils/docs-templates.sh
-
-# Or via NPM:
+						<div class="desc-text">Scans the templates directory and cross-references theme.json customTemplates metadata to generate docs/templates.html and docs/templates.md.</div>
+						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required; run directly or through npm.</li></ul>
+						<div class="params-header">Usage Examples:</div><pre>python3 ./utils/docs-templates.py
 npm run docs:templates</pre>
 					</td>
-					<td><code>utils/docs-templates.sh</code></td>
+					<td><code>utils/docs-templates.py</code></td>
 				</tr>
 				<tr>
-					<td><strong><code>docs-variables.sh</code></strong></td>
-					<td><span class="badge badge-shell">Shell</span></td>
+					<td><strong><code>docs-theme.py</code></strong></td>
+					<td><span class="badge badge-python">Python</span></td>
+					<td>
+						<div class="script-title">Theme Design Tokens Reference Generator</div>
+						<div class="desc-text">Generates HTML and Markdown references for selected JSON sections in theme.json and color style variations.</div>
+						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>Edit JSON_SECTIONS in this script to include additional JSON paths.</li></ul>
+						<div class="params-header">Usage Examples:</div><pre>python3 ./utils/docs-theme.py
+npm run docs:theme</pre>
+					</td>
+					<td><code>utils/docs-theme.py</code></td>
+				</tr>
+				<tr>
+					<td><strong><code>docs-variables.py</code></strong></td>
+					<td><span class="badge badge-python">Python</span></td>
+
 					<td>
 						<div class="script-title">Custom CSS Variables Specification Generator</div>
-						<div class="desc-text">Sweeps <code>theme.json</code>, style variation JSON files, SCSS partials, PHP functions, and JS scripts to generate <code>docs/variables.html</code> and <code>docs/variables.md</code> with multi-tier fallback resolution and file reference badges.</div>
-						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required. Executed directly or via NPM scripts.</li></ul>
-						<div class="params-header">Usage Examples:</div><pre>./utils/docs-variables.sh
-
-# Or via NPM:
+						<div class="desc-text">Scans theme.json, style variations, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/variables.html and docs/variables.md.</div>
+						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required; run directly or through npm.</li></ul>
+						<div class="params-header">Usage Examples:</div><pre>python3 ./utils/docs-variables.py
 npm run docs:variables</pre>
 					</td>
-					<td><code>utils/docs-variables.sh</code></td>
+					<td><code>utils/docs-variables.py</code></td>
 				</tr>
 				<tr>
-					<td><strong><code>generate-test-pattern-page.sh</code></strong></td>
-					<td><span class="badge badge-shell">Shell</span></td>
+					<td><strong><code>generate-test-pattern-page.py</code></strong></td>
+					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Master Test Pattern Generator</div>
-						<div class="desc-text">Combines active PHP block pattern calls into a single master test layout (<code>patterns/99-page-all-patterns-TEST.php</code>) for rapid visual auditing in the Site Editor.</div>
-						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li><code>[subfolder]</code> — Optional pattern subfolder name to restrict test page generation (e.g., <code>01-heroes</code>)</li></ul>
-						<div class="params-header">Usage Examples:</div><pre># 1. Sweep all active pattern directories:
-./utils/generate-test-pattern-page.sh
-
-# 2. Sweep a specific category subfolder:
-./utils/generate-test-pattern-page.sh 01-heroes</pre>
+						<div class="desc-text">Combines active PHP block-pattern calls into patterns/99-page-all-patterns-TEST.php for rapid visual auditing in the Site Editor.</div>
+						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>[subfolder] - Optional pattern subfolder to restrict generation, such as 01-heroes.</li></ul>
+						<div class="params-header">Usage Examples:</div><pre>npm run patterns:test-page
+npm run patterns:test-page -- 01-banners</pre>
 					</td>
-					<td><code>utils/generate-test-pattern-page.sh</code></td>
+					<td><code>utils/generate-test-pattern-page.py</code></td>
 				</tr>
 				<tr>
-					<td><strong><code>patterns2php.sh</code></strong></td>
-					<td><span class="badge badge-shell">Shell</span></td>
+					<td><strong><code>patterns2php.py</code></strong></td>
+					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Lumina NicheWP Theme Pattern Converter</div>
-						<div class="desc-text">Converts raw HTML block layouts from <code>/patterns/html</code> (or <code>/parts</code>) into production-ready WordPress PHP pattern files in <code>/patterns/converted</code> with <code>esc_html_e()</code> i18n translation functions, asset URI helpers, and clean Block Types comment manifests.</div>
-						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li><code>-f</code> or <code>--force</code> — Force overwrite existing PHP pattern files</li><li><code>[filter_keyword]</code> — Filter conversion to files matching a specific string (e.g., <code>hero</code>)</li><li><code>[custom_folder]</code> — Target custom relative source directory (e.g., <code>parts</code>)</li></ul>
-						<div class="params-header">Usage Examples:</div><pre># 1. Default Run (Skip existing PHP patterns):
-./utils/patterns2php.sh
-
-# 2. Force Overwrite (-f / --force):
-./utils/patterns2php.sh --force
-
-# 3. Filter by Filename Keyword:
-./utils/patterns2php.sh hero
-
-# 4. Target Custom Directory (e.g., Template Parts) with Force Overwrite:
-./utils/patterns2php.sh parts header -f</pre>
+						<div class="desc-text">Converts HTML block layouts into production-ready WordPress PHP patterns with translation helpers, asset URI helpers, and block comment manifests.</div>
+						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>-f or --force - Overwrite existing converted PHP pattern files.</li><li>[filter_keyword] - Convert only filenames containing a keyword such as hero.</li><li>[custom_folder] - Use a custom relative source directory such as parts.</li></ul>
+						<div class="params-header">Usage Examples:</div><pre>npm run patterns:convert
+npm run patterns:convert -- --force
+npm run patterns:convert -- hero
+npm run patterns:convert -- parts header -f</pre>
 					</td>
-					<td><code>utils/patterns2php.sh</code></td>
+					<td><code>utils/patterns2php.py</code></td>
+
 				</tr>
 			</tbody>
 		</table>

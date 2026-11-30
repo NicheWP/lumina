@@ -17,11 +17,6 @@
   margin-block-start: var(--wp--preset--spacing--30);
 }
 
-/* Hide empty comments block */
-.wp-block-template-part:has(#comments-wrapper:not(:has(*))) {
-  display: none !important;
-}
-
 /* Increase font-size of Details block around comments */
 #comments-details > summary {
   font-size: var(--wp--preset--font-size--medium);

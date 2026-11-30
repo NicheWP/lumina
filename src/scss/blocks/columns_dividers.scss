@@ -1,4 +1,5 @@
 @use '@wordpress/base-styles/breakpoints';
+@use '../mixins/columns';
 
 /* ==========================================================================
    LUMINA: Master Columns & Gutter Dividers Engine (columns_dividers.scss)
@@ -244,6 +245,22 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
 			max-width: none !important;
 		}
 	}
+
+	/* Explicitly centered 2-up layouts collapse before their content becomes cramped. */
+	.wp-block-columns.is-style-center-on-mobile:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.is-style-keep-2-up) {
+		flex-direction: column !important;
+		flex-wrap: wrap !important;
+
+		// Intentionally overrides tablet grid widths when the author opts into mobile centering.
+		/* stylelint-disable-next-line no-descending-specificity */
+		> .wp-block-column {
+			flex-basis: 100% !important;
+			width: 100% !important;
+			max-width: 100% !important;
+		}
+
+		@include columns.stacked;
+	}
 }
 
 /* --- B. Standard Column Stacking (600px to 781px / $break-small to $break-medium - 1) ---
@@ -252,7 +269,19 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
  */
 @media (min-width: breakpoints.$break-small) and (max-width: #{breakpoints.$break-medium - 1}) {
 
-	/* Standard 3-Column Container -> Stack to Single Column on Portrait Tablet */
+	/* Plain 2-Column Container -> Default Stacking on Portrait Tablet */
+	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.has-background):not(.is-style-keep-2-up):not(.is-style-gutter-dividers):not(:has(> .wp-block-column:is(.has-background, .is-style-rounded-border, .is-style-rounded-corners, .is-style-outline-border, .is-style-card, .has-border-color, [class*="has-border-color"]))) {
+		flex-direction: column !important;
+		flex-wrap: wrap !important;
+
+		> .wp-block-column {
+			flex-basis: 100% !important;
+			width: 100% !important;
+			max-width: 100% !important;
+		}
+	}
+
+	/* Standard 3-column container -> stack to one column */
 	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)) {
 		flex-direction: column !important;
 		flex-wrap: wrap !important;
@@ -261,6 +290,11 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
 			flex-basis: 100% !important;
 			width: 100% !important;
 			max-width: 100% !important;
+		}
+
+		&.is-style-center-on-mobile {
+
+			@include columns.stacked;
 		}
 	}
 
@@ -281,17 +315,6 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
 		}
 	}
 
-	/* Plain 2-Column Container -> Default Stacking on Portrait Tablet */
-	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.has-background):not(.is-style-keep-2-up):not(.is-style-gutter-dividers):not(:has(> .wp-block-column:is(.has-background, .is-style-rounded-border, .is-style-rounded-corners, .is-style-outline-border, .is-style-card, .has-border-color, [class*="has-border-color"]))) {
-		flex-direction: column !important;
-		flex-wrap: wrap !important;
-
-		> .wp-block-column {
-			flex-basis: 100% !important;
-			width: 100% !important;
-			max-width: 100% !important;
-		}
-	}
 }
 
 /* -------------------------------------------------------------------------
@@ -310,6 +333,11 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
 			width: 100% !important;
 			max-width: 100% !important;
 		}
+	}
+
+	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile).is-style-center-on-mobile {
+
+		@include columns.stacked;
 	}
 
 	/* Horizontal hairlines strictly for standard stacked GUTTER DIVIDERS on mobile */

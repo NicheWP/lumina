@@ -118,11 +118,17 @@ $pan-slim-scale-end:        1.26 !default;
 /// @type Number
 $pan-slim-shift-x:          4.5% !default;
 
+/// Shallow viewport vertical jib travel translation ratio
+///
+/// @group Motion Engine
+/// @type Number
+$pan-slim-shift-y-ratio:    0.072 !default;
+
 /// Shallow viewport vertical jib travel translation offset
 ///
 /// @group Motion Engine
 /// @type Number
-$pan-slim-shift-y:          7.2% !default;
+$pan-slim-shift-y:          $pan-slim-shift-y-ratio * 100% !default;
 
 /// Path reference to motion badge indicator SVG icon
 ///
@@ -431,7 +437,7 @@ $var-duration: var(--wp--custom--animation--motion--duration-factor, 1);
 ///
 /// @group Motion Engine
 /// @type String
-$slim-scale-floor: calc(1 + max(2 * #{$pan-slim-shift-y} * #{$var-pan} + 0.02, (#{$pan-slim-scale-start} - 1) * #{$var-zoom}));
+$slim-scale-floor: calc(1 + max(2 * #{$pan-slim-shift-y-ratio} * #{$var-pan} + 0.02, (#{$pan-slim-scale-start} - 1) * #{$var-zoom}));
 
 :is(.is-style-pan-zoom, .is-style-pan-zoom-hover):is(
 	[style*="16/4.5"],

@@ -4,7 +4,7 @@
 /*--------------------------------------------------------------
 # LUMINA Navigation: Custom Block Styles (navigation_dividers.scss)
 --------------------------------------------------------------*/
-/* Declare divider color variable locked to contrast token (prevents link hover currentColor bleed) */
+/* Dynamic divider color bound to contextual currentColor */
 /* Desktop Submenu Dividers */
 .wp-block-navigation.is-style-nav-dividers .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container {
   width: 100%;
@@ -62,12 +62,19 @@
 }
 .wp-block-navigation.is-vertical.is-style-nav-dividers .wp-block-navigation__container,
 .wp-block-navigation.is-style-nav-dividers .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
-  /* Top-level parent nav items (has-child) */
+  /* Parent nav items (has-child):
+     Resolve divider color on the <li> (neutral container ink) and inherit it
+     on <a> so link hover/active color shifts never bleed into the border */
+}
+.wp-block-navigation.is-vertical.is-style-nav-dividers .wp-block-navigation__container .wp-block-navigation-item.has-child,
+.wp-block-navigation.is-style-nav-dividers .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container .wp-block-navigation-item.has-child {
+  border-bottom-color: var(--wp--custom--color--divider, color-mix(in srgb, currentColor 18%, transparent));
 }
 .wp-block-navigation.is-vertical.is-style-nav-dividers .wp-block-navigation__container .wp-block-navigation-item.has-child > .wp-block-navigation-item__content,
 .wp-block-navigation.is-style-nav-dividers .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container .wp-block-navigation-item.has-child > .wp-block-navigation-item__content {
   width: 100%;
-  border-bottom: 1px solid var(--wp--custom--color--divider, color-mix(in srgb, currentColor 18%, transparent));
+  border-bottom: 1px solid;
+  border-bottom-color: inherit;
 }
 .wp-block-navigation.is-vertical.is-style-nav-dividers .wp-block-navigation__container,
 .wp-block-navigation.is-style-nav-dividers .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {

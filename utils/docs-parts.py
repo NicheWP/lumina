@@ -1,20 +1,20 @@
-#!/bin/zsh
+#!/usr/bin/env python3
+# Title: Template Parts Documentation Generator
+# Description: Parses theme.json templateParts metadata and scans the parts directory to generate docs/parts.html and docs/parts.md.
+# Parameter: No arguments required; run directly or through npm.
+# Usage:
+#   python3 ./utils/docs-parts.py
+#   npm run docs:parts
 
-# Scope paths
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-THEME_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-DOCS_DIR="${THEME_ROOT}/docs"
-MD_FILE="${DOCS_DIR}/parts.md"
-HTML_FILE="${DOCS_DIR}/parts.html"
+import os, json
+from pathlib import Path
 
-mkdir -p "$DOCS_DIR"
-
-python3 - << 'EOF' "$THEME_ROOT" "$MD_FILE" "$HTML_FILE"
-import os, json, sys
-
-theme_root = sys.argv[1]
-md_file = sys.argv[2]
-html_file = sys.argv[3]
+THEME_ROOT = Path(__file__).resolve().parent.parent
+DOCS_DIR = THEME_ROOT / "docs"
+DOCS_DIR.mkdir(parents=True, exist_ok=True)
+theme_root = str(THEME_ROOT)
+md_file = str(DOCS_DIR / "parts.md")
+html_file = str(DOCS_DIR / "parts.html")
 
 theme_json_path = os.path.join(theme_root, "theme.json")
 parts_dir = os.path.join(theme_root, "parts")
@@ -126,4 +126,3 @@ with open(html_file, 'w', encoding='utf-8') as f:
     f.write(html_content)
 
 print(f"🎉 Generated both {md_file} and {html_file}")
-EOF
