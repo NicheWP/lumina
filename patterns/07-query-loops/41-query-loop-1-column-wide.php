@@ -11,7 +11,7 @@
 <div class="wp-block-query">
 
 	<!-- wp:post-template {"lock":{"move":true,"remove":true}} -->
-		<!-- wp:template-part {"slug":"content-article-wide","theme":"lumina"} /-->
+		<!-- wp:template-part {"slug":"content-article-wide"} /-->
 	<!-- /wp:post-template -->
 
 <!-- wp:group {"lock":{"move":true,"remove":true},"metadata":{"name":"Query Pagination"},"className":"is-style-no-padding","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->
