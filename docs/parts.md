@@ -18,6 +18,7 @@
 | **Demo Footer 4 Blocks Site Copyright** | `demo-footer-4-blocks-site-copyright` | `uncategorized` | Structural template part component. |
 | **Demo Footer 4 Blocks** | `demo-footer-4-blocks` | `uncategorized` | Structural template part component. |
 | **Demo Footer Compact Site Info** | `demo-footer-compact-site-info` | `uncategorized` | Structural template part component. |
+| **Demo Header Fixed** | `demo-header-fixed` | `uncategorized` | Structural template part component. |
 | **Featured image (linked)** | `featured-image-linked` | `image` | Structural template part component. |
 | **Linked slim featured image (16:4.5)** | `featured-image-slim-linked` | `image` | Structural template part component. |
 | **Slim featured image (16:4.5)** | `featured-image-slim` | `image` | Structural template part component. |
