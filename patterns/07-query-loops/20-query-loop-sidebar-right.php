@@ -12,7 +12,7 @@
 <div class="wp-block-columns alignwide main-content is-style-thick-gap"><!-- wp:column {"lock":{"move":true,"remove":true},"className":"content-column","style":{"spacing":{"margin":{"top":"0"}}}} -->
 <div class="wp-block-column content-column" style="margin-top:0">
 <!-- wp:post-template {"lock":{"move":true,"remove":true}} -->
-<!-- wp:template-part {"slug":"content-article-wide","theme":"lumina"} /-->
+<!-- wp:template-part {"slug":"content-article-wide"} /-->
 <!-- /wp:post-template -->
 
 <!-- wp:group {"lock":{"move":true,"remove":true},"metadata":{"name":"Query Pagination"},"className":"is-style-no-padding","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->
@@ -33,7 +33,7 @@
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"var(\u002d\u002dwp\u002d\u002dcustom\u002d\u002dsidebar\u002d\u002dwidth)","lock":{"move":true,"remove":true},"metadata":{"name":"Sidebar Column"},"className":"sidebar-column"} -->
-<div class="wp-block-column sidebar-column"><!-- wp:template-part {"slug":"sidebar","theme":"lumina","lock":{"move":true,"remove":true}} /--></div>
+<div class="wp-block-column sidebar-column"><!-- wp:template-part {"slug":"sidebar","lock":{"move":true,"remove":true}} /--></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:query -->
