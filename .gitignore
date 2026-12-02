@@ -4,7 +4,13 @@
 docs/cache/
 #docs/php/
 #docs/scss/
-.phpdoc/
+#docs/theme/
+/.phpdoc/*
+!/.phpdoc/template/
+/.phpdoc/template/*
+!/.phpdoc/template/css/
+/.phpdoc/template/css/*
+!/.phpdoc/template/css/custom.css.twig
 phpDocumentor.phar
 
 # ============================================

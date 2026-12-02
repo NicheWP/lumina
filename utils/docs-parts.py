@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Title: Template Parts Documentation Generator
-# Description: Parses theme.json templateParts metadata and scans the parts directory to generate docs/parts.html and docs/parts.md.
+# Description: Parses theme.json templateParts metadata and scans the parts directory to generate docs/theme/parts.html and docs/theme/parts.md.
 # Parameter: No arguments required; run directly or through npm.
 # Usage:
 #   python3 ./utils/docs-parts.py
@@ -10,7 +10,7 @@ import os, json
 from pathlib import Path
 
 THEME_ROOT = Path(__file__).resolve().parent.parent
-DOCS_DIR = THEME_ROOT / "docs"
+DOCS_DIR = THEME_ROOT / "docs" / "theme"
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
 theme_root = str(THEME_ROOT)
 md_file = str(DOCS_DIR / "parts.md")
@@ -92,7 +92,7 @@ html_content = f"""<!DOCTYPE html>
 	<div class="container">
 		<header>
 			<h1>Lumina Template Parts Catalog</h1>
-			<a href="index.html">&larr; Back to Documentation Portal</a>
+			<a href="../index.html">&larr; Back to Documentation Portal</a>
 		</header>
 		<table>
 			<thead>

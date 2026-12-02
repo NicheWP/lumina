@@ -20,7 +20,7 @@ While Lumina provides numerous color palettes and curated fonts, it's Global Sty
 * **Lumina Spacious:** An ultra-modern, fluid mood. Pairs soft, pebble-like forms and expansive spacing with playful, elastic motion.
 * **Lumina Minimal:** A refined, reduced-motion mood for a quieter, typographic focus. Interactive elements avoid pronounced scaling or shifting while retaining subtle feedback.
 
-See the [theme variables and style reference](https://nichewp.github.io/lumina/variables.html) for current implementation details.
+See the [theme variables and style reference](https://nichewp.github.io/lumina/theme/variables.html) for current implementation details.
 
 ## 1.3 Color Schemes & the Lumina Colors Engine
 
@@ -39,7 +39,7 @@ Lumina's color schemes offer distinct expressions of the theme's visual identity
 
 The Lumina Colors Engine and its semantic color registry connect each color role to theme-authored treatments for body text, headings, and links. This gives the theme author control over intended contrast relationships and supports accessible, coherent defaults. Creators should still check contrast when they customize colors and content; the engine does not guarantee WCAG compliance for every possible combination.
 
-See the [theme palette reference](https://nichewp.github.io/lumina/theme.html) for scheme colors and the [theme variables documentation](https://nichewp.github.io/lumina/variables.html) for custom variables.
+See the [theme palette reference](https://nichewp.github.io/lumina/theme/theme.html) for scheme colors and the [theme variables documentation](https://nichewp.github.io/lumina/theme/variables.html) for custom variables.
 
 ## 1.4 Typography & Curated Fonts
 
@@ -47,7 +47,7 @@ Lumina's default pairing uses Lato for body text and Raleway for headings. Lato 
 
 The theme also includes Lora for a more traditional serif voice, Open Sans as an alternate sans-serif, Style Script for decorative accents, and Roboto Mono for technical or code-like text. These additional families give creators more ways to shape a site's personality; they are options rather than required roles. 
 
-See the [theme variables and typography documentation](https://nichewp.github.io/lumina/variables.html).
+See the [theme variables and typography documentation](https://nichewp.github.io/lumina/theme/variables.html).
 
 ## 1.5 Ambient Light & Organic Depth
 
@@ -59,7 +59,7 @@ See the [SCSS technical documentation](https://nichewp.github.io/lumina/scss/ind
 
 Lumina includes a broad collection of templates, template parts, and block patterns so creators can shape the whole site, not just its colors and typography. Templates provide page-level starting points; template parts make shared areas such as headers and footers reusable; and patterns offer ready-to-insert sections and page compositions. Creators can adapt these building blocks in the Site Editor to suit their content and brand.
 
- Explore the documentation for [templates](https://nichewp.github.io/lumina/templates.html), [template parts](https://nichewp.github.io/lumina/parts.html), and [block patterns](https://nichewp.github.io/lumina/patterns.html).
+ Explore the documentation for [templates](https://nichewp.github.io/lumina/theme/templates.html), [template parts](https://nichewp.github.io/lumina/theme/parts.html), and [block patterns](https://nichewp.github.io/lumina/theme/patterns.html).
   
 # Section 2: Lumina Color Engine & Palette Guide
 
@@ -109,7 +109,7 @@ Lumina's patterns demonstrate how the semantic palette can establish hierarchy a
 
 Start with the purpose of a section—such as a primary action, a supporting feature, or a quiet content well—and choose a semantic color role to match. Lumina's curated editor palette and patterns provide consistent starting points, while creators remain free to adapt them. When using custom colors or importing patterns from another theme, review text and link contrast in context; color alone should not carry essential meaning.
 
-For exact palette values, see the [theme design tokens reference](https://nichewp.github.io/lumina/theme.html); for custom variables, see the [technical variables documentation](https://nichewp.github.io/lumina/variables.html).
+For exact palette values, see the [theme design tokens reference](https://nichewp.github.io/lumina/theme/theme.html); for custom variables, see the [technical variables documentation](https://nichewp.github.io/lumina/theme/variables.html).
 
 # Section 3: Digital Physics & Kinetic Effects Engine
 
@@ -164,7 +164,7 @@ The overlay is a visual hint, not a replacement for the underlying link or butto
 
 The physics configuration separates development output from visual debugging. `$lumina-dev-mode` defaults to off, using shared placeholder rules for production-oriented output; turning it on emits more distinct declarations that are easier to trace while developing. The independent `$lumina-debug` switch adds outlines for registry roles, wrappers, and veto boundaries. It also defaults to off, so debug outlines are not enabled in normal use.
 
-For the registry, selector, state, veto, and accessibility implementation details, see the [SCSS technical documentation](https://nichewp.github.io/lumina/scss/index.html). The [block pattern catalog](https://nichewp.github.io/lumina/patterns.html) shows how these behaviors support real page compositions.
+For the registry, selector, state, veto, and accessibility implementation details, see the [SCSS technical documentation](https://nichewp.github.io/lumina/scss/index.html). The [block pattern catalog](https://nichewp.github.io/lumina/theme/patterns.html) shows how these behaviors support real page compositions.
 
 # Section 4: WordPress Standards & Code Conventions
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Title: Block Patterns Catalog Generator
-# Description: Parses DocBlock metadata across PHP pattern files and generates docs/patterns.html and docs/patterns.md.
+# Description: Parses DocBlock metadata across PHP pattern files and generates docs/theme/patterns.html and docs/theme/patterns.md.
 # Parameter: No arguments required; run directly or through npm.
 # Usage:
 #   ./utils/docs-patterns.py
@@ -12,7 +12,7 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 THEME_ROOT = SCRIPT_DIR.parent
-DOCS_DIR = THEME_ROOT / "docs"
+DOCS_DIR = THEME_ROOT / "docs" / "theme"
 MD_FILE = DOCS_DIR / "patterns.md"
 HTML_FILE = DOCS_DIR / "patterns.html"
 
@@ -99,7 +99,7 @@ def main() -> None:
 	<div class="container">
 		<header>
 			<h1>Lumina Block Patterns Catalog</h1>
-			<a href="index.html">&larr; Back to Documentation Portal</a>
+			<a href="../index.html">&larr; Back to Documentation Portal</a>
 		</header>
 		<table>
 			<thead>

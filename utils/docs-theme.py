@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 theme_root = Path(__file__).resolve().parent.parent
-docs_dir = theme_root / "docs"
+docs_dir = theme_root / "docs" / "theme"
 docs_dir.mkdir(parents=True, exist_ok=True)
 md_file = docs_dir / "theme.md"
 html_file = docs_dir / "theme.html"
@@ -245,7 +245,7 @@ html_document = f"""<!DOCTYPE html>
         <header>
             <h1>Lumina Theme Design Tokens</h1>
             <p class="intro">Generated reference for selected JSON sections in the base theme and color style variations.</p>
-            <a href="index.html">&larr; Back to Documentation Portal</a>
+            <a href="../index.html">&larr; Back to Documentation Portal</a>
         </header>
         {''.join(html_sections)}
     </main>
