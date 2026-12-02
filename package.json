@@ -37,7 +37,7 @@
     "copy:readme": "shx cp readme.txt readme.md",
 
     "watch:docs-php": "onchange -k -d 500 \"inc/**/*.php\" \"functions.php\" -- npm run docs:php",
-    "watch:docs-scss": "onchange -k -d 500 \"src/scss/**/*.scss\" -- npm run docs:scss",
+    "watch:docs-scss": "onchange -k -d 500 \"src/scss/**/*.scss\" \".sassdoc/sassdoc-custom.css\" -- npm run docs:scss",
     "watch:docs-patterns": "onchange -k -d 500 \"patterns/**/*.php\" -- npm run docs:patterns",
     "watch:docs-parts": "onchange -k -d 500 \"parts/*.html\" -- npm run docs:parts",
     "watch:docs-templates": "onchange -k -d 500 \"templates/*.html\" -- npm run docs:templates",
@@ -53,7 +53,7 @@
     "patterns:test-page": "node utils/run-python.mjs utils/generate-test-pattern-page.py",
 
     "docs:php": "mkdir -p ./docs/php && rm -rf ./docs/php/* && phpdoc",
-    "docs:scss": "sassdoc src/scss --dest docs/scss",
+    "docs:scss": "sassdoc src/scss --dest docs/scss && printf '\\n' >> docs/scss/assets/css/main.css && cat .sassdoc/sassdoc-custom.css >> docs/scss/assets/css/main.css",
     "docs:patterns": "node utils/run-python.mjs utils/docs-patterns.py",
     "docs:parts": "node utils/run-python.mjs utils/docs-parts.py",
     "docs:templates": "node utils/run-python.mjs utils/docs-templates.py",
