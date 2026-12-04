@@ -1,0 +1,235 @@
+/* .sassdoc/sassdoc-custom.css */
+
+/* Our sassdoc color variables */
+:root {
+  --sd-bg: #111318;
+  --sd-surface: #191c24;
+  --sd-surface-alt: #222631;
+  --sd-border: #2e3340;
+  --sd-text: #e2e8f0;
+  --sd-text-muted: #94a3b8;
+  --sd-accent: #60a5fa;        /* Replaces default SassDoc pink */
+  --sd-accent-hover: #93c5fd;
+  --sd-code-bg: #0d0f14;
+}
+
+/* 1. Base Canvas & Typography */
+body,
+.main {
+  background-color: var(--sd-bg);
+  color: var(--sd-text);
+}
+
+a {
+  color: var(--sd-accent);
+}
+
+a:hover,
+a:focus {
+  color: var(--sd-accent-hover);
+}
+
+/* 2. Sidebar */
+.sidebar {
+  background-color: var(--sd-surface);
+  border-right: 1px solid var(--sd-border);
+  color: var(--sd-text);
+}
+
+.sidebar__header {
+  background-color: var(--sd-surface-alt);
+  border-bottom: 1px solid var(--sd-border);
+}
+
+.sidebar__title,
+.sidebar__item--heading a {
+  color: var(--sd-text);
+}
+
+.sidebar__item--sub-heading a,
+.sidebar__item a {
+  color: var(--sd-text-muted);
+}
+
+.sidebar__item a:hover,
+.sidebar__item.is-active a {
+  background-color: var(--sd-surface-alt);
+  color: var(--sd-accent);
+}
+
+.btn-toggle {
+  background-color: var(--sd-surface-alt);
+  border: 1px solid var(--sd-border);
+  color: var(--sd-text);
+}
+
+.btn-toggle:hover {
+  border-color: var(--sd-accent);
+  color: var(--sd-accent);
+}
+
+/* 3. Top Search Bar & Header */
+.header {
+  background-color: var(--sd-surface);
+  border-bottom: 1px solid var(--sd-border);
+}
+
+.searchbar__field {
+  background-color: var(--sd-bg);
+  border: 1px solid var(--sd-border);
+  color: var(--sd-text);
+}
+
+.searchbar__field:focus {
+  border-color: var(--sd-accent);
+  outline: none;
+}
+
+.searchbar__suggestions {
+  background-color: var(--sd-surface-alt);
+  border: 1px solid var(--sd-border);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.searchbar__suggestions li a {
+  color: var(--sd-text);
+}
+
+.searchbar__suggestions li a:hover,
+.searchbar__suggestions .selected a {
+  background-color: var(--sd-accent);
+  color: #0f172a;
+}
+
+/* 4. Section Headings & Item Cards */
+.main__heading {
+  color: var(--sd-text);
+  border-bottom: 1px solid var(--sd-border);
+}
+
+.main__heading--secondary {
+  color: var(--sd-text-muted);
+}
+
+.item__heading,
+.item__name {
+  color: var(--sd-accent);
+}
+
+.item__sub-heading {
+  color: var(--sd-text);
+  border-bottom: 1px solid var(--sd-border);
+}
+
+.item__access,
+.item__cross-type {
+  color: var(--sd-text-muted);
+}
+
+/* Replace pink bar under secondary section headings (VARIABLES, MIXINS, etc.) */
+.main__heading--secondary::before,
+.main__heading--secondary::after {
+  background-color: var(--sd-accent) !important;
+}
+
+/* Fix dark link text on hover across Requires/Used By pills, body links, and code links */
+a:hover,
+a:focus,
+a:hover code,
+a:focus code,
+.item a:hover,
+.item a:focus,
+.item__sub-heading + ul a:hover,
+.item__sub-heading + ul a:focus {
+  color: var(--sd-accent-hover) !important;
+  background-color: transparent;
+}
+
+/* Keep pill containers legible on hover inside Requires / Used by lists */
+.item li a:hover,
+.item li a:focus {
+  border-color: var(--sd-accent);
+}
+
+/* 5. Parameter & Map Tables */
+.item__parameters th,
+.item__parameters td {
+  border-color: var(--sd-border);
+  color: var(--sd-text);
+}
+
+.item__parameters thead th {
+  background-color: var(--sd-surface);
+  border-bottom: 2px solid var(--sd-accent);
+}
+
+.item__parameters tbody tr:nth-child(even) {
+  background-color: var(--sd-surface);
+}
+
+/* 6. Inline Code & Prism Syntax Blocks */
+p code,
+li code,
+td code,
+th code {
+  background-color: var(--sd-surface-alt);
+  color: var(--sd-accent-hover);
+  border: 1px solid var(--sd-border);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.item__code-wrapper,
+pre[class*="language-"] {
+  background-color: var(--sd-code-bg) !important;
+  border: 1px solid var(--sd-border);
+}
+
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #e2e8f0;
+  text-shadow: none;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #64748b;
+}
+
+.token.punctuation {
+  color: #94a3b8;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.variable {
+  color: #7dd3fc;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin {
+  color: #86efac;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #c4b5fd;
+}
+
+.token.function {
+  color: #fcd34d;
+}
+

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Title: Page Templates Catalog Generator
-# Description: Scans the templates directory and cross-references theme.json customTemplates metadata to generate docs/templates.html and docs/templates.md.
+# Description: Scans the templates directory and cross-references theme.json customTemplates metadata to generate docs/theme/templates.html and docs/theme/templates.md.
 # Parameter: No arguments required; run directly or through npm.
 # Usage:
 #   python3 ./utils/docs-templates.py
@@ -10,7 +10,7 @@ import os, json
 from pathlib import Path
 
 THEME_ROOT = Path(__file__).resolve().parent.parent
-DOCS_DIR = THEME_ROOT / "docs"
+DOCS_DIR = THEME_ROOT / "docs" / "theme"
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
 theme_root = str(THEME_ROOT)
 md_file = str(DOCS_DIR / "templates.md")
@@ -111,7 +111,7 @@ html_content = f"""<!DOCTYPE html>
 	<div class="container">
 		<header>
 			<h1>Lumina Page Templates Catalog</h1>
-			<a href="index.html">&larr; Back to Documentation Portal</a>
+			<a href="../index.html">&larr; Back to Documentation Portal</a>
 		</header>
 		<table>
 			<thead>

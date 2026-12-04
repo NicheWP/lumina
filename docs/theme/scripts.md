@@ -11,19 +11,19 @@ CROP=none SOURCE_DIR="./zz_unused/raw-photos" npm run images:crop
 npm run dir-tree
 npm run dir-tree -- assets/images
 ``` | `utils/dir-tree.py` |
-| **`docs-parts.py`** | `Python` | **Template Parts Documentation Generator**<br>Parses theme.json templateParts metadata and scans the parts directory to generate docs/parts.html and docs/parts.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
+| **`docs-parts.py`** | `Python` | **Template Parts Documentation Generator**<br>Parses theme.json templateParts metadata and scans the parts directory to generate docs/theme/parts.html and docs/theme/parts.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
 python3 ./utils/docs-parts.py
 npm run docs:parts
 ``` | `utils/docs-parts.py` |
-| **`docs-patterns.py`** | `Python` | **Block Patterns Catalog Generator**<br>Parses DocBlock metadata across PHP pattern files and generates docs/patterns.html and docs/patterns.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
+| **`docs-patterns.py`** | `Python` | **Block Patterns Catalog Generator**<br>Parses DocBlock metadata across PHP pattern files and generates docs/theme/patterns.html and docs/theme/patterns.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
 ./utils/docs-patterns.py
 npm run docs:patterns
 ``` | `utils/docs-patterns.py` |
-| **`docs-scripts.py`** | `Python` | **Build & Maintenance Scripts Catalog Generator**<br>Reads documentation headers from CLI utility scripts and generates docs/scripts.html and docs/scripts.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
+| **`docs-scripts.py`** | `Python` | **Build & Maintenance Scripts Catalog Generator**<br>Reads documentation headers from CLI utility scripts and generates docs/theme/scripts.html and docs/theme/scripts.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
 python3 ./utils/docs-scripts.py
 npm run docs:scripts
 ``` | `utils/docs-scripts.py` |
-| **`docs-templates.py`** | `Python` | **Page Templates Catalog Generator**<br>Scans the templates directory and cross-references theme.json customTemplates metadata to generate docs/templates.html and docs/templates.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
+| **`docs-templates.py`** | `Python` | **Page Templates Catalog Generator**<br>Scans the templates directory and cross-references theme.json customTemplates metadata to generate docs/theme/templates.html and docs/theme/templates.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
 python3 ./utils/docs-templates.py
 npm run docs:templates
 ``` | `utils/docs-templates.py` |
@@ -31,7 +31,7 @@ npm run docs:templates
 python3 ./utils/docs-theme.py
 npm run docs:theme
 ``` | `utils/docs-theme.py` |
-| **`docs-variables.py`** | `Python` | **Custom CSS Variables Specification Generator**<br>Scans theme.json, style variations, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/variables.html and docs/variables.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
+| **`docs-variables.py`** | `Python` | **Custom CSS Variables Specification Generator**<br>Scans theme.json, style variations, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/theme/variables.html and docs/theme/variables.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
 python3 ./utils/docs-variables.py
 npm run docs:variables
 ``` | `utils/docs-variables.py` |

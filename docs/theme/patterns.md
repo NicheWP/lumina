@@ -83,4 +83,3 @@
 | **Page Services** | `lumina/page-services` | `lumina, page` | Studio Capabilities and services overview page with technical feature breakdowns, pricing tables, facility details, interactive FAQ, and CTA. |
 | **Page Lumina** | `lumina/page-lumina` | `lumina, page` | Home Page with Lumina Theme Content |
 | **Page All Patterns TEST** | `lumina/page-all-patterns-test` | `lumina` | Page to test all Lumina theme Block Patterns |
-
