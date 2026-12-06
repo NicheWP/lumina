@@ -1,0 +1,18 @@
+/**
+ * File: 	theme-editor-ui.scss
+ * Theme: 	Lumina
+ *
+ * Styles for the outer block editor interface, including pattern preview frames.
+ */
+
+/* ==========================================================================
+   LUMINA THEME: EDITOR UI CSS styles
+   v1.0.0 Alpha
+   ========================================================================== */
+.block-editor-block-preview__container
+	.block-editor-block-preview__content
+	.block-editor-iframe__container
+	.block-editor-iframe__scale-container
+	iframe {
+	max-height: min(1200px, 100vw) !important;
+}

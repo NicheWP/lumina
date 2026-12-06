@@ -2,10 +2,11 @@
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js!./src/scss/theme-editor-styles.scss ***!
   \******************************************************************************************************************************************************************************************************************************/
 /**
- * File:	lumina-editor-styles.css
+ * File:	   theme-editor-styles.css
  * Theme:	Lumina
  * 
- * The stylesheet for the EDITOR.
+ * The stylesheet for the EDITOR. It contains front-end styles that need to 
+ * be overriden in the Editor for them to render properly.
  *
  * NOTE: This file is AUTO-GENERATED from the SASS source files 
  * in /src/scss/lumina-editor-styles.scss. Do not make updates here.
