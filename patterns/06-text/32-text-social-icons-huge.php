@@ -7,7 +7,7 @@
  * Block Types: core/social-links
  */
 ?>
-<!-- wp:group {"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->
+<!-- wp:group {"metadata":{"name":"Social Icons Huge"},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center"}} -->
 <div id="social-icons" class="wp-block-group">
 <!-- wp:social-links {"openInNewTab":true,"size":"has-huge-icon-size","className":"items-justified-right is-style-default","layout":{"type":"flex","justifyContent":"center","flexWrap":"nowrap","orientation":"horizontal"}} -->
 <ul class="wp-block-social-links has-huge-icon-size items-justified-right is-style-default">

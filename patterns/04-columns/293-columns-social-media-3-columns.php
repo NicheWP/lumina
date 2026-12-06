@@ -7,8 +7,8 @@
  * Block Types: core/columns, core/social-icons
  */
 ?>
-<!-- wp:columns {"align":"full","style":{"spacing":{"blockGap":"0px"}},"className":"alignfull is-style-no-gap"} -->
-<div class="wp-block-columns alignfull is-style-no-gap" id="social-3-columns"><!-- wp:column {"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"primary-alt","className":"is-style-default"} -->
+<!-- wp:columns {"metadata":{"name":"Social Cards"},"align":"full","style":{"spacing":{"blockGap":"0px"}},"className":"alignfull is-style-no-gap"} -->
+<div class="wp-block-columns alignfull is-style-no-gap" id="social-3-columns"><!-- wp:column {"metadata":{"name":"Social Card 1"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"primary-alt","className":"is-style-default"} -->
 <div class="wp-block-column is-style-default has-primary-alt-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":5} -->
 <h5 class="wp-block-heading" id="facebook"><?php esc_html_e("FACEBOOK", "lumina"); ?></h5>
 <!-- /wp:heading -->
@@ -22,7 +22,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"primary","className":"is-style-default"} -->
+<!-- wp:column {"metadata":{"name":"Social Card 2"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"primary","className":"is-style-default"} -->
 <div class="wp-block-column is-style-default has-primary-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":5} -->
 <h5 class="wp-block-heading" id="Pinterest">Pinterest</h5>
 <!-- /wp:heading -->
@@ -37,7 +37,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"primary-alt","className":"is-style-default"} -->
+<!-- wp:column {"metadata":{"name":"Social Card 3"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"primary-alt","className":"is-style-default"} -->
 <div class="wp-block-column is-style-default has-primary-alt-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":5} -->
 <h5 class="wp-block-heading" id="instagram"><?php esc_html_e("INSTAGRAM", "lumina"); ?></h5>
 <!-- /wp:heading -->

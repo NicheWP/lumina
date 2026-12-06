@@ -7,9 +7,9 @@
  * Block Types: core/columns
  */
 ?>
-<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 3 Columns","categories":["lumina","column","featured"]},"align":"full","layout":{"type":"constrained"},"anchor":"features-3-columns"} -->
-<div class="wp-block-group alignfull" id="features-3-columns"><!-- wp:columns {"align":"wide"} -->
-<div class="wp-block-columns alignwide"><!-- wp:column {"width":"33.33%","className":"is-style-rounded-border is-style-first-on-mobile"} -->
+<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 3 Columns","categories":["lumina","column","featured"]},"align":"full","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull"><!-- wp:columns {"metadata":{"name":"Feature Columns"},"align":"wide"} -->
+<div class="wp-block-columns alignwide"><!-- wp:column {"metadata":{"name":"Feature 1"},"width":"33.33%","className":"is-style-rounded-border is-style-first-on-mobile"} -->
 <div class="wp-block-column is-style-rounded-border is-style-first-on-mobile" style="flex-basis:33.33%"><!-- wp:icon {"icon":"core/shadow","align":"center","className":"is-style-round","backgroundColor":"primary-subtle","ariaLabel":"Lighting Icon"} /-->
 
 <!-- wp:heading {"level":3,"style":{"typography":{"textAlign":"center"}}} -->
@@ -21,7 +21,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"width":"33.33%","className":"is-style-rounded-border"} -->
+<!-- wp:column {"metadata":{"name":"Feature 2"},"width":"33.33%","className":"is-style-rounded-border"} -->
 <div class="wp-block-column is-style-rounded-border" style="flex-basis:33.33%"><!-- wp:icon {"icon":"lumina/card","align":"center","className":"is-style-round","backgroundColor":"secondary-subtle","ariaLabel":"Narrative Icon"} /-->
 
 <!-- wp:heading {"level":3,"style":{"typography":{"textAlign":"center"}}} -->
@@ -33,7 +33,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"width":"33.33%","className":"is-style-rounded-border"} -->
+<!-- wp:column {"metadata":{"name":"Feature 3"},"width":"33.33%","className":"is-style-rounded-border"} -->
 <div class="wp-block-column is-style-rounded-border" style="flex-basis:33.33%"><!-- wp:icon {"icon":"lumina/users","align":"center","className":"is-style-round","backgroundColor":"tertiary-subtle","ariaLabel":"Workflow Icon"} /-->
 
 <!-- wp:heading {"level":3,"style":{"typography":{"textAlign":"center"}}} -->

@@ -7,9 +7,9 @@
  * Block Types: core/columns
  */
 ?>
-<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 4 Columns","categories":["lumina","column","featured"]},"align":"full","layout":{"type":"constrained"},"anchor":"features-4-columns"} -->
-<div class="wp-block-group alignfull" id="features-4-columns"><!-- wp:columns {"align":"wide"} -->
-<div class="wp-block-columns alignwide"><!-- wp:column {"className":"is-style-rounded-border"} -->
+<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 4 Columns","categories":["lumina","column","featured"]},"align":"full","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull"><!-- wp:columns {"metadata":{"name":"Feature Columns"},"align":"wide"} -->
+<div class="wp-block-columns alignwide"><!-- wp:column {"metadata":{"name":"Feature 1"},"className":"is-style-rounded-border"} -->
 <div class="wp-block-column is-style-rounded-border"><!-- wp:icon {"icon":"core/shadow","align":"center","className":"is-style-round","backgroundColor":"primary-subtle","ariaLabel":"Light Icon"} /-->
 
 <!-- wp:heading {"level":3,"style":{"typography":{"textAlign":"center"}}} -->
@@ -21,7 +21,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"className":"is-style-rounded-border"} -->
+<!-- wp:column {"metadata":{"name":"Feature 2"},"className":"is-style-rounded-border"} -->
 <div class="wp-block-column is-style-rounded-border"><!-- wp:icon {"icon":"core/table","align":"center","className":"is-style-round","backgroundColor":"secondary-subtle","ariaLabel":"Precision Icon"} /-->
 
 <!-- wp:heading {"level":3,"style":{"typography":{"textAlign":"center"}}} -->
@@ -33,7 +33,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"className":"is-style-rounded-border"} -->
+<!-- wp:column {"metadata":{"name":"Feature 3"},"className":"is-style-rounded-border"} -->
 <div class="wp-block-column is-style-rounded-border"><!-- wp:icon {"icon":"core/image","align":"center","className":"is-style-round","backgroundColor":"tertiary-subtle","ariaLabel":"Production Icon"} /-->
 
 <!-- wp:heading {"level":3,"style":{"typography":{"textAlign":"center"}}} -->
@@ -45,7 +45,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"className":"is-style-rounded-border"} -->
+<!-- wp:column {"metadata":{"name":"Feature 4"},"className":"is-style-rounded-border"} -->
 <div class="wp-block-column is-style-rounded-border"><!-- wp:icon {"icon":"core/verse","align":"center","className":"is-style-round","backgroundColor":"primary-subtle","ariaLabel":"Commissions Icon"} /-->
 
 <!-- wp:heading {"level":3,"style":{"typography":{"textAlign":"center"}}} -->

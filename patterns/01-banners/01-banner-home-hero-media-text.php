@@ -7,9 +7,9 @@
  * Block Types: core/group, core/media-text
  */
 ?>
-<!-- wp:group {"metadata":{"name":"Home Banner Media \u0026 Text"},"align":"full","gradient":"primary","layout":{"type":"constrained"},"anchor":"banner-home-hero-media-text"} -->
-<div class="wp-block-group alignfull has-primary-gradient-background has-background" id="banner-home-hero-media-text">
-	<!-- wp:media-text {"align":"wide","mediaPosition":"right","linkDestination":"none","mediaType":"image","mediaWidth":45,"mediaSizeSlug":"cropped-large","imageFill":false,"className":"is-style-pan-zoom is-style-default"} -->
+<!-- wp:group {"metadata":{"name":"Home Banner Media \u0026 Text"},"align":"full","gradient":"primary","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-primary-gradient-background has-background">
+	<!-- wp:media-text {"metadata":{"name":"Media and Text"},"align":"wide","mediaPosition":"right","linkDestination":"none","mediaType":"image","mediaWidth":45,"mediaSizeSlug":"cropped-large","imageFill":false,"className":"is-style-pan-zoom is-style-default"} -->
 	<div class="wp-block-media-text alignwide has-media-on-the-right is-stacked-on-mobile is-style-pan-zoom is-style-default" style="grid-template-columns:auto 45%">
 		<div class="wp-block-media-text__content">
 			<!-- wp:site-title {"isLink":false,"style":{"typography":{"lineHeight":"1.2"}},"fontSize":"huge"} /-->

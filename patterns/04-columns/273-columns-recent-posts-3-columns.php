@@ -7,10 +7,10 @@
  * Block Types: core/columns
  */
 ?>
-<!-- wp:group {"metadata":{"name":"Columns 3 Recent Posts"},"align":"wide","layout":{"type":"constrained"},"anchor":"columns-3-recent-posts"} -->
-<div class="wp-block-group alignwide" id="columns-3-recent-posts">
-<!-- wp:heading {"align":"wide","className":"is-style-separator","style":{"typography":{"textAlign":"left"}},"anchor":"columns-3-recent-posts"} -->
-<h2 class="wp-block-heading has-text-align-left alignwide is-style-separator" id="our-recent-posts"><?php esc_html_e("Journal & Studio Notes", "lumina"); ?></h2>
+<!-- wp:group {"metadata":{"name":"Columns 3 Recent Posts"},"align":"wide","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:heading {"align":"wide","className":"is-style-separator","style":{"typography":{"textAlign":"left"}}} -->
+<h2 class="wp-block-heading has-text-align-left alignwide is-style-separator"><?php esc_html_e("Journal & Studio Notes", "lumina"); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"align":"wide","className":"is-style-default","style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
@@ -23,8 +23,8 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"queryId":19,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"taxQuery":null,"parents":[],"format":[],"excludeCurrent":null},"align":"wide","className":"is-style-gutter-dividers"} -->
-<div class="wp-block-query alignwide is-style-gutter-dividers"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"220px"}} -->
+<!-- wp:query {"metadata":{"name":"Recent Posts Query"},"queryId":19,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false,"taxQuery":null,"parents":[],"format":[],"excludeCurrent":null},"align":"wide","className":"is-style-gutter-dividers"} -->
+<div class="wp-block-query alignwide is-style-gutter-dividers"><!-- wp:post-template {"metadata":{"name":"Post Grid"},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"220px"}} -->
 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/4.5","sizeSlug":"cropped-large","className":"is-style-default"} /-->
 
 <!-- wp:post-title {"level":4,"isLink":true} /-->

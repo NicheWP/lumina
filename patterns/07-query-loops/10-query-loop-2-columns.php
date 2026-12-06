@@ -7,10 +7,10 @@
  * Block Types: core/query
  */
 ?>
-<!-- wp:query {"query":{"perPage":"10","pages":0,"offset":0,"postType":"post","categoryIds":[],"tagIds":[],"order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"displayLayout":{"type":"flex","columns":2},"layout":{"type":"constrained"},"lock":{"move":true,"remove":true}} -->
+<!-- wp:query {"metadata":{"name":"Posts Query 2 Columns"},"query":{"perPage":"10","pages":0,"offset":0,"postType":"post","categoryIds":[],"tagIds":[],"order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"displayLayout":{"type":"flex","columns":2},"layout":{"type":"constrained"},"lock":{"move":true,"remove":true}} -->
 <div class="wp-block-query">
 
-<!-- wp:post-template {"lock":{"move":true,"remove":true},"align":"wide","layout":{"type":"grid","columnCount":2}} -->
+<!-- wp:post-template {"metadata":{"name":"Post Grid"},"lock":{"move":true,"remove":true},"align":"wide","layout":{"type":"grid","columnCount":2}} -->
 	<!-- wp:template-part {"slug":"content-article"} /-->
 <!-- /wp:post-template -->
 

@@ -7,8 +7,8 @@
  * Block Types: core/buttons
  */
 ?>
-<!-- wp:group {"metadata":{"name":"Call-to-Action Rounded"},"align":"wide","className":"is-style-rounded-border","backgroundColor":"secondary","layout":{"type":"constrained"},"anchor":"call-to-action-rounded"} -->
-<div class="wp-block-group alignwide is-style-rounded-border has-secondary-background-color has-background" id="call-to-action-rounded"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}}} -->
+<!-- wp:group {"metadata":{"name":"Call-to-Action Rounded"},"align":"wide","className":"is-style-rounded-border","backgroundColor":"secondary","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide is-style-rounded-border has-secondary-background-color has-background"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}}} -->
 <h2 class="wp-block-heading has-text-align-center"><?php esc_html_e("Have a Commission in Mind?", "lumina"); ?></h2>
 <!-- /wp:heading -->
 

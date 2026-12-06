@@ -7,18 +7,18 @@
  * Block Types: core/columns
  */
 ?>
-<!-- wp:group {"metadata":{"categories":["lumina","column","team","featured"],"name":"Team 4 People"},"align":"wide","className":"is-style-gutter-dividers","layout":{"type":"constrained"},"anchor":"team-4-people"} -->
-<div class="wp-block-group alignwide is-style-gutter-dividers" id="team-4-people"><!-- wp:heading {"className":"is-style-separator","style":{"typography":{"textAlign":"center"}},"anchor":"team-4-heading"} -->
-<h2 class="wp-block-heading has-text-align-center is-style-separator" id="team-4-heading"><?php esc_html_e("The Studio Collective", "lumina"); ?></h2>
+<!-- wp:group {"metadata":{"categories":["lumina","column","team","featured"],"name":"Team 4 People"},"align":"wide","className":"is-style-gutter-dividers","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide is-style-gutter-dividers"><!-- wp:heading {"className":"is-style-separator","style":{"typography":{"textAlign":"center"}}} -->
+<h2 class="wp-block-heading has-text-align-center is-style-separator"><?php esc_html_e("The Studio Collective", "lumina"); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:columns {"align":"wide","className":"is-style-gutter-dividers"} -->
-<div class="wp-block-columns alignwide is-style-gutter-dividers"><!-- wp:column {"width":""} -->
+<!-- wp:columns {"metadata":{"name":"Team Members"},"align":"wide","className":"is-style-gutter-dividers"} -->
+<div class="wp-block-columns alignwide is-style-gutter-dividers"><!-- wp:column {"metadata":{"name":"Team Member 1"},"width":""} -->
 <div class="wp-block-column"><!-- wp:image {"width":"auto","height":"300px","aspectRatio":"3/4","scale":"cover","sizeSlug":"medium","linkDestination":"none","align":"center","className":"is-style-rounded-corners","style":{"border":{"radius":{"topLeft":"var:preset|border-radius|lg","topRight":"var:preset|border-radius|lg","bottomLeft":"var:preset|border-radius|lg","bottomRight":"var:preset|border-radius|lg"}}}} -->
 <figure class="wp-block-image aligncenter size-medium is-resized has-custom-border is-style-rounded-corners"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/team/male-01.webp" ) ); ?>" alt="" class="" style="border-top-left-radius:var(--wp--preset--border-radius--lg);border-top-right-radius:var(--wp--preset--border-radius--lg);border-bottom-left-radius:var(--wp--preset--border-radius--lg);border-bottom-right-radius:var(--wp--preset--border-radius--lg);aspect-ratio:3/4;object-fit:cover;width:auto;height:300px"/></figure>
 <!-- /wp:image -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<!-- wp:group {"metadata":{"name":"Team Member 1 Details"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"has-text-align-center","fontSize":"medium"} -->
 <p class="has-text-align-center has-medium-font-size"><strong><?php esc_html_e("Julian Vance", "lumina"); ?></strong></p>
 <!-- /wp:paragraph -->
@@ -41,12 +41,12 @@
 <!-- /wp:social-links --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"width":""} -->
+<!-- wp:column {"metadata":{"name":"Team Member 2"},"width":""} -->
 <div class="wp-block-column"><!-- wp:image {"width":"auto","height":"300px","aspectRatio":"3/4","scale":"cover","sizeSlug":"medium","linkDestination":"none","align":"center","className":"is-style-rounded-corners","style":{"border":{"radius":{"topLeft":"var:preset|border-radius|lg","topRight":"var:preset|border-radius|lg","bottomLeft":"var:preset|border-radius|lg","bottomRight":"var:preset|border-radius|lg"}}}} -->
 <figure class="wp-block-image aligncenter size-medium is-resized has-custom-border is-style-rounded-corners"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/team/female-01.webp" ) ); ?>" alt="" class="" style="border-top-left-radius:var(--wp--preset--border-radius--lg);border-top-right-radius:var(--wp--preset--border-radius--lg);border-bottom-left-radius:var(--wp--preset--border-radius--lg);border-bottom-right-radius:var(--wp--preset--border-radius--lg);aspect-ratio:3/4;object-fit:cover;width:auto;height:300px"/></figure>
 <!-- /wp:image -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<!-- wp:group {"metadata":{"name":"Team Member 2 Details"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"has-text-align-center","fontSize":"medium"} -->
 <p class="has-text-align-center has-medium-font-size"><strong><?php esc_html_e("Elena Rostova", "lumina"); ?></strong></p>
 <!-- /wp:paragraph -->
@@ -69,12 +69,12 @@
 <!-- /wp:social-links --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"width":""} -->
+<!-- wp:column {"metadata":{"name":"Team Member 3"},"width":""} -->
 <div class="wp-block-column"><!-- wp:image {"width":"auto","height":"300px","aspectRatio":"3/4","scale":"cover","sizeSlug":"medium","linkDestination":"none","align":"center","className":"is-style-rounded-corners","style":{"border":{"radius":{"topLeft":"var:preset|border-radius|lg","topRight":"var:preset|border-radius|lg","bottomLeft":"var:preset|border-radius|lg","bottomRight":"var:preset|border-radius|lg"}}}} -->
 <figure class="wp-block-image aligncenter size-medium is-resized has-custom-border is-style-rounded-corners"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/team/female-02.webp" ) ); ?>" alt="" class="" style="border-top-left-radius:var(--wp--preset--border-radius--lg);border-top-right-radius:var(--wp--preset--border-radius--lg);border-bottom-left-radius:var(--wp--preset--border-radius--lg);border-bottom-right-radius:var(--wp--preset--border-radius--lg);aspect-ratio:3/4;object-fit:cover;width:auto;height:300px"/></figure>
 <!-- /wp:image -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<!-- wp:group {"metadata":{"name":"Team Member 3 Details"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"has-text-align-center","fontSize":"medium"} -->
 <p class="has-text-align-center has-medium-font-size"><strong><?php esc_html_e("Sienna Hayes", "lumina"); ?></strong></p>
 <!-- /wp:paragraph -->
@@ -97,12 +97,12 @@
 <!-- /wp:social-links --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"width":""} -->
+<!-- wp:column {"metadata":{"name":"Team Member 4"},"width":""} -->
 <div class="wp-block-column"><!-- wp:image {"width":"auto","height":"300px","aspectRatio":"3/4","scale":"cover","sizeSlug":"medium","linkDestination":"none","align":"center","className":"is-style-rounded-corners","style":{"border":{"radius":{"topLeft":"var:preset|border-radius|lg","topRight":"var:preset|border-radius|lg","bottomLeft":"var:preset|border-radius|lg","bottomRight":"var:preset|border-radius|lg"}}}} -->
 <figure class="wp-block-image aligncenter size-medium is-resized has-custom-border is-style-rounded-corners"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/team/male-02.webp" ) ); ?>" alt="" class="" style="border-top-left-radius:var(--wp--preset--border-radius--lg);border-top-right-radius:var(--wp--preset--border-radius--lg);border-bottom-left-radius:var(--wp--preset--border-radius--lg);border-bottom-right-radius:var(--wp--preset--border-radius--lg);aspect-ratio:3/4;object-fit:cover;width:auto;height:300px"/></figure>
 <!-- /wp:image -->
 
-<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<!-- wp:group {"metadata":{"name":"Team Member 4 Details"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"className":"has-text-align-center","fontSize":"medium"} -->
 <p class="has-text-align-center has-medium-font-size"><strong><?php esc_html_e("Lucas Bennett", "lumina"); ?></strong></p>
 <!-- /wp:paragraph -->
