@@ -12,5 +12,6 @@
     ],
     "editor.codeActionsOnSave": {
         "source.fixAll.stylelint": "explicit"
-    }
+    },
+    "chat.permissions.default": "autopilot"
 }
