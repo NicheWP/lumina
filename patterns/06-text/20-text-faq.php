@@ -6,11 +6,11 @@
  * Categories: lumina, text
  */
 ?>
-<!-- wp:group {"metadata":{"name":"FAQ 2 Columns"},"align":"full","layout":{"type":"constrained"},"anchor":"faq-2-columns"} -->
-<div class="wp-block-group alignfull" id="faq-2-columns">
-	<!-- wp:columns {"align":"wide"} -->
+<!-- wp:group {"metadata":{"name":"FAQ 2 Columns"},"align":"full","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull">
+	<!-- wp:columns {"metadata":{"name":"FAQ Layout"},"align":"wide"} -->
 	<div class="wp-block-columns alignwide">
-		<!-- wp:column {"width":"33.33%","className":"is-style-first-on-mobile","style":{"spacing":{"padding":{"right":"var:preset|spacing|40"}}}} -->
+		<!-- wp:column {"metadata":{"name":"FAQ Sidebar"},"width":"33.33%","className":"is-style-first-on-mobile","style":{"spacing":{"padding":{"right":"var:preset|spacing|40"}}}} -->
 		<div class="wp-block-column is-style-first-on-mobile" style="padding-right:var(--wp--preset--spacing--40);flex-basis:33.33%">
 			<!-- wp:heading {"className":"is-style-separator"} -->
 			<h2 class="wp-block-heading is-style-separator"><?php esc_html_e( "Frequently Asked Questions", "lumina" ); ?></h2>
@@ -22,7 +22,7 @@
 		</div>
 		<!-- /wp:column -->
 
-		<!-- wp:column {"width":"66.66%"} -->
+		<!-- wp:column {"metadata":{"name":"FAQ Questions"},"width":"66.66%"} -->
 		<div class="wp-block-column" style="flex-basis:66.66%">
 			<!-- wp:details {"showContent":true} -->
 			<details class="wp-block-details" open><summary><?php esc_html_e( "What should I expect during an initial consultation?", "lumina" ); ?></summary><!-- wp:paragraph -->

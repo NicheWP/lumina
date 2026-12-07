@@ -45,7 +45,7 @@
 	<div class="container">
 		<header>
 			<h1>Lumina Theme Utilities & Build Scripts Catalog</h1>
-			<a href="index.html">&larr; Back to Documentation Portal</a>
+			<a href="../index.html">&larr; Back to Documentation Portal</a>
 		</header>
 		<table>
 			<thead>
@@ -87,7 +87,7 @@ npm run dir-tree -- assets/images</pre>
 					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Template Parts Documentation Generator</div>
-						<div class="desc-text">Parses theme.json templateParts metadata and scans the parts directory to generate docs/parts.html and docs/parts.md.</div>
+						<div class="desc-text">Parses theme.json templateParts metadata and scans the parts directory to generate docs/theme/parts.html and docs/theme/parts.md.</div>
 						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required; run directly or through npm.</li></ul>
 						<div class="params-header">Usage Examples:</div><pre>python3 ./utils/docs-parts.py
 npm run docs:parts</pre>
@@ -99,7 +99,7 @@ npm run docs:parts</pre>
 					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Block Patterns Catalog Generator</div>
-						<div class="desc-text">Parses DocBlock metadata across PHP pattern files and generates docs/patterns.html and docs/patterns.md.</div>
+						<div class="desc-text">Parses DocBlock metadata across PHP pattern files and generates docs/theme/patterns.html and docs/theme/patterns.md.</div>
 						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required; run directly or through npm.</li></ul>
 						<div class="params-header">Usage Examples:</div><pre>./utils/docs-patterns.py
 npm run docs:patterns</pre>
@@ -111,7 +111,7 @@ npm run docs:patterns</pre>
 					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Build &amp; Maintenance Scripts Catalog Generator</div>
-						<div class="desc-text">Reads documentation headers from CLI utility scripts and generates docs/scripts.html and docs/scripts.md.</div>
+						<div class="desc-text">Reads documentation headers from CLI utility scripts and generates docs/theme/scripts.html and docs/theme/scripts.md.</div>
 						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required; run directly or through npm.</li></ul>
 						<div class="params-header">Usage Examples:</div><pre>python3 ./utils/docs-scripts.py
 npm run docs:scripts</pre>
@@ -123,7 +123,7 @@ npm run docs:scripts</pre>
 					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Page Templates Catalog Generator</div>
-						<div class="desc-text">Scans the templates directory and cross-references theme.json customTemplates metadata to generate docs/templates.html and docs/templates.md.</div>
+						<div class="desc-text">Scans the templates directory and cross-references theme.json customTemplates metadata to generate docs/theme/templates.html and docs/theme/templates.md.</div>
 						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required; run directly or through npm.</li></ul>
 						<div class="params-header">Usage Examples:</div><pre>python3 ./utils/docs-templates.py
 npm run docs:templates</pre>
@@ -147,7 +147,7 @@ npm run docs:theme</pre>
 					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Custom CSS Variables Specification Generator</div>
-						<div class="desc-text">Scans theme.json, style variations, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/variables.html and docs/variables.md.</div>
+						<div class="desc-text">Scans theme.json, style variations, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/theme/variables.html and docs/theme/variables.md.</div>
 						<div class="params-header">Options &amp; Parameters:</div><ul class="params-list"><li>No arguments required; run directly or through npm.</li></ul>
 						<div class="params-header">Usage Examples:</div><pre>python3 ./utils/docs-variables.py
 npm run docs:variables</pre>
@@ -155,7 +155,7 @@ npm run docs:variables</pre>
 					<td><code>utils/docs-variables.py</code></td>
 				</tr>
 				<tr>
-					<td><strong><code>generate-test-pattern-page.py</code></strong></td>
+					<td><strong><code>patterns-page.py</code></strong></td>
 					<td><span class="badge badge-python">Python</span></td>
 					<td>
 						<div class="script-title">Master Test Pattern Generator</div>
@@ -164,7 +164,7 @@ npm run docs:variables</pre>
 						<div class="params-header">Usage Examples:</div><pre>npm run patterns:test-page
 npm run patterns:test-page -- 01-banners</pre>
 					</td>
-					<td><code>utils/generate-test-pattern-page.py</code></td>
+					<td><code>utils/patterns-page.py</code></td>
 				</tr>
 				<tr>
 					<td><strong><code>patterns2php.py</code></strong></td>

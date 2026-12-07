@@ -6,8 +6,8 @@
  * Categories: lumina, text
  */
 ?>
-<!-- wp:group {"align":"full","anchor":"site-title-and-motto","metadata":{"name":"Site Title and Motto"},"backgroundColor":"secondary","className":"is-style-default","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull is-style-default has-secondary-background-color has-background" id="site-title-and-motto">
+<!-- wp:group {"align":"full","metadata":{"name":"Site Title and Motto"},"backgroundColor":"secondary","className":"is-style-default","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull is-style-default has-secondary-background-color has-background">
 <!-- wp:site-title {"level":2,"textAlign":"center","isLink":false,"fontSize":"x-large"} /-->
 
 <!-- wp:paragraph {"align":"center","fontSize":"medium"} -->

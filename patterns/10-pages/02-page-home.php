@@ -11,8 +11,8 @@
 
 <!-- wp:pattern {"slug":"lumina/columns-site-motto-details"} /-->
 
-<!-- wp:group {"metadata":{"name":"Intro + Text"},"align":"full","layout":{"type":"constrained"},"anchor":"intro-text"} -->
-<div class="wp-block-group alignfull" id="intro-text">
+<!-- wp:group {"metadata":{"name":"Intro + Text"},"align":"full","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull">
 <!-- wp:columns {"align":"wide","metadata":{"name":"Split w/Heading Left"}} -->
 <div class="wp-block-columns alignwide">
 	<!-- wp:column {"width":"33.33%","metadata":{"name":"Heading"}} -->
@@ -40,8 +40,8 @@
 
 <!-- wp:pattern {"slug":"lumina/columns-features-dividers-3x2"} /-->
 
-<!-- wp:group {"metadata":{"name":"Intro + Text"},"align":"full","layout":{"type":"constrained"},"anchor":"intro-text"} -->
-<div class="wp-block-group alignfull" id="intro-text">
+<!-- wp:group {"metadata":{"name":"Intro + Text"},"align":"full","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull">
 <!-- wp:columns {"align":"wide","metadata":{"name":"Split w/Content Left"},"anchor":"feature-grid"} -->
 <div class="wp-block-columns alignwide" id="feature-grid">
 	<!-- wp:column {"width":"66.66%","metadata":{"name":"Content"}} -->

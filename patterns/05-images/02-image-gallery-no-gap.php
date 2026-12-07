@@ -7,8 +7,8 @@
  * Block Types: core/gallery
  */
 ?>
-<!-- wp:group {"metadata":{"name":"Image Gallery 2"},"align":"wide","layout":{"type":"constrained"},"anchor":"image-gallery-no-gap"} -->
-<div class="wp-block-group alignwide" id="image-gallery-no-gap"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}}} -->
+<!-- wp:group {"metadata":{"name":"Image Gallery 2"},"align":"wide","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}}} -->
 <h2 class="wp-block-heading has-text-align-center"><?php esc_html_e("Featured Showcase", "lumina"); ?></h2>
 <!-- /wp:heading -->
 

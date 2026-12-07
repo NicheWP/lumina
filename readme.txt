@@ -53,6 +53,13 @@ This will retain your changes while still allowing to load the main Lumina theme
 
 == Changelog ==
 
+= v1.0.0 Beta =
+December 5, 2026
+
+* Audited and hardened PHP, JavaScript, SCSS, color variations, templates, patterns, and build tooling
+* Improved child-theme fallback image handling and pattern persistence
+* Improved block-editor pattern previews and List View metadata
+
 = v1.0.0 Alpha = 
 September 20, 2026
 

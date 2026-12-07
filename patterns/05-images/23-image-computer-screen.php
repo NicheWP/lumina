@@ -7,8 +7,8 @@
  * Block Types: core/image
  */
 ?>
-<!-- wp:group {"metadata":{"categories":["lumina","media"],"name":"Image Computer Screen"},"align":"wide","style":{"spacing":{"padding":{"bottom":"0px"}}},"layout":{"type":"constrained"},"anchor":"computer-screen"} -->
-<div class="wp-block-group alignwide" id="computer-screen" style="padding-bottom:0px"><!-- wp:heading {"placeholder":"Image Computer Screen with Title and Text Above","className":"is-style-separator","style":{"typography":{"textAlign":"center"}}} -->
+<!-- wp:group {"metadata":{"categories":["lumina","media"],"name":"Image Computer Screen"},"align":"wide","style":{"spacing":{"padding":{"bottom":"0px"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide" style="padding-bottom:0px"><!-- wp:heading {"placeholder":"Image Computer Screen with Title and Text Above","className":"is-style-separator","style":{"typography":{"textAlign":"center"}}} -->
 <h2 class="wp-block-heading has-text-align-center is-style-separator">
 <?php esc_html_e("Showcase Your Screenshots", "lumina"); ?></h2>
 <!-- /wp:heading -->

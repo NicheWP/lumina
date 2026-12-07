@@ -12,6 +12,80 @@
  */
  
 ( function( $ ) {
+
+	const safeStorage = {
+		get: function( key ) {
+			try {
+				return window.localStorage.getItem( key );
+			} catch ( error ) {
+				return null;
+			}
+		},
+		set: function( key, value ) {
+			try {
+				window.localStorage.setItem( key, value );
+				return true;
+			} catch ( error ) {
+				return false;
+			}
+		}
+	};
+
+	function hashString( value ) {
+		let hash = 5381;
+
+		for ( let index = 0; index < value.length; index++ ) {
+			hash = ( ( hash * 33 ) ^ value.charCodeAt( index ) ) >>> 0;
+		}
+
+		return hash.toString( 36 );
+	}
+
+	function getDetailsSummary( $details ) {
+		const summary = $details[0].querySelector( 'summary' );
+
+		return summary
+			? summary.textContent.replace( /\s+/g, ' ' ).trim().toLocaleLowerCase()
+			: '';
+	}
+
+	function getDetailsStorageKey( $details, index ) {
+		const detailsId = $details.attr( 'id' );
+
+		if ( detailsId ) {
+			return 'details_state_' + detailsId;
+		}
+
+		const pagePath = window.location.pathname.replace( /[^a-zA-Z0-9]/g, '_' );
+		const containerId = $details.closest( '[id]' ).attr( 'id' ) || 'global';
+		const summary = getDetailsSummary( $details );
+
+		if ( ! summary ) {
+			return 'details_state_' + pagePath + '_' + containerId + '_ordinal_' + index;
+		}
+
+		const summaryHash = hashString( summary );
+		let occurrence = 0;
+
+		$( 'details' ).each( function() {
+			if ( this === $details[0] ) {
+				return false;
+			}
+
+			const $previousDetails = $( this );
+			const previousContainerId = $previousDetails.closest( '[id]' ).attr( 'id' ) || 'global';
+
+			if (
+				previousContainerId === containerId &&
+				getDetailsSummary( $previousDetails ) === summary
+			) {
+				occurrence++;
+			}
+		} );
+
+		return 'details_state_' + pagePath + '_' + containerId + '_' + summaryHash +
+			( occurrence ? '_' + occurrence : '' );
+	}
 	
 	$(document).ready(function() {
 
@@ -20,16 +94,11 @@
 		 * ========================================================================== */
 		$( 'details' ).each( function( index ) {
 			const $details = $( this );
-			
-			// 1. Resolve a unique identifier for this element
-			const elementIdentifier = $details.attr( 'id' ) || $details.closest( '[id]' ).attr( 'id' ) || 'global';
-			
-			// 2. Scope the storage key to the current page path so states don't bleed
-			const pagePath   = window.location.pathname.replace( /[^a-zA-Z0-9]/g, '_' );
-			const storageKey = 'details_state_' + pagePath + '_' + elementIdentifier + '_' + index;
+
+			const storageKey = getDetailsStorageKey( $details, index );
 		
-			// 3. RESTORE STATE: Check if a saved preference exists on page load
-			const savedState = localStorage.getItem( storageKey );
+			// RESTORE STATE: Check if a saved preference exists on page load
+			const savedState = safeStorage.get( storageKey );
 			if ( savedState !== null ) {
 				$details.prop( 'open', savedState === 'open' );
 			}
@@ -46,9 +115,9 @@
 				}
 			}
 		
-			// 4. SAVE STATE: Listen for the native HTML toggle event
+			// SAVE STATE: Listen for the native HTML toggle event
 			$details.on( 'toggle', function() {
-				localStorage.setItem( storageKey, this.open ? 'open' : 'closed' );
+				safeStorage.set( storageKey, this.open ? 'open' : 'closed' );
 			} );
 		} );
 
@@ -63,7 +132,7 @@
 		
 		// --- GLOBAL MODE: Restore site-wide preference on page load ---
 		if ( luminaAspectConfig.mode === 'global' ) {
-			if ( localStorage.getItem( 'lumina_global_aspect' ) === 'expanded' ) {
+			if ( safeStorage.get( 'lumina_global_aspect' ) === 'expanded' ) {
 				$( 'body' ).addClass( 'aspect-pref-full' );
 			}
 		}
@@ -108,7 +177,7 @@
 				const isGlobalFull = $( 'body' ).hasClass( 'aspect-pref-full' );
 				updateBadgeState( isGlobalFull );
 			} else {
-				const savedLocalState = localStorage.getItem( localStorageKey );
+				const savedLocalState = safeStorage.get( localStorageKey );
 				const isLocalExpanded = savedLocalState === 'expanded';
 				$container.toggleClass( 'is-expanded', isLocalExpanded );
 				updateBadgeState( isLocalExpanded );
@@ -147,7 +216,7 @@
 				if ( luminaAspectConfig.mode === 'global' ) {
 					// --- GLOBAL MODE TOGGLE ---
 					const isNowFull = $( 'body' ).toggleClass( 'aspect-pref-full' ).hasClass( 'aspect-pref-full' );
-					localStorage.setItem( 'lumina_global_aspect', isNowFull ? 'expanded' : 'slim' );
+					safeStorage.set( 'lumina_global_aspect', isNowFull ? 'expanded' : 'slim' );
 		
 					// Sync all badges currently rendered on page
 					$( '.lumina-aspect-toggle' ).each( function() {
@@ -160,7 +229,7 @@
 					// --- PER-IMAGE MODE TOGGLE ---
 					const isNowExpanded = $container.toggleClass( 'is-expanded' ).hasClass( 'is-expanded' );
 					updateBadgeState( isNowExpanded );
-					localStorage.setItem( localStorageKey, isNowExpanded ? 'expanded' : 'slim' );
+					safeStorage.set( localStorageKey, isNowExpanded ? 'expanded' : 'slim' );
 				}
 			} );
 		} );
@@ -380,27 +449,32 @@
 			e.stopPropagation();
 			$card.removeClass('is-active');
 
-			if ($target.is('a')) {
-				var href = $target.attr('href');
-				var targetAttr = $target.attr('target');
+			var targetElement = $target[0];
+			var forwardedClick = new MouseEvent('click', {
+				bubbles: true,
+				cancelable: true,
+				view: window,
+				button: e.button,
+				buttons: e.buttons,
+				clientX: e.clientX,
+				clientY: e.clientY,
+				ctrlKey: e.ctrlKey,
+				metaKey: e.metaKey,
+				shiftKey: e.shiftKey,
+				altKey: e.altKey
+			});
 
-				if (href) {
-					var isAnchor = href.indexOf('#') === 0 || (href.indexOf('#') > -1 && href.split('#')[0] === window.location.href.split('#')[0]);
+			targetElement.dispatchEvent(forwardedClick);
 
-					if (isAnchor) {
-						$target.trigger('click');
+			// Preserve the smooth-scroll cancellation behavior for anchor targets.
+			var href = $target.attr('href') || '';
+			var isAnchor = href.indexOf('#') === 0 ||
+				(href.indexOf('#') > -1 && href.split('#')[0] === window.location.href.split('#')[0]);
 
-						$('html, body').one('wheel mousewheel touchmove DOMMouseScroll mousedown', function() {
-							$('html, body').stop();
-						});
-					} else if (targetAttr === '_blank') {
-						window.open(href, '_blank');
-					} else {
-						window.location.href = href;
-					}
-				}
-			} else {
-				$target[0].click();
+			if ($target.is('a') && isAnchor) {
+				$('html, body').one('wheel mousewheel touchmove DOMMouseScroll mousedown', function() {
+					$('html, body').stop();
+				});
 			}
 		});
 

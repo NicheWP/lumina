@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Title: Custom CSS Variables Specification Generator
-# Description: Scans theme.json, style variations, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/variables.html and docs/variables.md.
+# Description: Scans theme.json, style variations, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/theme/variables.html and docs/theme/variables.md.
 # Parameter: No arguments required; run directly or through npm.
 # Usage:
 #   python3 ./utils/docs-variables.py
@@ -10,7 +10,7 @@ import os, json, re, bisect
 from pathlib import Path
 
 THEME_ROOT = Path(__file__).resolve().parent.parent
-DOCS_DIR = THEME_ROOT / "docs"
+DOCS_DIR = THEME_ROOT / "docs" / "theme"
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
 theme_root = str(THEME_ROOT)
 md_file = str(DOCS_DIR / "variables.md")
@@ -342,7 +342,7 @@ html_content = f"""<!DOCTYPE html>
 	<div class="container">
 		<header>
 			<h1>Lumina Custom CSS Variables</h1>
-			<a href="index.html">&larr; Back to Documentation Portal</a>
+			<a href="../index.html">&larr; Back to Documentation Portal</a>
 		</header>
 		<table>
 			<thead>

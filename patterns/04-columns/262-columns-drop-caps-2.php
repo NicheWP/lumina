@@ -7,9 +7,9 @@
  * Block Types: core/columns
  */
 ?>
-<!-- wp:group {"metadata":{"name":"Drop Caps 2-Columns"},"align":"wide","className":"is-style-2-columns","layout":{"type":"constrained"},"anchor":"drop-caps-2-columns"} -->
-<div class="wp-block-group alignwide is-style-2-columns" id="drop-caps-2-columns"><!-- wp:columns {"align":"wide","className":"is-style-gutter-dividers"} -->
-<div class="wp-block-columns alignwide is-style-gutter-dividers"><!-- wp:column -->
+<!-- wp:group {"metadata":{"name":"Drop Caps 2-Columns"},"align":"wide","className":"is-style-2-columns","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide is-style-2-columns"><!-- wp:columns {"metadata":{"name":"Drop Cap Articles"},"align":"wide","className":"is-style-gutter-dividers"} -->
+<div class="wp-block-columns alignwide is-style-gutter-dividers"><!-- wp:column {"metadata":{"name":"Article 1"}} -->
 <div class="wp-block-column"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php esc_html_e("The Visual Philosophy", "lumina"); ?></h3>
 <!-- /wp:heading -->
@@ -19,7 +19,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column -->
+<!-- wp:column {"metadata":{"name":"Article 2"}} -->
 <div class="wp-block-column"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php esc_html_e("The Fine Art Perspective", "lumina"); ?></h3>
 <!-- /wp:heading -->

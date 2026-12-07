@@ -7,8 +7,8 @@
  * Block Types: core/columns
  */
 ?>
-<!-- wp:group {"metadata":{"name":"Call-to-Action Dark Full Width"},"align":"full","style":{"spacing":{"margin":{"bottom":"0"}}},"backgroundColor":"dark","layout":{"type":"constrained"},"anchor":"call-to-action-dark-full-width"} -->
-<div class="wp-block-group alignfull has-dark-background-color has-background" id="call-to-action-dark-full-width" style="margin-bottom:0"><!-- wp:heading -->
+<!-- wp:group {"metadata":{"name":"Call-to-Action Dark Full Width"},"align":"full","style":{"spacing":{"margin":{"bottom":"0"}}},"backgroundColor":"dark","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-dark-background-color has-background" style="margin-bottom:0"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e("Bring Your Vision Into Focus", "lumina"); ?></h2>
 <!-- /wp:heading -->
 

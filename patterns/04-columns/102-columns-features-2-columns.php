@@ -7,9 +7,9 @@
  * Block Types: core/columns
  */
 ?>
-<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 2 Columns","categories":["lumina","column","featured"]},"align":"full","layout":{"type":"constrained"},"anchor":"features-2-columns"} -->
-<div class="wp-block-group alignfull" id="features-2-columns"><!-- wp:columns {"align":"wide"} -->
-<div class="wp-block-columns alignwide"><!-- wp:column {"width":"50%","className":"is-style-rounded-border"} -->
+<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 2 Columns","categories":["lumina","column","featured"]},"align":"full","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull"><!-- wp:columns {"metadata":{"name":"Feature Columns"},"align":"wide"} -->
+<div class="wp-block-columns alignwide"><!-- wp:column {"metadata":{"name":"Feature 1"},"width":"50%","className":"is-style-rounded-border"} -->
 <div class="wp-block-column is-style-rounded-border" style="flex-basis:50%"><!-- wp:icon {"icon":"core/capture-photo","align":"center","className":"is-style-round","backgroundColor":"secondary-subtle","ariaLabel":"Art Direction Icon"} /-->
 
 <!-- wp:heading {"level":3,"style":{"typography":{"textAlign":"center"}}} -->
@@ -21,7 +21,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"width":"50%","className":"is-style-rounded-border"} -->
+<!-- wp:column {"metadata":{"name":"Feature 2"},"width":"50%","className":"is-style-rounded-border"} -->
 <div class="wp-block-column is-style-rounded-border" style="flex-basis:50%"><!-- wp:icon {"icon":"core/styles","align":"center","className":"is-style-round","backgroundColor":"tertiary-subtle","ariaLabel":"Craftsmanship Icon"} /-->
 
 <!-- wp:heading {"level":3,"style":{"typography":{"textAlign":"center"}}} -->
