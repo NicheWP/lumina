@@ -15,7 +15,7 @@
  */
 /* ==========================================================================
    LUMINA THEME: DARK Mode CSS styles
-   v1.0.0 Alpha
+   v1.0.0 Beta
    ========================================================================== */
 :where(:root) :where(body.theme-dark-mode) .has-white-background-color :is(.wp-block-heading,
 .wp-block-post-title,

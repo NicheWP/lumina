@@ -50,7 +50,7 @@
     "python:setup": "node utils/run-python.mjs --module pip install -r requirements.txt",
     "dir-tree": "node utils/run-python.mjs utils/dir-tree.py",
     "patterns:convert": "node utils/run-python.mjs utils/patterns2php.py",
-    "patterns:test-page": "node utils/run-python.mjs utils/generate-test-pattern-page.py",
+    "patterns:test-page": "node utils/run-python.mjs utils/patterns-page.py",
 
     "docs:php": "mkdir -p ./docs/php && rm -rf ./docs/php/* && phpdoc",
     "docs:scss": "sassdoc src/scss --dest docs/scss && printf '\\n' >> docs/scss/assets/css/main.css && cat .sassdoc/sassdoc-custom.css >> docs/scss/assets/css/main.css",
@@ -60,7 +60,9 @@
     "docs:variables": "node utils/run-python.mjs utils/docs-variables.py",
     "docs:theme": "node utils/run-python.mjs utils/docs-theme.py",
     "docs:scripts": "node utils/run-python.mjs utils/docs-scripts.py",
-    "docs": "npm run docs:php && npm run docs:scss && npm run docs:patterns && npm run docs:parts && npm run docs:templates && npm run docs:variables && npm run docs:theme && npm run docs:scripts"
+    "docs": "npm run docs:php && npm run docs:scss && npm run docs:patterns && npm run docs:parts && npm run docs:templates && npm run docs:variables && npm run docs:theme && npm run docs:scripts",
+
+    "test:js": "wp-scripts test-unit-js --runInBand"
   },
   "devDependencies": {
     "@wordpress/icons": "^15.5.0",

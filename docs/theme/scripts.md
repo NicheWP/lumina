@@ -35,10 +35,10 @@ npm run docs:theme
 python3 ./utils/docs-variables.py
 npm run docs:variables
 ``` | `utils/docs-variables.py` |
-| **`generate-test-pattern-page.py`** | `Python` | **Master Test Pattern Generator**<br>Combines active PHP block-pattern calls into patterns/99-page-all-patterns-TEST.php for rapid visual auditing in the Site Editor.<br><br>**Options & Parameters:**<br>• [subfolder] - Optional pattern subfolder to restrict generation, such as 01-heroes.<br><br>**Usage:**<br>```bash
+| **`patterns-page.py`** | `Python` | **Master Test Pattern Generator**<br>Combines active PHP block-pattern calls into patterns/99-page-all-patterns-TEST.php for rapid visual auditing in the Site Editor.<br><br>**Options & Parameters:**<br>• [subfolder] - Optional pattern subfolder to restrict generation, such as 01-heroes.<br><br>**Usage:**<br>```bash
 npm run patterns:test-page
 npm run patterns:test-page -- 01-banners
-``` | `utils/generate-test-pattern-page.py` |
+``` | `utils/patterns-page.py` |
 | **`patterns2php.py`** | `Python` | **Lumina Theme Pattern Converter**<br>Converts HTML block layouts into production-ready WordPress PHP patterns with translation helpers, asset URI helpers, and block comment manifests.<br><br>**Options & Parameters:**<br>• -f or --force - Overwrite existing converted PHP pattern files.<br>• [filter_keyword] - Convert only filenames containing a keyword such as hero.<br>• [custom_folder] - Use a custom relative source directory such as parts.<br><br>**Usage:**<br>```bash
 npm run patterns:convert
 npm run patterns:convert -- --force
