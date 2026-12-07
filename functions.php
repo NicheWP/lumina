@@ -120,6 +120,43 @@ if ( ! function_exists( 'lumina_enqueue_editor_body_classes' ) ) :
 	}
 endif;
 
+// ENQUEUE OUTER BLOCK EDITOR UI STYLES
+add_action( 'enqueue_block_editor_assets', 'lumina_enqueue_editor_ui_styles' );
+
+if ( ! function_exists( 'lumina_enqueue_editor_ui_styles' ) ) :
+
+	/**
+	 * Enqueues styles that target the outer block editor document rather than
+	 * the iframe canvas.
+	 *
+	 * @package lumina
+	 * @return void
+	 */
+	function lumina_enqueue_editor_ui_styles() {
+		$style      = 'assets/css/theme-editor-ui.css';
+		$asset_file = 'assets/css/theme-editor-ui.asset.php';
+
+		if ( ! file_exists( get_theme_file_path( $style ) ) ) {
+			return;
+		}
+
+		$version = lumina_get_asset_version();
+		if ( file_exists( get_theme_file_path( $asset_file ) ) ) {
+			$asset = include get_theme_file_path( $asset_file );
+			$version = $asset['version'] ?? $version;
+		}
+
+		wp_enqueue_style(
+			'theme-editor-ui',
+			get_theme_file_uri( $style ),
+			array(),
+			$version
+		);
+
+		wp_style_add_data( 'theme-editor-ui', 'rtl', 'replace' );
+	}
+endif;
+
 if ( ! function_exists( 'lumina_get_asset_version' ) ) :
 
 	/**

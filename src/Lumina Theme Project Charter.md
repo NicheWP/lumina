@@ -1,4 +1,4 @@
-# Lumina Theme Project Charter v1.0.0 Alpha 
+# Lumina Theme Project Charter v1.0.0 Beta
 # Section 1: Project Vision & Features
 
 ## 1.1 Project Vision: Modern Full-Site Editing
@@ -20,7 +20,7 @@ While Lumina provides numerous color palettes and curated fonts, it's Global Sty
 * **Lumina Spacious:** An ultra-modern, fluid mood. Pairs soft, pebble-like forms and expansive spacing with playful, elastic motion.
 * **Lumina Minimal:** A refined, reduced-motion mood for a quieter, typographic focus. Interactive elements avoid pronounced scaling or shifting while retaining subtle feedback.
 
-See the [theme variables and style reference](https://nichewp.github.io/lumina/variables.html) for current implementation details.
+See the [theme variables and style reference](https://nichewp.github.io/lumina/theme/variables.html) for current implementation details.
 
 ## 1.3 Color Schemes & the Lumina Colors Engine
 
@@ -39,7 +39,7 @@ Lumina's color schemes offer distinct expressions of the theme's visual identity
 
 The Lumina Colors Engine and its semantic color registry connect each color role to theme-authored treatments for body text, headings, and links. This gives the theme author control over intended contrast relationships and supports accessible, coherent defaults. Creators should still check contrast when they customize colors and content; the engine does not guarantee WCAG compliance for every possible combination.
 
-See the [theme palette reference](https://nichewp.github.io/lumina/theme.html) for scheme colors and the [theme variables documentation](https://nichewp.github.io/lumina/variables.html) for custom variables.
+See the [theme palette reference](https://nichewp.github.io/lumina/theme/theme.html) for scheme colors and the [theme variables documentation](https://nichewp.github.io/lumina/theme/variables.html) for custom variables.
 
 ## 1.4 Typography & Curated Fonts
 
@@ -47,7 +47,7 @@ Lumina's default pairing uses Lato for body text and Raleway for headings. Lato 
 
 The theme also includes Lora for a more traditional serif voice, Open Sans as an alternate sans-serif, Style Script for decorative accents, and Roboto Mono for technical or code-like text. These additional families give creators more ways to shape a site's personality; they are options rather than required roles. 
 
-See the [theme variables and typography documentation](https://nichewp.github.io/lumina/variables.html).
+See the [theme variables and typography documentation](https://nichewp.github.io/lumina/theme/variables.html).
 
 ## 1.5 Ambient Light & Organic Depth
 
@@ -59,7 +59,9 @@ See the [SCSS technical documentation](https://nichewp.github.io/lumina/scss/ind
 
 Lumina includes a broad collection of templates, template parts, and block patterns so creators can shape the whole site, not just its colors and typography. Templates provide page-level starting points; template parts make shared areas such as headers and footers reusable; and patterns offer ready-to-insert sections and page compositions. Creators can adapt these building blocks in the Site Editor to suit their content and brand.
 
- Explore the documentation for [templates](https://nichewp.github.io/lumina/templates.html), [template parts](https://nichewp.github.io/lumina/parts.html), and [block patterns](https://nichewp.github.io/lumina/patterns.html).
+Pattern IDs are reserved for meaningful navigation destinations or behaviors that require stable identity, rather than applied automatically to reusable section wrappers. Structural blocks use `metadata.name` where a concise List View label improves authoring. Child themes and global-style settings may select their own fallback-image folders; configured folders resolve child-first and parent-second without mixing files within the same resolved folder. A separate outer-editor stylesheet can adjust editor UI such as pattern-preview frames without changing the front-end canvas.
+
+ Explore the documentation for [templates](https://nichewp.github.io/lumina/theme/templates.html), [template parts](https://nichewp.github.io/lumina/theme/parts.html), and [block patterns](https://nichewp.github.io/lumina/theme/patterns.html).
   
 # Section 2: Lumina Color Engine & Palette Guide
 
@@ -69,7 +71,9 @@ In the standard schemes, primary, secondary, and tertiary colors provide the str
 
 The following lightness ranges describe the current palettes as a guide, not fixed requirements. Individual schemes vary to preserve their character, and the role of a color matters more than matching a number:
 
-* **Primary, secondary, and tertiary:** Usually around 30-50% lightness, with many values in the 40s; `*-alt` companions are often around 18-38%. Heritage and Dusk use some notably deeper main accents.
+* **Primary, secondary, and tertiary in standard schemes:** Generally 30-48% lightness, with many values in the upper 30s and 40s. Heritage and Dusk intentionally include deeper accents near 30-32%.
+* **Primary, secondary, and tertiary alternate colors in standard schemes:** Generally 20-38% lightness, providing a deeper companion to the main accent.
+* **Primary, secondary, and tertiary in dark schemes:** Main accents span approximately 22-44%; `*-alt` companions span approximately 15-38%. Zinc intentionally uses the deepest neutral-style relationships, while Low Tide retains warmer supporting accents.
 * **Subtle surfaces:** Commonly around 91-92%; the less common `*-subtle-alt` colors are closer to 83-84%.
 * **Deep accents:** `primary-dark`, `dark`, and `tertiary-dark` roles are generally around 18-28%, with their `*-alt` companions often around 12-20%.
 * **Highlights:** `highlight` and `highlight-accent` colors are usually around 68-78%; their alternate colors are generally deeper, around 28-38%.
@@ -109,7 +113,7 @@ Lumina's patterns demonstrate how the semantic palette can establish hierarchy a
 
 Start with the purpose of a section—such as a primary action, a supporting feature, or a quiet content well—and choose a semantic color role to match. Lumina's curated editor palette and patterns provide consistent starting points, while creators remain free to adapt them. When using custom colors or importing patterns from another theme, review text and link contrast in context; color alone should not carry essential meaning.
 
-For exact palette values, see the [theme design tokens reference](https://nichewp.github.io/lumina/theme.html); for custom variables, see the [technical variables documentation](https://nichewp.github.io/lumina/variables.html).
+For exact palette values, see the [theme design tokens reference](https://nichewp.github.io/lumina/theme/theme.html); for custom variables, see the [technical variables documentation](https://nichewp.github.io/lumina/theme/variables.html).
 
 # Section 3: Digital Physics & Kinetic Effects Engine
 
@@ -162,9 +166,13 @@ For eligible interactive cards, a small overlay icon appears on hover, keyboard 
 
 The overlay is a visual hint, not a replacement for the underlying link or button. The engine also respects the operating system's reduced-motion preference, and the theme offers static or quieter treatments for creators who want less movement.
 
+Card navigation activates the underlying semantic link or button rather than replacing it with a manual navigation path. This preserves browser behaviors such as modifier-click opening in a new tab, explicit target and download behavior, keyboard activation, and plugin listeners. Smooth scrolling uses resolved, same-document URL comparisons, handles fragment IDs without treating URL text as a CSS selector, and respects trailing-slash equivalence used by WordPress permalinks.
+
+Visitor interface preferences use guarded `localStorage` access so blocked or full browser storage does not interrupt the rest of the theme. Explicit `<details>` IDs remain stable across pages and content changes. Anonymous details use page and container scope plus a normalized summary fingerprint, so reordering distinct items preserves state while changing the summary creates a fresh identity; body-content changes do not reset the preference. Elements without usable summary text use a page-scoped ordinal fallback.
+
 The physics configuration separates development output from visual debugging. `$lumina-dev-mode` defaults to off, using shared placeholder rules for production-oriented output; turning it on emits more distinct declarations that are easier to trace while developing. The independent `$lumina-debug` switch adds outlines for registry roles, wrappers, and veto boundaries. It also defaults to off, so debug outlines are not enabled in normal use.
 
-For the registry, selector, state, veto, and accessibility implementation details, see the [SCSS technical documentation](https://nichewp.github.io/lumina/scss/index.html). The [block pattern catalog](https://nichewp.github.io/lumina/patterns.html) shows how these behaviors support real page compositions.
+For the registry, selector, state, veto, and accessibility implementation details, see the [SCSS technical documentation](https://nichewp.github.io/lumina/scss/index.html). The [block pattern catalog](https://nichewp.github.io/lumina/theme/patterns.html) shows how these behaviors support real page compositions.
 
 # Section 4: WordPress Standards & Code Conventions
 
@@ -183,9 +191,10 @@ WordPress Coding Standards apply specifically to PHP. Other parts of the theme s
 | Area | Project convention | Why it matters |
 | --- | --- | --- |
 | PHP | Follow WordPress coding patterns for hooks, APIs, formatting, and output escaping. Validate or sanitize data at input boundaries, and use the project's namespace or prefixes for new global symbols. | Reduces conflicts and helps protect content and settings as they move through WordPress. |
-| JavaScript | Keep behavior scoped, avoid unnecessary globals, and use WordPress-compatible handling when using jQuery. Preserve native links and controls, and account for keyboard, touch, and dynamically rendered content where relevant. | Keeps interactions predictable and avoids replacing behavior that WordPress or the browser already provides. |
+| JavaScript | Keep behavior scoped, avoid unnecessary globals, and use WordPress-compatible handling when using jQuery. Preserve native links and controls, guard browser storage access, and account for keyboard, touch, modifier-click, URL fragments, and dynamically rendered content where relevant. | Keeps interactions predictable and avoids replacing behavior that WordPress or the browser already provides. |
 | SCSS and CSS | Use Sass modules, follow the project's WordPress-based Stylelint conventions, and prefer scoped selectors and theme tokens. Avoid `!important` as a routine specificity tool, but use deliberate overrides when WordPress markup or styles require them. | Keeps styles composable across blocks, editor contexts, and theme variations. |
 | `theme.json` and block-theme content | Keep configuration compatible with the WordPress theme schema; distinguish available editor settings from their default styles, and use reusable presets and semantic roles. | Keeps creator-facing controls consistent and helps patterns transfer cleanly through the Site Editor. |
+| Block patterns | Reserve IDs and anchors for real navigation/state identity. Use meaningful `metadata.name` values for important Groups, Columns, layouts, cards, queries, and other sections that benefit from clear Site Editor List View labels. | Avoids duplicate IDs in reusable compositions while improving authoring and navigation. |
 
 ## 4.3 Accessibility, Security & Compatibility
 
@@ -195,6 +204,8 @@ Custom styles and scripts should complement WordPress's editor and front-end beh
 
 ## 4.4 Validation & Ongoing Compliance
 
-The repository includes a Stylelint configuration based on WordPress's SCSS rules and build tooling for compiling the theme styles. The current project scripts do not define a dedicated PHP_CodeSniffer/WPCS command or a comprehensive automated test gate. A successful build is useful, but it does not by itself establish PHP standards compliance, accessibility, or correct behavior in WordPress.
+The v1.0.0 Beta baseline has completed focused audits of the color system, SCSS, JavaScript, PHP/theme integration, block patterns, templates, parts, configuration, packaging, and utility scripts. Available checks include PHP syntax validation, JavaScript unit tests, JSON parsing, Sass/build compilation, reference/ID cross-checks, and package-content verification.
 
-Use the available style and build checks for the code they cover, and review changes in the editor and front end as appropriate. The conventions above are the contribution standard; any automated checks should be described only for the areas they actually verify.
+The repository includes a Stylelint configuration based on WordPress's SCSS rules and build tooling for compiling the theme styles. The current project scripts do not define a dedicated PHP_CodeSniffer/WPCS command or a comprehensive automated WordPress test gate. A successful build is useful, but it does not by itself establish PHP standards compliance, accessibility, valid serialized block behavior, or correct rendering in every editor context.
+
+Use the available style and build checks for the code they cover, and review changes in the Site Editor, pattern picker, and front end as appropriate. In particular, validate new or modified patterns through a WordPress editor round trip to catch unexpected/invalid content recovery and preview-only layout differences. The conventions above are the contribution standard; automated checks should be described only for the areas they actually verify.

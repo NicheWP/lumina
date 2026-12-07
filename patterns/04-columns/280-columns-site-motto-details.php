@@ -7,8 +7,8 @@
  * Block Types: core/columns, core/details
  */
 ?>
-<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Site Motto + Details"},"align":"full","layout":{"type":"constrained"},"anchor":"site-motto-details"} -->
-<div class="wp-block-group alignfull" id="site-motto-details">
+<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Site Motto + Details"},"align":"full","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull">
 <!-- wp:columns {"lock":{"move":false,"remove":false},"metadata":{"name":"Heading \u0026 Content"},"align":"wide","className":"is-style-default","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|50"}}}} -->
 <div class="wp-block-columns alignwide is-style-default">
 <!-- wp:column {"width":"33.33%","metadata":{"name":"Heading"},"className":"is-style-first-on-mobile"} -->

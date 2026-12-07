@@ -7,13 +7,13 @@
  * Block Types: core/columns
  */
 ?>
-<!-- wp:group {"metadata":{"name":"Subscription Tables 3 Columns"},"align":"wide","layout":{"type":"constrained"},"anchor":"sub-levels-3"} -->
-<div class="wp-block-group alignwide" id="sub-levels-3"><!-- wp:heading {"align":"wide","className":"is-style-separator"} -->
+<!-- wp:group {"metadata":{"name":"Subscription Tables 3 Columns"},"align":"wide","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide"><!-- wp:heading {"align":"wide","className":"is-style-separator"} -->
 <h2 class="wp-block-heading alignwide is-style-separator"><?php esc_html_e("Studio Retainer Packages", "lumina"); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:columns {"metadata":{"name":"3 Columns"},"align":"wide"} -->
-<div class="wp-block-columns alignwide"><!-- wp:column {"verticalAlignment":"stretch","className":"is-style-rounded-border","backgroundColor":"primary-subtle","layout":{"type":"default"}} -->
+<div class="wp-block-columns alignwide"><!-- wp:column {"metadata":{"name":"Subscription Plan 1"},"verticalAlignment":"stretch","className":"is-style-rounded-border","backgroundColor":"primary-subtle","layout":{"type":"default"}} -->
 <div class="wp-block-column is-vertically-aligned-stretch is-style-rounded-border has-primary-subtle-background-color has-background"><!-- wp:group {"align":"wide","className":"is-style-default","layout":{"type":"flex","orientation":"vertical","verticalAlignment":"space-between","justifyContent":"stretch"}} -->
 <div class="wp-block-group alignwide is-style-default"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap","verticalAlignment":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3} -->
@@ -55,7 +55,7 @@
 <!-- /wp:group --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"verticalAlignment":"stretch","className":"is-style-rounded-border","backgroundColor":"secondary-subtle","layout":{"type":"default"}} -->
+<!-- wp:column {"metadata":{"name":"Subscription Plan 2"},"verticalAlignment":"stretch","className":"is-style-rounded-border","backgroundColor":"secondary-subtle","layout":{"type":"default"}} -->
 <div class="wp-block-column is-vertically-aligned-stretch is-style-rounded-border has-secondary-subtle-background-color has-background"><!-- wp:group {"align":"wide","layout":{"type":"flex","orientation":"vertical","verticalAlignment":"space-between","justifyContent":"stretch"}} -->
 <div class="wp-block-group alignwide"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap","verticalAlignment":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3} -->
@@ -101,7 +101,7 @@
 <!-- /wp:group --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"verticalAlignment":"stretch","className":"is-style-rounded-border","backgroundColor":"tertiary-subtle","layout":{"type":"default"}} -->
+<!-- wp:column {"metadata":{"name":"Subscription Plan 3"},"verticalAlignment":"stretch","className":"is-style-rounded-border","backgroundColor":"tertiary-subtle","layout":{"type":"default"}} -->
 <div class="wp-block-column is-vertically-aligned-stretch is-style-rounded-border has-tertiary-subtle-background-color has-background"><!-- wp:group {"align":"wide","layout":{"type":"flex","orientation":"vertical","verticalAlignment":"space-between","justifyContent":"stretch","flexWrap":"nowrap"}} -->
 <div class="wp-block-group alignwide"><!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap","verticalAlignment":"space-between"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":3} -->

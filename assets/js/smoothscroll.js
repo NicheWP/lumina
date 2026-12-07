@@ -104,9 +104,31 @@
 			}, duration, 'luminaSmooth');
 		}
 
+		function getHashTarget(hash) {
+			if (!hash || hash.length < 2) {
+				return $();
+			}
+
+			var fragment = hash.slice(1);
+
+			try {
+				fragment = decodeURIComponent(fragment);
+			} catch (error) {
+				// Keep malformed encodings as literal fragment text.
+			}
+
+			var target = document.getElementById(fragment);
+
+			if (!target) {
+				target = document.getElementsByName(fragment)[0];
+			}
+
+			return target ? $(target) : $();
+		}
+
 		// 5. Direct URL Hash Navigation (e.g., https://nichewp.com/about/#contact-form)
 		if (window.location.hash && window.location.hash.length > 1) {
-			var hashTarget = $(window.location.hash);
+			var hashTarget = getHashTarget(window.location.hash);
 			if (hashTarget.length) {
 				// Immediate re-align once header heights are calculated
 				setTimeout(function() {
@@ -127,14 +149,24 @@
 			.not('[data-toggle="tab"]')
 			.not('[data-toggle="collapse"]');
 
+		function normalizePathname(pathname) {
+			return pathname.replace(/\/+$/, '') || '/';
+		}
+
+		function isSamePageLink(link) {
+			var currentUrl = new URL(window.location.href);
+			var linkUrl = new URL(link.href, currentUrl.href);
+			linkUrl.hash = '';
+			currentUrl.hash = '';
+
+			return linkUrl.origin === currentUrl.origin
+				&& normalizePathname(linkUrl.pathname) === normalizePathname(currentUrl.pathname)
+				&& linkUrl.search === currentUrl.search;
+		}
+
 		links.click(function(event) {
-			if (
-				location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') 
-				&& 
-				location.hostname == this.hostname
-			) {
-				var target = $(this.hash);
-				target = target.length ? target : $('[name=' + this.hash.slice(1) + ']');
+			if (isSamePageLink(this)) {
+				var target = getHashTarget(this.hash);
 				if (target.length) {
 					event.preventDefault();
 					scrollToTarget(target, true);

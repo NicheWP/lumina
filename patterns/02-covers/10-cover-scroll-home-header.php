@@ -7,10 +7,10 @@
  * Block Types: core/cover
  */
 ?>
-<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( "assets/images/pages/home-hero.webp" ) ); ?>","dimRatio":30,"isUserOverlayColor":true,"focalPoint":{"x":0.5,"y":0.5},"minHeight":100,"minHeightUnit":"vh","contentPosition":"center center","sizeSlug":"large","metadata":{"name":"Cover Scroll Home Header"},"align":"full","className":"is-dark is-style-pan-zoom","anchor":"cover-scroll-home-header"} -->
-<div class="wp-block-cover alignfull is-dark is-style-pan-zoom" style="min-height:100vh" id="cover-scroll-home-header"><img class="wp-block-cover__image-background size-large" alt="" src="<?php echo esc_url( get_theme_file_uri( "assets/images/pages/home-hero.webp" ) ); ?>" style="object-position:50% 50%" data-object-fit="cover" data-object-position="50% 50%"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-30 has-background-dim"></span><div class="wp-block-cover__inner-container">
+<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( "assets/images/pages/home-hero.webp" ) ); ?>","dimRatio":30,"isUserOverlayColor":true,"focalPoint":{"x":0.5,"y":0.5},"minHeight":100,"minHeightUnit":"vh","contentPosition":"center center","sizeSlug":"large","metadata":{"name":"Cover Scroll Home Header"},"align":"full","className":"is-dark is-style-pan-zoom"} -->
+<div class="wp-block-cover alignfull is-dark is-style-pan-zoom" style="min-height:100vh"><img class="wp-block-cover__image-background size-large" alt="" src="<?php echo esc_url( get_theme_file_uri( "assets/images/pages/home-hero.webp" ) ); ?>" style="object-position:50% 50%" data-object-fit="cover" data-object-position="50% 50%"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-30 has-background-dim"></span><div class="wp-block-cover__inner-container">
 
-	<!-- wp:group {"className":"is-style-glass is-style-object-static"} -->
+	<!-- wp:group {"metadata":{"name":"Hero Content Panel"},"className":"is-style-glass is-style-object-static"} -->
 	<div class="wp-block-group is-style-glass is-style-object-static">
 		<!-- wp:site-title {"isLink":false,"style":{"typography":{"textAlign":"center","lineHeight":"1.2"}},"fontSize":"huge"} /-->
 

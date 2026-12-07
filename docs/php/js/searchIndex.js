@@ -11,6 +11,11 @@ Search.appendIndex(
             "summary": "Supplies\u0020the\u0020initial\u0020theme\u0020classes\u0020to\u0020the\u0020block\u0020editor\u0020canvas.",
             "url": "namespaces/default.html#function_lumina_enqueue_editor_body_classes"
         },                {
+            "fqsen": "\\lumina_enqueue_editor_ui_styles\u0028\u0029",
+            "name": "lumina_enqueue_editor_ui_styles",
+            "summary": "Enqueues\u0020styles\u0020that\u0020target\u0020the\u0020outer\u0020block\u0020editor\u0020document\u0020rather\u0020than\nthe\u0020iframe\u0020canvas.",
+            "url": "namespaces/default.html#function_lumina_enqueue_editor_ui_styles"
+        },                {
             "fqsen": "\\lumina_get_asset_version\u0028\u0029",
             "name": "lumina_get_asset_version",
             "summary": "Returns\u0020the\u0020main\u0020theme\u0020stylesheet\u0027s\u0020build\u0020version,\u0020or\u0020the\u0020theme\u0020version.",

@@ -7,11 +7,11 @@
  * Block Types: core/buttons
  */
 ?>
-<!-- wp:group {"metadata":{"name":"Call-to-Action"},"align":"wide","className":"is-style-rounded-border","backgroundColor":"secondary","layout":{"type":"constrained"},"anchor":"call-to-action-2-column"} -->
-<div class="wp-block-group alignwide is-style-rounded-border has-secondary-background-color has-background" id="call-to-action-2-column">
-	<!-- wp:columns {"verticalAlignment":"center","align":"wide","className":"is-style-center-on-mobile"} -->
+<!-- wp:group {"metadata":{"name":"Call-to-Action"},"align":"wide","className":"is-style-rounded-border","backgroundColor":"secondary","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignwide is-style-rounded-border has-secondary-background-color has-background">
+	<!-- wp:columns {"metadata":{"name":"Call-to-Action Layout"},"verticalAlignment":"center","align":"wide","className":"is-style-center-on-mobile"} -->
 	<div class="wp-block-columns alignwide are-vertically-aligned-center is-style-center-on-mobile">
-		<!-- wp:column {"verticalAlignment":"center","width":"70%"} -->
+		<!-- wp:column {"metadata":{"name":"Call-to-Action Message"},"verticalAlignment":"center","width":"70%"} -->
 		<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:70%">
 			<!-- wp:heading -->
 			<h2 class="wp-block-heading"><strong><?php esc_html_e("Tell Your Story", "lumina"); ?></strong> <?php esc_html_e(" With Lumina Studio", "lumina"); ?></h2>
@@ -23,7 +23,7 @@
 		</div>
 		<!-- /wp:column -->
 
-		<!-- wp:column {"verticalAlignment":"center","width":"30%"} -->
+		<!-- wp:column {"metadata":{"name":"Call-to-Action Button"},"verticalAlignment":"center","width":"30%"} -->
 		<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:30%">
 			<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"right"}} -->
 			<div class="wp-block-buttons">

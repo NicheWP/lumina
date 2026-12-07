@@ -8,15 +8,15 @@
  */
 ?>
 
-<!-- wp:group {"metadata":{"name":"Banner Hero Media \u0026 Text"},"align":"full","gradient":"secondary","layout":{"type":"constrained"},"anchor":"banner-hero-media-text"} -->
-<div class="wp-block-group alignfull has-secondary-gradient-background has-background" id="banner-hero-media-text"><!-- wp:media-text {"align":"wide","mediaPosition":"right","linkDestination":"none","mediaType":"image","mediaWidth":45,"mediaSizeSlug":"cropped-large","imageFill":false,"className":"is-style-pan-zoom"} -->
+<!-- wp:group {"metadata":{"name":"Banner Hero Media \u0026 Text"},"align":"full","gradient":"secondary","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-secondary-gradient-background has-background"><!-- wp:media-text {"metadata":{"name":"Media and Text"},"align":"wide","mediaPosition":"right","linkDestination":"none","mediaType":"image","mediaWidth":45,"mediaSizeSlug":"cropped-large","imageFill":false,"className":"is-style-pan-zoom"} -->
 <div class="wp-block-media-text alignwide has-media-on-the-right is-stacked-on-mobile is-style-pan-zoom" style="grid-template-columns:auto 45%"><div class="wp-block-media-text__content">
-<!-- wp:heading {"placeholder":"Cover Image Title","fontSize":"huge","anchor":"title"} -->
-<h2 id="title" class="wp-block-heading has-huge-font-size"><?php esc_html_e("Fine Art & Visual Studio", "lumina"); ?></h2>
+<!-- wp:heading {"placeholder":"Cover Image Title","fontSize":"huge"} -->
+<h2 class="wp-block-heading has-huge-font-size"><?php esc_html_e("Fine Art & Visual Studio", "lumina"); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"metadata":{"name":"Subtitle"},"style":{"typography":{"lineHeight":"1.2"}},"fontSize":"x-large","anchor":"subtitle"} -->
-<p class="has-x-large-font-size" id="subtitle" style="line-height:1.2"><?php esc_html_e("Capturing light, depth, and story", "lumina"); ?></p>
+<!-- wp:paragraph {"metadata":{"name":"Subtitle"},"style":{"typography":{"lineHeight":"1.2"}},"fontSize":"x-large"} -->
+<p class="has-x-large-font-size" style="line-height:1.2"><?php esc_html_e("Capturing light, depth, and story", "lumina"); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"lineHeight":"1.2"}},"fontSize":"large"} -->

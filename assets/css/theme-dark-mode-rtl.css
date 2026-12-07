@@ -2,7 +2,7 @@
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[0].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[0].use[2]!./node_modules/sass-loader/dist/cjs.js!./src/scss/theme-dark-mode.scss ***!
   \**************************************************************************************************************************************************************************************************************************/
 /**
- * File:	dark-mode.css
+ * File:	   theme-dark-mode.css
  * Theme:	Lumina
  * 
  * The stylesheet for Lumina's DARK MODE color schemes.
@@ -15,7 +15,7 @@
  */
 /* ==========================================================================
    LUMINA THEME: DARK Mode CSS styles
-   v1.0.0 Alpha
+   v1.0.0 Beta
    ========================================================================== */
 :where(:root) :where(body.theme-dark-mode) .has-white-background-color :is(.wp-block-heading,
 .wp-block-post-title,

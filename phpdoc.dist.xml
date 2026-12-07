@@ -18,4 +18,5 @@
             </source>
         </api>
     </version>
+<setting name="template.color" value="light-blue"/>    
 </phpdocumentor>

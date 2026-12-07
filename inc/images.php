@@ -168,27 +168,47 @@ if ( ! function_exists( __NAMESPACE__ . '\get_featured_image_fallback_data' ) ) 
 
 		$target_keywords = array_filter( array_map( 'trim', array_unique( $target_keywords ) ) );
 
-		$child_theme_root = wp_normalize_path( get_stylesheet_directory() );
-		$full_base_path   = trailingslashit( $child_theme_root ) . $base_path;
 		$paths_to_scan    = [];
 
 		if ( ! empty( $target_folders ) ) {
 			foreach ( $target_folders as $folder ) {
-				$folder_path = trailingslashit( $full_base_path ) . trim( $folder, '/' ) . '/';
+				$relative_folder = trim( $folder, '/' );
+				$folder_path     = get_theme_file_path( trailingslashit( $base_path ) . $relative_folder );
 				if ( is_dir( $folder_path ) ) {
-					$paths_to_scan[] = $folder_path;
+					$paths_to_scan[ $relative_folder ] = $folder_path;
 				}
 			}
 		}
 
-		if ( empty( $paths_to_scan ) && is_dir( $full_base_path ) ) {
-			$subdirs = glob( trailingslashit( $full_base_path ) . '*', GLOB_ONLYDIR );
-			if ( ! empty( $subdirs ) ) {
-				foreach ( $subdirs as $subdir ) {
-					$folder_name = basename( $subdir );
-					if ( ! in_array( $folder_name, $exclude_dirs, true ) ) {
-						$paths_to_scan[] = trailingslashit( $subdir );
+		if ( empty( $paths_to_scan ) ) {
+			$image_folders = [];
+			$theme_roots   = array_unique(
+				array_filter(
+					[
+						get_stylesheet_directory(),
+						get_template_directory(),
+					]
+				)
+			);
+
+			foreach ( $theme_roots as $theme_root ) {
+				$image_root = trailingslashit( $theme_root ) . $base_path;
+				$subdirs    = is_dir( $image_root ) ? glob( trailingslashit( $image_root ) . '*', GLOB_ONLYDIR ) : [];
+
+				if ( ! empty( $subdirs ) ) {
+					foreach ( $subdirs as $subdir ) {
+						$folder_name = basename( $subdir );
+						if ( ! in_array( $folder_name, $exclude_dirs, true ) ) {
+							$image_folders[] = $folder_name;
+						}
 					}
+				}
+			}
+
+			foreach ( array_unique( $image_folders ) as $folder_name ) {
+				$folder_path = get_theme_file_path( trailingslashit( $base_path ) . $folder_name );
+				if ( is_dir( $folder_path ) ) {
+					$paths_to_scan[ $folder_name ] = $folder_path;
 				}
 			}
 		}
@@ -197,7 +217,7 @@ if ( ! function_exists( __NAMESPACE__ . '\get_featured_image_fallback_data' ) ) 
 
 		$scan_extensions = array_unique( array_merge( $allowed_extensions, [ 'svg' ] ) );
 
-		foreach ( $paths_to_scan as $scan_path ) {
+		foreach ( $paths_to_scan as $relative_folder => $scan_path ) {
 			$matched_files = [];
 
 			// Safe single-extension glob matching without GLOB_BRACE for WebAssembly/musl libc compatibility
@@ -235,8 +255,9 @@ if ( ! function_exists( __NAMESPACE__ . '\get_featured_image_fallback_data' ) ) 
 						}
 
 						if ( ! $should_exclude ) {
-							$normalized_file = wp_normalize_path( $file );
-							$images[]        = ltrim( str_replace( $child_theme_root, '', $normalized_file ), '/' );
+							$images[] = trailingslashit( $base_path ) .
+								trailingslashit( $relative_folder ) .
+								basename( $file );
 						}
 					}
 				}
@@ -254,15 +275,17 @@ if ( ! function_exists( __NAMESPACE__ . '\get_featured_image_fallback_data' ) ) 
 			$target_relative_path = $true_default;
 		}
 
-		$default_url = get_stylesheet_directory_uri() . '/' . $target_relative_path;
+		$default_path = get_theme_file_path( $target_relative_path );
+		$default_url  = get_theme_file_uri( $target_relative_path );
 		$default_url = apply_filters( 'lumina_default_image_url', $default_url, $pid );
 
 		$image_alt = esc_attr( get_the_title( $pid ) );
 		$image_alt = apply_filters( 'lumina_default_image_alt', $image_alt, $pid );
 
 		return [
-			'url' => $default_url,
-			'alt' => $image_alt
+			'url'  => $default_url,
+			'path' => $default_path,
+			'alt'  => $image_alt,
 		];
 	}
 }
@@ -664,10 +687,9 @@ if ( ! function_exists( __NAMESPACE__ . '\filter_legacy_post_thumbnail_html' ) )
 
 			// Physical File Fallback: If size is unconstrained, read intrinsic dimensions of the fallback asset file on disk
 			if ( ! $width || ! $height ) {
-				$relative_path = str_replace( get_stylesheet_directory_uri() . '/', '', $fallback['url'] );
-				$file_path     = get_theme_file_path( $relative_path );
+				$file_path = $fallback['path'] ?? '';
 
-				if ( file_exists( $file_path ) && function_exists( 'wp_getimagesize' ) ) {
+				if ( $file_path && file_exists( $file_path ) && function_exists( 'wp_getimagesize' ) ) {
 					$image_info = wp_getimagesize( $file_path );
 					if ( $image_info ) {
 						$width  = $image_info[0];
@@ -680,7 +702,16 @@ if ( ! function_exists( __NAMESPACE__ . '\filter_legacy_post_thumbnail_html' ) )
 			$dim_attrs = ( $width && $height ) ? sprintf( 'width="%d" height="%d"', $width, $height ) : '';
 
 			// Assemble CSS classes
-			$image_class = $size ? "attachment-{$size} size-{$size} wp-post-image" : 'wp-post-image';
+			$size_class = '';
+			if ( is_string( $size ) && '' !== $size ) {
+				$size_class = sanitize_html_class( $size );
+			} elseif ( is_array( $size ) && isset( $size[0], $size[1] ) ) {
+				$size_class = absint( $size[0] ) . 'x' . absint( $size[1] );
+			}
+
+			$image_class = $size_class
+				? "attachment-{$size_class} size-{$size_class} wp-post-image"
+				: 'wp-post-image';
 			if ( is_array( $attr ) && ! empty( $attr['class'] ) ) {
 				$image_class .= ' ' . $attr['class'];
 			}

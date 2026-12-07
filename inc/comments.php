@@ -32,16 +32,11 @@ if ( ! function_exists( __NAMESPACE__ . '\purge_empty_comments_template_part' ) 
 			&& 'core/template-part' === $block['blockName'] 
 			&& 'comments' === $block['attrs']['slug'] 
 		) {
-			// Strip structural wrapper divs to verify if real form or content elements exist
-			$meaningful_content = trim( 
-				strip_tags( 
-					$block_content, 
-					'<form><input><textarea><ol><ul><p><h1><h2><h3><h4><h5><h6><a><button>' 
-				) 
-			);
-	
-			// Return an empty string if no functional comment markup exists
-			if ( empty( $meaningful_content ) ) {
+			$post_id = get_the_ID();
+
+			// Preserve the form and any existing discussion. Only remove a truly empty,
+			// closed comments area.
+			if ( $post_id && ! comments_open( $post_id ) && 0 === (int) get_comments_number( $post_id ) ) {
 				return '';
 			}
 		}
