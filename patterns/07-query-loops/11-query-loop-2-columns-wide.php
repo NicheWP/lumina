@@ -11,7 +11,7 @@
 <div class="wp-block-query alignwide">
 
 	<!-- wp:post-template {"lock":{"move":true,"remove":true},"align":"wide","layout":{"type":"grid","columnCount":2}} -->
-	<!-- wp:template-part {"slug":"content-article-wide","theme":"lumina"} /-->
+	<!-- wp:template-part {"slug":"content-article-wide"} /-->
 <!-- /wp:post-template -->
 
 
