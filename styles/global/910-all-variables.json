@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Lumina All Variables - All Custom Variables",
+	"description": "Lumina Theme All Custom Variables - Borders, Buttons, Separators, Spacing, Layout, Animation",
+	"settings": {
+		"custom": {
+			"border": {
+				"radius": 			"16px"
+			},
+			"button": {
+				"radius": 			"var(--wp--preset--border-radius--3-xl)"
+			},
+			"separator": {
+				"width": 			"150px",
+				"height": 			"1px",
+				"accentWidth":		"150px",
+				"accentHeight":		"3px"
+			},
+			"spacing": {
+				"gap": 				"24px"
+			},
+			"layout": {
+				"fullSize": 		"1600px"
+			},
+			"animation": {
+				"duration": {
+					"short": 			"250ms",
+					"medium": 			"500ms"
+				},
+				"timingFunction": 		"cubic-bezier(0.4, 0, 0.2, 1)",
+				"fillMode": 			"both",
+				"motion": {
+					"panIntensity":		1,
+					"zoomIntensity":	1,
+					"durationFactor":	1
+				},
+				"default": {
+					"transform":		"none",
+					"hoverTransform":	"scale(1.05)"
+				},
+				"button": {
+					"transform": 		"none",
+					"hoverTransform": 	"scale(1.05)"
+				},
+				"card": {
+					"transform": 		"none",
+					"hoverTransform": 	"translateY(-3px)"
+				},
+				"image": {
+					"transform": 		"none",
+					"hoverTransform": 	"translateY(-3px)"
+				},
+				"mediaText": {
+					"hoverTransform": 	"scale(1.08)"
+				}
+			},
+			"link": {
+				"style": 				"solid",
+				"thickness": 			"1px",
+				"position": 			"under",
+				"offset": 				"0"
+			}
+		}
+	}
+}

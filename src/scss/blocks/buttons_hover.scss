@@ -30,8 +30,8 @@ $button-targets: ".wp-block-button__link, .wp-element-button, input[type='submit
 		&:focus-visible,
 		&:active {	
 			background-image: linear-gradient(
-				rgba(0, 0, 0, var(--wp--custom--color--button--hover-tint, 0.15)),
-				rgba(0, 0, 0, var(--wp--custom--color--button--hover-tint, 0.15))
+				rgba(0, 0, 0, var(--wp--custom--color--button--hover-overlay-opacity, 0.15)),
+				rgba(0, 0, 0, var(--wp--custom--color--button--hover-overlay-opacity, 0.15))
 			);		
 		}
 	}
@@ -47,14 +47,18 @@ $button-targets: ".wp-block-button__link, .wp-element-button, input[type='submit
 	}
 }
 
-/* 4. Hover on Outline Buttons: Simple opacity (EXCLUDES GLASS) */
+/* 4. Hover on Outline Buttons: Current-color wash (EXCLUDES GLASS) */
 .wp-block-button:is(#{$outline-buttons}) {
 	:is(#{$button-targets}) {
 
 		&:hover,
 		&:focus-visible,
 		&:active {
-			opacity: var(--wp--custom--color--button--hover-opacity, 1);
+			background-color: color-mix(
+				in srgb,
+				currentcolor calc(var(--wp--custom--color--button--hover-overlay-opacity, 0.15) * 100%),
+				transparent
+			);
 		}
 	}
 }

@@ -405,9 +405,9 @@ Source: `styles/colors/510-light.json`
 | Base (Pure Crisp White 99%) | base | hsl(0, 0%, 99%) |
 | Contrast (Deep Obsidian Ink 13%) | contrast | hsl(215, 20%, 13%) |
 
-## Lumina Full Palette - Golden Sun, Ocean Blue, and Lush Sage Green
+## Lumina Full Palette - Golden Sun, Ocean Blue, and Lush Sage Green as Main Colors but also with all Named Colors
 
-Source: `styles/colors/910-lumina-default-all.json`
+Source: `styles/colors/910-default-all.json`
 
 ### Color palette
 

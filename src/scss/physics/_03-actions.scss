@@ -528,7 +528,7 @@
 /// Blueprint mixin for active button scale growth, hover shadows, and opacity overrides.
 ///
 /// @group Physics Interactions
-/// @outputs Injects scale `transform`, `box-shadow`, and `opacity`
+/// @outputs Injects scale `transform` and `box-shadow`
 @mixin __blueprint-button {
 
 	// Grow Standard (e.g. x1.05)
@@ -538,10 +538,6 @@
     // Hover shadow (e.g. Deep)
 	box-shadow: config.$shadow-hover;
 
-	// Since we are growing, ensure opacity is full
-// 	opacity: 1; 
-	opacity: var(--wp--custom--color--button--hover-opacity, 1);
-	
 	// Debug mode
 	@include lumina-debug('button');
 }

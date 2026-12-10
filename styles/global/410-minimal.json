@@ -5,34 +5,34 @@
 	"description": "A refined, reduced motion mood. Interactive objects don't grow or shift, but react to interaction by drawing closer to the user",
 	"settings": {
 		"custom": {
+			"separator": {
+				"accentHeight":			"2px"
+			},
 			"animation": {
 				"default": {
-					"hoverTransform": "none"
+					"hoverTransform": 	"none"
 				},
 				"button": {
-					"hoverTransform": "none"
+					"hoverTransform": 	"none"
 				},
 				"card": {
-					"hoverTransform": "none"
+					"hoverTransform": 	"none"
 				},
 				"image": {
-					"hoverTransform": "none"
+					"hoverTransform": 	"none"
 				},
 				"mediaText": {
-					"hoverTransform": "none"
+					"hoverTransform": 	"none"
 				},
 				"motion": {
-					"panIntensity":  0.0,
-					"zoomIntensity": 0.0,
-					"durationFactor": 1.0
+					"panIntensity":  	0.0,
+					"zoomIntensity": 	0.0,
+					"durationFactor": 	1.0
 				}
 			},
 			"color": {
-				"button": {
-					"hoverOpacity": "0.85"
-				},
 				"image": {
-					"hoverOpacity": "0.85"
+					"hoverOpacity": 	"0.85"
 				}
 			}
 		}

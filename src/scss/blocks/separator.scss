@@ -35,7 +35,7 @@
 
 	/* Short accent line (Default, Thick) */
 	&:not(.is-style-wide):not(.is-style-dots):not(.is-style-thick-wide) {
-		width: calc(10 * var(--wp--style--block-gap));
+		width: min( var(--wp--custom--separator--width, 150px), 100%);
 	}
 
 	/* Wide-width container lines (Wide, Dotted, Thick-Wide) */
