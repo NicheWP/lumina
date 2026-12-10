@@ -13,7 +13,8 @@
 			},	
 			"separator": {
 				"width": 				"320px",
-				"accentHeight":			"1px"
+				"accentHeight":			"1px",
+				"accentWidth":			"100%"
 			},
 			"spacing": {
 				"gap": 					"28px"

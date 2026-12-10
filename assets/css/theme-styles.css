@@ -1042,7 +1042,7 @@ ol.is-style-list-dividers,
 .is-style-separator::after {
   content: "";
   display: block;
-  width: min(var(--wp--custom--separator--width, 150px), 100%);
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%);
   height: var(--wp--custom--separator--accent-height, 3px);
   margin-top: var(--wp--preset--spacing--20);
   margin-bottom: var(--wp--preset--spacing--30);
@@ -1064,7 +1064,7 @@ ol.is-style-list-dividers,
   position: absolute;
   bottom: 0;
   left: 0;
-  width: min(var(--wp--custom--separator--width, 150px), 100%) !important;
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%) !important;
   height: var(--wp--custom--separator--accent-height, 3px) !important;
   margin: 0 !important;
   background-color: var(--wp--custom--color--heading--separator, var(--wp--preset--color--tertiary)) !important;
@@ -1086,7 +1086,7 @@ ol.is-style-list-dividers,
 .is-style-separator-2::after {
   content: "";
   display: block;
-  width: min(var(--wp--custom--separator--width, 150px), 100%);
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%);
   height: var(--wp--custom--separator--accent-height, 3px);
   margin-top: var(--wp--preset--spacing--20);
   margin-bottom: var(--wp--preset--spacing--30);
@@ -1108,7 +1108,7 @@ ol.is-style-list-dividers,
   position: absolute;
   bottom: 0;
   left: 0;
-  width: min(var(--wp--custom--separator--width, 150px), 100%) !important;
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%) !important;
   height: var(--wp--custom--separator--accent-height, 3px) !important;
   margin: 0 !important;
   background-color: var(--wp--custom--color--heading--separator2, var(--wp--preset--color--secondary)) !important;
@@ -1130,7 +1130,7 @@ ol.is-style-list-dividers,
 .is-style-separator-3::after {
   content: "";
   display: block;
-  width: min(var(--wp--custom--separator--width, 150px), 100%);
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%);
   height: var(--wp--custom--separator--accent-height, 3px);
   margin-top: var(--wp--preset--spacing--20);
   margin-bottom: var(--wp--preset--spacing--30);
@@ -1152,7 +1152,7 @@ ol.is-style-list-dividers,
   position: absolute;
   bottom: 0;
   left: 0;
-  width: min(var(--wp--custom--separator--width, 150px), 100%) !important;
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%) !important;
   height: var(--wp--custom--separator--accent-height, 3px) !important;
   margin: 0 !important;
   background-color: var(--wp--custom--color--heading--separator3, var(--wp--preset--color--neutral)) !important;

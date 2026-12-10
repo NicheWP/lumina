@@ -48,7 +48,7 @@ $sep-height: var(--wp--custom--separator--accent-height, 3px);
 ///
 /// @group Heading Styles
 /// @type String
-$sep-width: min( var(--wp--custom--separator--width, 150px), 100%);
+$sep-width: min( var(--wp--custom--separator--accent-width, 150px), 100%);
 
 /// Space between heading baseline and separator line in block layout
 ///
