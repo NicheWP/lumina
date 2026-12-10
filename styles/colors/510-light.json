@@ -11,11 +11,9 @@
 					"scheme": 		"light"
 				},
 				"border": 			"color-mix(in srgb, currentColor 8%, transparent)",
-				"field": { 
-					"outline": 		"color-mix(in srgb, currentColor 12%, transparent)" 
-				},
+				"outline": 			"color-mix(in srgb, currentColor 12%, transparent)",
 				"linkFilter": {
-					"primary-alt": "brightness(0.92)",
+					"primary-alt": 	"brightness(0.92)",
 					"secondary-alt": "none",
 					"tertiary-alt": "none"
 				},

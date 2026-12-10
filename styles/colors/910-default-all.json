@@ -1,8 +1,8 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
-	"title": "Lumina Full Palette - Golden Sun, Ocean Blue, and Lush Sage Green",
-	"description": "Lumina Theme Full Palette and Custom Variables - Sun, Water, and Flora: Golden Sun, Ocean Blue, and Lush Sage Green",
+	"title": "Lumina Full Palette - Golden Sun, Ocean Blue, and Lush Sage Green as Main Colors but also with all Named Colors",
+	"description": "Lumina Theme Full Palette - Sun, Water, and Flora: Golden Sun, Ocean Blue, and Lush Sage Green with Named Reds, Oranges, Yellows, Greens, Blues, and Purples",
 	"settings": {
 		"custom": {
 			"color": {
@@ -35,8 +35,7 @@
 				"button": {
 					"background": 	"var(--wp--preset--color--tertiary)",
 					"text": 		"var(--wp--preset--color--off-white)",
-					"hoverOpacity": "1",
-					"hoverTint": 	"0.15"
+					"hoverOverlayOpacity": "0.15"
 				},
 				"navigation": {
 					"background":          	"var(--wp--preset--color--base)",
@@ -71,7 +70,7 @@
 					"outline": 		"0 0 0 2px var(--wp--preset--color--neutral-alt), 1px 4px 8px rgba(42, 50, 61, 0.14)",
 					"default": 		"var:preset|shadow|natural",
 					"hover": 		"var:preset|shadow|deep"
-				}				
+				}
 			}
 		},	
 		"color": {
@@ -261,19 +260,6 @@
 					"name": "Dark Obsidian Gray" 
 				}
 			]
-		}
-	},
-	"styles": {
-		"color": {
-			"background": "var:preset|color|base",
-			"text": "var:preset|color|contrast"
-		},
-		"elements": {
-			"heading": {
-				"color": {
-					"text": "var(--wp--custom--color--heading--text)"
-				}
-			}
 		}
 	}
 }

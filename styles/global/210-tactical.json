@@ -6,44 +6,47 @@
 	"settings": {
 		"custom": {
 			"border": {
-				"radius": "12px"
+				"radius": 				"12px"
 			},
 			"button": {
-				"radius": "var(--wp--preset--border-radius--sm)" 
+				"radius": 				"var(--wp--preset--border-radius--sm)" 
+			},
+			"separator": {
+				"width": 				"64px"
 			},
 			"spacing": {
-				"gap": "20px"
+				"gap": 					"20px"
 			},
 			"animation": {
 				"duration": {
-					"short": "180ms",
-					"medium": "300ms"
+					"short": 			"180ms",
+					"medium": 			"300ms"
 				},
-				"timingFunction": "cubic-bezier(0.4, 0, 0.2, 1)",
-				"fillMode": "both",
+				"timingFunction": 		"cubic-bezier(0.4, 0, 0.2, 1)",
+				"fillMode": 			"both",
 				"default": {
 					"transform": 		"none",
 					"hoverTransform": 	"scale(1.04)"
 				},
 				"button": {
-					"transform": "none",
-					"hoverTransform": "scale(1.04)"
+					"transform": 		"none",
+					"hoverTransform": 	"scale(1.04)"
 				},
 				"card": {
-					"transform": "none",
-					"hoverTransform": "translateY(-3px)"
+					"transform": 		"none",
+					"hoverTransform": 	"translateY(-3px)"
 				},
 				"image": {
-					"transform": "none",
-					"hoverTransform": "translateY(-4px)"
+					"transform": 		"none",
+					"hoverTransform": 	"translateY(-4px)"
 				},
 				"mediaText": {
-					"hoverTransform": "scale(1.10)"
+					"hoverTransform": 	"scale(1.10)"
 				},
 				"motion": {
-					"panIntensity":  1.15,
-					"zoomIntensity": 1.20,
-					"durationFactor": 0.75
+					"panIntensity":  	1.15,
+					"zoomIntensity": 	1.20,
+					"durationFactor": 	0.75
 				}
 			}
 		}

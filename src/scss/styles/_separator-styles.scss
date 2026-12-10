@@ -42,13 +42,13 @@ $separators: (
 ///
 /// @group Heading Styles
 /// @type Number
-$sep-height: 3px;
+$sep-height: var(--wp--custom--separator--accent-height, 3px);
 
 /// Width calculation for heading separators
 ///
 /// @group Heading Styles
 /// @type String
-$sep-width: calc(10 * var(--wp--style--block-gap));
+$sep-width: min( var(--wp--custom--separator--width, 150px), 100%);
 
 /// Space between heading baseline and separator line in block layout
 ///

@@ -13,7 +13,7 @@
 						"gallery-1",
 						"gallery-2"
 					],
-					"imageDefault": "/assets/images/pages/home-hero.webp",
+					"imageDefault": "/assets/images/gallery-1/01.webp",
 					"logoDefault": "/assets/images/logo/site-logo.webp"
 				},
 				"border": 			"color-mix(in srgb, currentColor 15%, transparent)",

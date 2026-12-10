@@ -1042,8 +1042,8 @@ ol.is-style-list-dividers,
 .is-style-separator::after {
   content: "";
   display: block;
-  width: calc(10 * var(--wp--style--block-gap));
-  height: 3px;
+  width: min(var(--wp--custom--separator--width, 150px), 100%);
+  height: var(--wp--custom--separator--accent-height, 3px);
   margin-top: var(--wp--preset--spacing--20);
   margin-bottom: var(--wp--preset--spacing--30);
   background-color: var(--wp--custom--color--heading--separator, var(--wp--preset--color--tertiary));
@@ -1058,14 +1058,14 @@ ol.is-style-list-dividers,
 }
 .is-style-separator:is(.is-layout-flex, [class*=is-layout-flex]) {
   position: relative;
-  padding-bottom: calc(3px + var(--wp--preset--spacing--30));
+  padding-bottom: calc(var(--wp--custom--separator--accent-height, 3px) + var(--wp--preset--spacing--30));
 }
 .is-style-separator:is(.is-layout-flex, [class*=is-layout-flex])::after {
   position: absolute;
   bottom: 0;
   right: 0;
-  width: calc(10 * var(--wp--style--block-gap)) !important;
-  height: 3px !important;
+  width: min(var(--wp--custom--separator--width, 150px), 100%) !important;
+  height: var(--wp--custom--separator--accent-height, 3px) !important;
   margin: 0 !important;
   background-color: var(--wp--custom--color--heading--separator, var(--wp--preset--color--tertiary)) !important;
   background-image: none !important;
@@ -1086,8 +1086,8 @@ ol.is-style-list-dividers,
 .is-style-separator-2::after {
   content: "";
   display: block;
-  width: calc(10 * var(--wp--style--block-gap));
-  height: 3px;
+  width: min(var(--wp--custom--separator--width, 150px), 100%);
+  height: var(--wp--custom--separator--accent-height, 3px);
   margin-top: var(--wp--preset--spacing--20);
   margin-bottom: var(--wp--preset--spacing--30);
   background-color: var(--wp--custom--color--heading--separator2, var(--wp--preset--color--secondary));
@@ -1102,14 +1102,14 @@ ol.is-style-list-dividers,
 }
 .is-style-separator-2:is(.is-layout-flex, [class*=is-layout-flex]) {
   position: relative;
-  padding-bottom: calc(3px + var(--wp--preset--spacing--30));
+  padding-bottom: calc(var(--wp--custom--separator--accent-height, 3px) + var(--wp--preset--spacing--30));
 }
 .is-style-separator-2:is(.is-layout-flex, [class*=is-layout-flex])::after {
   position: absolute;
   bottom: 0;
   right: 0;
-  width: calc(10 * var(--wp--style--block-gap)) !important;
-  height: 3px !important;
+  width: min(var(--wp--custom--separator--width, 150px), 100%) !important;
+  height: var(--wp--custom--separator--accent-height, 3px) !important;
   margin: 0 !important;
   background-color: var(--wp--custom--color--heading--separator2, var(--wp--preset--color--secondary)) !important;
   background-image: none !important;
@@ -1130,8 +1130,8 @@ ol.is-style-list-dividers,
 .is-style-separator-3::after {
   content: "";
   display: block;
-  width: calc(10 * var(--wp--style--block-gap));
-  height: 3px;
+  width: min(var(--wp--custom--separator--width, 150px), 100%);
+  height: var(--wp--custom--separator--accent-height, 3px);
   margin-top: var(--wp--preset--spacing--20);
   margin-bottom: var(--wp--preset--spacing--30);
   background-color: var(--wp--custom--color--heading--separator3, var(--wp--preset--color--neutral));
@@ -1146,14 +1146,14 @@ ol.is-style-list-dividers,
 }
 .is-style-separator-3:is(.is-layout-flex, [class*=is-layout-flex]) {
   position: relative;
-  padding-bottom: calc(3px + var(--wp--preset--spacing--30));
+  padding-bottom: calc(var(--wp--custom--separator--accent-height, 3px) + var(--wp--preset--spacing--30));
 }
 .is-style-separator-3:is(.is-layout-flex, [class*=is-layout-flex])::after {
   position: absolute;
   bottom: 0;
   right: 0;
-  width: calc(10 * var(--wp--style--block-gap)) !important;
-  height: 3px !important;
+  width: min(var(--wp--custom--separator--width, 150px), 100%) !important;
+  height: var(--wp--custom--separator--accent-height, 3px) !important;
   margin: 0 !important;
   background-color: var(--wp--custom--color--heading--separator3, var(--wp--preset--color--neutral)) !important;
   background-image: none !important;

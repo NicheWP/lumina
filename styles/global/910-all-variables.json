@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Lumina All Variables - All Custom Variables",
+	"description": "Lumina Theme All Custom Variables - Borders, Buttons, Separators, Spacing, Layout, Animation",
+	"settings": {
+		"custom": {
+			"border": {
+				"radius": 			"16px"
+			},
+			"button": {
+				"radius": 			"var(--wp--preset--border-radius--3-xl)"
+			},
+			"separator": {
+				"width": 			"150px",
+				"height": 			"1px",
+				"accentHeight":		"3px"
+			},
+			"spacing": {
+				"gap": 				"24px"
+			},
+			"layout": {
+				"fullSize": 		"1600px"
+			},
+			"animation": {
+				"button": {
+					"hoverTransform": 	"scale(1.05)"
+				},
+				"card": {
+					"hoverTransform": 	"translateY(-3px)"
+				},
+				"image": {
+					"hoverTransform": 	"translateY(-3px)"
+				},
+				"mediaText": {
+					"hoverTransform": 	"scale(1.08)"
+				}
+			}
+		},
+		
+	}
+}
