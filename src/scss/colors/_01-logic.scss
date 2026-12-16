@@ -10,6 +10,8 @@
 @use 'sass:list';
 @use '00-config' as config;
 
+$excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg)";
+
 /// Builds selectors for color backgrounds and their mapped preset gradients.
 ///
 /// @group Colors Logic
@@ -299,7 +301,6 @@
 	$editor-styles: false   
 ) {
 
-	$excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg)";
 	$clean-selectors: build-selector-list($color);
 
 	$root-prefix: "";

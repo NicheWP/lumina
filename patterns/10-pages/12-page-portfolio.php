@@ -3,7 +3,7 @@
  * Title: Page Portfolio
  * Description: Studio Creative portfolio showcase with full-bleed media spotlights, responsive galleries, device mockups, and client testimonials.
  * Slug: lumina/page-portfolio
- * Categories: lumina, page
+ * Categories: lumina, portfolio
  * Block Types: core/post-content
  */
 ?>
@@ -71,7 +71,7 @@
 
 <!-- wp:pattern {"slug":"lumina/image-gallery-rounded"} /-->
 
-<!-- wp:pattern {"slug":"lumina/columns-social-media-4-columns"} /-->
+<!-- wp:pattern {"slug":"lumina/columns-social-icons-4-dividers"} /-->
 
 <!-- wp:pattern {"slug":"lumina/text-testimonial"} /-->
 

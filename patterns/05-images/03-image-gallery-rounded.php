@@ -3,7 +3,7 @@
  * Title: Image Gallery Rounded
  * Description: Image Gallery Rounded
  * Slug: lumina/image-gallery-rounded
- * Categories: lumina, media
+ * Categories: lumina, gallery
  * Block Types: core/gallery
  */
 ?>

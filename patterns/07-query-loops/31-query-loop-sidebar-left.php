@@ -3,7 +3,7 @@
  * Title: Query Loop Sidebar Left
  * Description: Query Loop Sidebar Left
  * Slug: lumina/query-loop-sidebar-left
- * Categories: lumina, query
+ * Categories: lumina, posts
  * Block Types: core/query
  */
 ?>

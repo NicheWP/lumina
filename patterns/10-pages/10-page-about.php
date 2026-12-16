@@ -3,7 +3,7 @@
  * Title: Page About
  * Description: Studio About page featuring brand narrative, core values, team grid, location mapping, and client social proof.
  * Slug: lumina/page-about
- * Categories: lumina, page
+ * Categories: lumina, about
  * Block Types: core/post-content
  */
 ?>
@@ -34,7 +34,7 @@
 
 <!-- wp:pattern {"slug":"lumina/columns-site-motto-details"} /-->
 
-<!-- wp:pattern {"slug":"lumina/columns-features-3-columns"} /-->
+<!-- wp:pattern {"slug":"lumina/columns-features-3"} /-->
 
 <!-- wp:pattern {"slug":"lumina/hidden-feature-grid-start"} /-->
 
@@ -63,10 +63,10 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:pattern {"slug":"lumina/columns-team-4-people"} /-->
+<!-- wp:pattern {"slug":"lumina/columns-team-4"} /-->
 
 <!-- wp:pattern {"slug":"lumina/text-testimonial"} /-->
 
 <!-- wp:pattern {"slug":"lumina/buttons-call-to-action-2-columns-dark"} /-->
 
-<!-- wp:pattern {"slug":"lumina/columns-map-contact"} /-->
+<!-- wp:pattern {"slug":"lumina/columns-map-contact-glass"} /-->

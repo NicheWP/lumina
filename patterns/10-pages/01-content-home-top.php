@@ -3,7 +3,7 @@
  * Title: Content Home Top
  * Description: Studio Content for top of Home Page, showcasing brand hero, editorial narrative, multi-column features, media spotlights, and recent posts.
  * Slug: lumina/content-home-top
- * Categories: lumina, page
+ * Categories: lumina
  * Block Types: core/post-content
  */
 ?>
@@ -11,7 +11,7 @@
 
 	<!-- wp:pattern {"slug":"lumina/columns-site-motto-details"} /-->
 
-	<!-- wp:pattern {"slug":"lumina/columns-features-4-columns"} /-->
+	<!-- wp:pattern {"slug":"lumina/columns-features-4"} /-->
 
 	<!-- wp:pattern {"slug":"lumina/columns-features-dividers-3x2"} /-->
 

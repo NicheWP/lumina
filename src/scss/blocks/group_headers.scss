@@ -92,9 +92,11 @@ $header-top-offset: var(--wp--preset--spacing--40, 24px) !default;
 			margin-bottom: calc(-1 * (var(--wp--custom--header--height, 77px) + (2 * #{$header-top-offset})));
 
 			~ main {
+
 				> :first-child.wp-block-cover.alignfull,
 				> :first-child > :first-child.wp-block-cover.alignfull,
 				> :first-child > :first-child > :first-child .wp-block-cover.alignfull {
+
 					--wp--custom--header--offset: 0px !important;
 					padding-top: calc(var(--wp--custom--header--height, 77px) + (2 * #{$header-top-offset})) !important;
 				}
@@ -110,9 +112,11 @@ $header-top-offset: var(--wp--preset--spacing--40, 24px) !default;
 			margin-bottom: calc(-1 * var(--wp--custom--header--height, 77px));
 
 			~ main {
+
 				> :first-child.wp-block-cover.alignfull,
 				> :first-child :first-child.wp-block-cover.alignfull,
 				> :first-child > :first-child :first-child.wp-block-cover.alignfull {
+					
 					--wp--custom--header--offset: 0px !important;
 					padding-top: var(--wp--custom--header--height, 77px) !important;
 				}

@@ -22,27 +22,52 @@
 	
 	&,
 	&.has-normal-icon-size,
-	&.is-style-logos-only.has-small-icon-size {
+	&.is-style-logos-only.has-small-icon-size,
+	&.is-style-logos-plain.has-small-icon-size {
 		font-size: var(--wp--preset--font-size--large);
 	}
 	
 	&.has-large-icon-size,
 	&.is-style-logos-only,
-	&.is-style-logos-only.has-normal-icon-size {
+	&.is-style-logos-only.has-normal-icon-size,
+	&.is-style-logos-plain.has-normal-icon-size {
 		font-size: var(--wp--preset--font-size--x-large);
 	}
 	
 	&.has-huge-icon-size,
-	&.is-style-logos-only.has-large-icon-size {
+	&.is-style-logos-only.has-large-icon-size,
+	&.is-style-logos-plain.has-large-icon-size {
 		font-size: var(--wp--preset--font-size--huge);
 	}
 	
-	&.is-style-logos-only.has-huge-icon-size {
+	&.is-style-logos-only.has-huge-icon-size,
+	&.is-style-logos-plain.has-huge-icon-size {
 		font-size: var(--wp--preset--font-size--gigantic);
 	}
 	
-	// Contextual Logo-Only Color Inheritance
-	.has-background &.is-style-logos-only .wp-block-social-link {
-		color: inherit;
+	// Plain logos only style
+	&.is-style-logos-plain {
+
+		.wp-social-link a,
+		.wp-block-social-link-anchor {
+			padding:0
+		}
+
+		&:not(.has-icon-color) .wp-block-social-link {
+			// color: color-mix(in srgb, currentcolor 60%, transparent);
+			color: inherit;
+			background-color: transparent;
+
+			&,
+			&:hover,
+			&:focus-visible {
+				box-shadow: none;
+			}
+		}	
 	}
+
+	// Contextual Logo-Only Color Inheritance
+	// .has-background &.is-style-logos-only .wp-block-social-link {
+	// 	color: inherit;
+	// }
 }

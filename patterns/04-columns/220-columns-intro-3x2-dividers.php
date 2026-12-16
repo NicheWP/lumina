@@ -1,7 +1,7 @@
 <?php
 /**
- * Title: Columns Intro 3x2 Dividers
- * Description: Columns Intro 3x2 Dividers
+ * Title: Intro 3x2 Dividers
+ * Description: Intro 3x2 Dividers
  * Slug: lumina/columns-intro-3x2-dividers
  * Categories: lumina, column, featured
  * Block Types: core/columns

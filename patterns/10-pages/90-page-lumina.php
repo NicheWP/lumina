@@ -3,7 +3,7 @@
  * Title: Page Lumina
  * Description: Home Page with Lumina Theme Content
  * Slug: lumina/page-lumina
- * Categories: lumina, page
+ * Categories: lumina
  * Block Types: core/post-content
  */
 ?>

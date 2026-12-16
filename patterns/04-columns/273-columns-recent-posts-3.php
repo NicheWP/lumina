@@ -1,10 +1,9 @@
 <?php
 /**
- * Title: Columns Recent Posts 3 Columns
- * Description: Columns Recent Posts 3 Columns
- * Slug: lumina/columns-recent-posts-3-columns
- * Categories: lumina, column
- * Block Types: core/columns
+ * Title: Recent Posts 3 Columns
+ * Description: Recent Posts 3 Columns
+ * Slug: lumina/columns-recent-posts-3
+ * Categories: lumina, posts
  */
 ?>
 <!-- wp:group {"metadata":{"name":"Columns 3 Recent Posts"},"align":"wide","layout":{"type":"constrained"}} -->

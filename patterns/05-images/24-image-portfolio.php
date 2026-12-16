@@ -3,7 +3,7 @@
  * Title: Image Portfolio
  * Description: Image Portfolio
  * Slug: lumina/image-portfolio
- * Categories: lumina, media
+ * Categories: lumina, media, portfolio
  * Block Types: core/image
  */
 ?>

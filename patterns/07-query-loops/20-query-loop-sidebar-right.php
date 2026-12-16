@@ -3,7 +3,7 @@
  * Title: Query Loop Sidebar Right Wide Image
  * Description: Query Loop Sidebar Right Wide Image
  * Slug: lumina/query-loop-sidebar-right-wide
- * Categories: lumina, query
+ * Categories: lumina, posts
  * Block Types: core/query
  */
 ?>

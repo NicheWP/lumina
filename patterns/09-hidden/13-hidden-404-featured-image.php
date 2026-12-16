@@ -2,7 +2,7 @@
 /**
  * Title: Lumina 404 Hero Banner
  * Slug: lumina/hidden-404-featured-image
- * Categories: lumina, image
+ * Categories: lumina, media
  * Inserter: false
  * Description: 404 Slim Featured Image
  */

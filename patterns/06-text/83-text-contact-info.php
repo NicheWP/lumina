@@ -3,7 +3,7 @@
  * Title: Contact Info
  * Description: Contact Info with Site Title
  * Slug: lumina/text-contact-info
- * Categories: lumina, text
+ * Categories: lumina, text, contact
  * Block Types: core/paragraph
  */
 ?>

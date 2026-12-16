@@ -3,7 +3,7 @@
  * Title: Page Services
  * Description: Studio Capabilities and services overview page with technical feature breakdowns, pricing tables, facility details, interactive FAQ, and CTA.
  * Slug: lumina/page-services
- * Categories: lumina, page
+ * Categories: lumina, services
  * Block Types: core/post-content
  */
 ?>
@@ -32,7 +32,7 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:pattern {"slug":"lumina/columns-features-3-columns"} /-->
+<!-- wp:pattern {"slug":"lumina/columns-features-3"} /-->
 
 <!-- wp:pattern {"slug":"lumina/hidden-feature-grid-start"} /-->
 
@@ -63,9 +63,9 @@
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:pattern {"slug":"lumina/columns-pricing-table-3-columns"} /-->
+<!-- wp:pattern {"slug":"lumina/columns-pricing-tables-3"} /-->
 
-<!-- wp:pattern {"slug":"lumina/columns-image-contact"} /-->
+<!-- wp:pattern {"slug":"lumina/columns-image-contact-glass"} /-->
 
 <!-- wp:pattern {"slug":"lumina/text-faq"} /-->
 

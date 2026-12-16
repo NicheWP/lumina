@@ -3,7 +3,7 @@
  * Title: Image Gallery No Gap
  * Description: Image Gallery No Gap
  * Slug: lumina/image-gallery-no-gap
- * Categories: lumina, media
+ * Categories: lumina, gallery
  * Block Types: core/gallery
  */
 ?>

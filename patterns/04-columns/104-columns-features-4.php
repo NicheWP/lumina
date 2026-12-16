@@ -2,7 +2,7 @@
 /**
  * Title: Features 4 Columns
  * Description: Features 4 Columns
- * Slug: lumina/columns-features-4-columns
+ * Slug: lumina/columns-features-4
  * Categories: lumina, column, featured
  * Block Types: core/columns
  */

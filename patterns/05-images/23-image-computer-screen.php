@@ -3,7 +3,7 @@
  * Title: Image Computer Screen
  * Description: Image Computer Screen
  * Slug: lumina/image-computer-screen
- * Categories: lumina, media
+ * Categories: lumina, media, text
  * Block Types: core/image
  */
 ?>

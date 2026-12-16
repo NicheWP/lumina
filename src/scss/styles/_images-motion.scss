@@ -427,6 +427,16 @@ $var-duration: var(--wp--custom--animation--motion--duration-factor, 1);
 			transform: scale(var(--motion-active)) rotate(45deg);
 		}
 	}
+
+	/* Crossfade motion badge out when interactive card navigation badge takes over */
+	&:is(.is-interactive-card, .is-interactive-card *):is(:hover, .is-active, :focus-within),
+	.is-interactive-card:is(:hover, .is-active, :focus-within) & {
+
+		&::before,
+		&::after {
+			opacity: 0 !important;
+		}
+	}
 }
 
 /* ==========================================================================

@@ -1,9 +1,9 @@
 <?php
 /**
- * Title: Columns Features 3 Columns
- * Description: Columns Features 3 Columns
- * Slug: lumina/columns-features-3-columns
- * Categories: lumina, column, featured
+ * Title: Features 3 Columns
+ * Description: Features 3 Columns
+ * Slug: lumina/columns-features-3
+ * Categories: lumina, column
  * Block Types: core/columns
  */
 ?>

@@ -3,7 +3,7 @@
  * Title: Image Gallery Card
  * Description: Image Gallery Card
  * Slug: lumina/image-gallery-card
- * Categories: lumina, media
+ * Categories: lumina, gallery
  * Block Types: core/gallery
  */
 ?>

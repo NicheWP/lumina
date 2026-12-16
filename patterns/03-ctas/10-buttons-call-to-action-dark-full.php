@@ -3,8 +3,8 @@
  * Title: Call To Action Dark Full
  * Description: Columns Call To Action Dark Background Full Widht
  * Slug: lumina/buttons-call-to-action-dark-full
- * Categories: lumina, call-to-action
- * Block Types: core/columns
+ * Categories: lumina, buttons, call-to-action
+ * Block Types: core/buttons
  */
 ?>
 <!-- wp:group {"metadata":{"name":"Call-to-Action Dark Full Width"},"align":"full","style":{"spacing":{"margin":{"bottom":"0"}}},"backgroundColor":"dark","layout":{"type":"constrained"}} -->

@@ -2076,7 +2076,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Columns Features 3 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-3-columns","description":"Columns Features 3 Columns"},"align":"full","layout":{"type":"constrained"},"anchor":"features-3-columns"} -->
+<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Columns Features 3 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-3","description":"Columns Features 3 Columns"},"align":"full","layout":{"type":"constrained"},"anchor":"features-3-columns"} -->
 <div class="wp-block-group alignfull" id="features-3-columns"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"33.33%","className":"is-style-rounded-border is-style-first-on-mobile"} -->
 <div class="wp-block-column is-style-rounded-border is-style-first-on-mobile" style="flex-basis:33.33%"><!-- wp:icon {"icon":"core/shadow","align":"center","className":"is-style-round","backgroundColor":"primary-subtle","ariaLabel":"Lighting Icon"} /-->
@@ -2392,7 +2392,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"Columns Pricing Table 3 Columns","patternName":"lumina/columns-pricing-table-3-columns","description":"Columns Pricing Table 3 Columns","categories":["lumina","column","pricing"]},"align":"wide","layout":{"type":"constrained"},"anchor":"pricing-tables-3-columns"} -->
+<!-- wp:group {"metadata":{"name":"Columns Pricing Table 3 Columns","patternName":"lumina/columns-pricing-tables-3","description":"Columns Pricing Table 3 Columns","categories":["lumina","column","pricing"]},"align":"wide","layout":{"type":"constrained"},"anchor":"pricing-tables-3-columns"} -->
 <div class="wp-block-group alignwide" id="pricing-tables-3-columns"><!-- wp:heading {"align":"wide","className":"is-style-separator"} -->
 <h2 class="wp-block-heading alignwide is-style-separator">Creative Session Pricing</h2>
 <!-- /wp:heading -->
@@ -2538,8 +2538,8 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:media-text {"align":"full","mediaId":460,"mediaLink":"#content-start","linkDestination":"custom","mediaType":"image","mediaWidth":67,"imageFill":false,"metadata":{"name":"Image \u0026 Contact Info"},"className":"is-style-no-gap is-style-default","style":{"spacing":{"margin":{"bottom":"0"}}},"backgroundColor":"secondary-alt","anchor":"columns-image-contact"} -->
-<div class="wp-block-media-text alignfull is-stacked-on-mobile is-style-no-gap is-style-default has-secondary-alt-background-color has-background" style="margin-bottom:0;grid-template-columns:67% auto" id="columns-image-contact"><figure class="wp-block-media-text__media"><a href="#content-start"><img src="https://lumina.nichewp.com/wp-content/uploads/sites/10/2026/10/services-hero.webp" alt="" class="wp-image-460 size-full"/></a></figure><div class="wp-block-media-text__content"><!-- wp:group {"metadata":{"name":"Contact Info","patternName":"lumina/text-contact-info","description":"Contact Info with Site Title","categories":["lumina","text"]},"className":"is-style-default","layout":{"type":"constrained"}} -->
+<!-- wp:media-text {"align":"full","mediaId":460,"mediaLink":"#content-start","linkDestination":"custom","mediaType":"image","mediaWidth":67,"imageFill":false,"metadata":{"name":"Image \u0026 Contact Info"},"className":"is-style-no-gap is-style-default","style":{"spacing":{"margin":{"bottom":"0"}}},"backgroundColor":"secondary-alt","anchor":"columns-image-contact-glass"} -->
+<div class="wp-block-media-text alignfull is-stacked-on-mobile is-style-no-gap is-style-default has-secondary-alt-background-color has-background" style="margin-bottom:0;grid-template-columns:67% auto" id="columns-image-contact-glass"><figure class="wp-block-media-text__media"><a href="#content-start"><img src="https://lumina.nichewp.com/wp-content/uploads/sites/10/2026/10/services-hero.webp" alt="" class="wp-image-460 size-full"/></a></figure><div class="wp-block-media-text__content"><!-- wp:group {"metadata":{"name":"Contact Info","patternName":"lumina/text-contact-info","description":"Contact Info with Site Title","categories":["lumina","text"]},"className":"is-style-default","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-default"><!-- wp:site-title {"level":3,"isLink":false} /-->
 
 <!-- wp:paragraph {"className":"is-style-link-no-underline"} -->
@@ -2851,7 +2851,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Columns Features 3 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-3-columns","description":"Columns Features 3 Columns"},"align":"full","layout":{"type":"constrained"},"anchor":"features-3-columns"} -->
+<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Columns Features 3 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-3","description":"Columns Features 3 Columns"},"align":"full","layout":{"type":"constrained"},"anchor":"features-3-columns"} -->
 <div class="wp-block-group alignfull" id="features-3-columns"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"33.33%","className":"is-style-rounded-border is-style-first-on-mobile"} -->
 <div class="wp-block-column is-style-rounded-border is-style-first-on-mobile" style="flex-basis:33.33%"><!-- wp:icon {"icon":"core/shadow","align":"center","className":"is-style-round","backgroundColor":"primary-subtle","ariaLabel":"Lighting Icon"} /-->
@@ -2935,7 +2935,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"categories":["lumina","column","team","featured"],"name":"Columns Team 4 People","patternName":"lumina/columns-team-4-people","description":"Columns Team 4 People"},"align":"wide","className":"is-style-gutter-dividers","layout":{"type":"constrained"},"anchor":"team-4-people"} -->
+<!-- wp:group {"metadata":{"categories":["lumina","column","team","featured"],"name":"Columns Team 4 People","patternName":"lumina/columns-team-4","description":"Columns Team 4 People"},"align":"wide","className":"is-style-gutter-dividers","layout":{"type":"constrained"},"anchor":"team-4-people"} -->
 <div class="wp-block-group alignwide is-style-gutter-dividers" id="team-4-people"><!-- wp:heading {"className":"is-style-separator","style":{"typography":{"textAlign":"center"}},"anchor":"team-4-heading"} -->
 <h2 class="wp-block-heading has-text-align-center is-style-separator" id="team-4-heading">The Studio Collective</h2>
 <!-- /wp:heading -->
@@ -3163,7 +3163,7 @@ Commenter avatars come from <a href="https://gravatar.com/">Gravatar</a>.]]></wp
 		</wp:postmeta>
 							<wp:postmeta>
 		<wp:meta_key><![CDATA[_wp_page_template]]></wp:meta_key>
-		<wp:meta_value><![CDATA[page-hero-banner]]></wp:meta_value>
+		<wp:meta_value><![CDATA[page-hero]]></wp:meta_value>
 		</wp:postmeta>
 							<wp:postmeta>
 		<wp:meta_key><![CDATA[_thumbnail_id]]></wp:meta_key>
@@ -3501,7 +3501,7 @@ With the click of a button you can add pan-zoom motion or a frame to simulate a 
 <!-- /wp:gallery --></div>
 <!-- /wp:group -->
 
-<!-- wp:columns {"metadata":{"patternName":"lumina/columns-social-media-4-columns","name":"Social Media 4 Columns","description":"Social Media 4 Columns","categories":["lumina","column"]},"align":"full","className":"is-style-no-gap","style":{"spacing":{"blockGap":"0px"}},"anchor":"social-4-columns"} -->
+<!-- wp:columns {"metadata":{"patternName":"lumina/columns-social-icons-4-dividers","name":"Social Media 4 Columns","description":"Social Media 4 Columns","categories":["lumina","column"]},"align":"full","className":"is-style-no-gap","style":{"spacing":{"blockGap":"0px"}},"anchor":"social-4-columns"} -->
 <div class="wp-block-columns alignfull is-style-no-gap" id="social-4-columns"><!-- wp:column {"className":"is-style-default","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"secondary-alt"} -->
 <div class="wp-block-column is-style-default has-secondary-alt-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":5,"anchor":"facebook"} -->
 <h5 id="facebook" class="wp-block-heading">FACEBOOK</h5>
@@ -3669,7 +3669,7 @@ With the click of a button you can add pan-zoom motion or a frame to simulate a 
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Columns Features 3 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-3-columns","description":"Columns Features 3 Columns"},"align":"full","layout":{"type":"constrained"},"anchor":"features-3-columns"} -->
+<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Columns Features 3 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-3","description":"Columns Features 3 Columns"},"align":"full","layout":{"type":"constrained"},"anchor":"features-3-columns"} -->
 <div class="wp-block-group alignfull" id="features-3-columns"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"33.33%","className":"is-style-rounded-border is-style-first-on-mobile"} -->
 <div class="wp-block-column is-style-rounded-border is-style-first-on-mobile" style="flex-basis:33.33%"><!-- wp:icon {"icon":"core/shadow","align":"center","className":"is-style-round","backgroundColor":"primary-subtle","ariaLabel":"Lighting Icon"} /-->
@@ -3985,7 +3985,7 @@ With the click of a button you can add pan-zoom motion or a frame to simulate a 
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"Columns Pricing Table 3 Columns","patternName":"lumina/columns-pricing-table-3-columns","description":"Columns Pricing Table 3 Columns","categories":["lumina","column","pricing"]},"align":"wide","layout":{"type":"constrained"},"anchor":"pricing-tables-3-columns"} -->
+<!-- wp:group {"metadata":{"name":"Columns Pricing Table 3 Columns","patternName":"lumina/columns-pricing-tables-3","description":"Columns Pricing Table 3 Columns","categories":["lumina","column","pricing"]},"align":"wide","layout":{"type":"constrained"},"anchor":"pricing-tables-3-columns"} -->
 <div class="wp-block-group alignwide" id="pricing-tables-3-columns"><!-- wp:heading {"align":"wide","className":"is-style-separator"} -->
 <h2 class="wp-block-heading alignwide is-style-separator">Creative Session Pricing</h2>
 <!-- /wp:heading -->
@@ -4131,8 +4131,8 @@ With the click of a button you can add pan-zoom motion or a frame to simulate a 
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:media-text {"align":"full","mediaLink":"#content-start","linkDestination":"custom","mediaType":"image","mediaWidth":67,"imageFill":false,"metadata":{"name":"Image \u0026 Contact Info"},"className":"is-style-no-gap is-style-default","style":{"spacing":{"margin":{"bottom":"0"}}},"backgroundColor":"secondary-alt","anchor":"columns-image-contact"} -->
-<div class="wp-block-media-text alignfull is-stacked-on-mobile is-style-no-gap is-style-default has-secondary-alt-background-color has-background" style="margin-bottom:0;grid-template-columns:67% auto" id="columns-image-contact"><figure class="wp-block-media-text__media"><a href="#content-start"><img src="https://lumina.nichewp.com/wp-content/themes/lumina/assets/images/pages/services-hero.webp" alt=""/></a></figure><div class="wp-block-media-text__content"><!-- wp:group {"metadata":{"name":"Contact Info","patternName":"lumina/text-contact-info","description":"Contact Info with Site Title","categories":["lumina","text"]},"className":"is-style-default","layout":{"type":"constrained"}} -->
+<!-- wp:media-text {"align":"full","mediaLink":"#content-start","linkDestination":"custom","mediaType":"image","mediaWidth":67,"imageFill":false,"metadata":{"name":"Image \u0026 Contact Info"},"className":"is-style-no-gap is-style-default","style":{"spacing":{"margin":{"bottom":"0"}}},"backgroundColor":"secondary-alt","anchor":"columns-image-contact-glass"} -->
+<div class="wp-block-media-text alignfull is-stacked-on-mobile is-style-no-gap is-style-default has-secondary-alt-background-color has-background" style="margin-bottom:0;grid-template-columns:67% auto" id="columns-image-contact-glass"><figure class="wp-block-media-text__media"><a href="#content-start"><img src="https://lumina.nichewp.com/wp-content/themes/lumina/assets/images/pages/services-hero.webp" alt=""/></a></figure><div class="wp-block-media-text__content"><!-- wp:group {"metadata":{"name":"Contact Info","patternName":"lumina/text-contact-info","description":"Contact Info with Site Title","categories":["lumina","text"]},"className":"is-style-default","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-default"><!-- wp:site-title {"level":3,"isLink":false} /-->
 
 <!-- wp:paragraph {"className":"is-style-link-no-underline"} -->
@@ -4271,7 +4271,7 @@ With the click of a button you can add pan-zoom motion or a frame to simulate a 
 		</wp:postmeta>
 							<wp:postmeta>
 		<wp:meta_key><![CDATA[_wp_page_template]]></wp:meta_key>
-		<wp:meta_value><![CDATA[page-hero-banner]]></wp:meta_value>
+		<wp:meta_value><![CDATA[page-hero]]></wp:meta_value>
 		</wp:postmeta>
 							<wp:postmeta>
 		<wp:meta_key><![CDATA[_eb_reusable_block_ids]]></wp:meta_key>
@@ -4676,7 +4676,7 @@ Commenter avatars come from <a href="https://en.gravatar.com/" rel="nofollow ugc
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 4 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-4-columns","description":"Features 4 Columns"},"align":"full","layout":{"type":"constrained"},"anchor":"features-4-columns"} -->
+<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 4 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-4","description":"Features 4 Columns"},"align":"full","layout":{"type":"constrained"},"anchor":"features-4-columns"} -->
 <div class="wp-block-group alignfull" id="features-4-columns"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"className":"is-style-rounded-border"} -->
 <div class="wp-block-column is-style-rounded-border"><!-- wp:icon {"icon":"core/shadow","align":"center","className":"is-style-round","backgroundColor":"primary-subtle","ariaLabel":"Light Icon"} /-->
@@ -5168,7 +5168,7 @@ Commenter avatars come from <a href="https://en.gravatar.com/" rel="nofollow ugc
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:group {"metadata":{"name":"Columns Recent Posts 3 Columns","patternName":"lumina/columns-recent-posts-3-columns","description":"Columns Recent Posts 3 Columns","categories":["lumina","column"]},"align":"wide","layout":{"type":"constrained"},"anchor":"columns-3-recent-posts"} -->
+<!-- wp:group {"metadata":{"name":"Columns Recent Posts 3 Columns","patternName":"lumina/columns-recent-posts-3","description":"Columns Recent Posts 3 Columns","categories":["lumina","column"]},"align":"wide","layout":{"type":"constrained"},"anchor":"columns-3-recent-posts"} -->
 <div class="wp-block-group alignwide" id="columns-3-recent-posts"><!-- wp:heading {"align":"wide","className":"is-style-separator","style":{"typography":{"textAlign":"left"}},"anchor":"our-recent-posts"} -->
 <h2 class="wp-block-heading has-text-align-left alignwide is-style-separator" id="our-recent-posts">Journal &amp; Studio Notes</h2>
 <!-- /wp:heading -->
@@ -6351,7 +6351,7 @@ Brown cow</pre>
 <h2 class="wp-block-heading has-text-align-center is-style-separator">Feature Columns</h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 2 Columns","categories":["lumina","column"],"patternName":"lumina/columns-features-2-columns"},"align":"full","layout":{"type":"constrained"},"anchor":"features-2-columns"} -->
+<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 2 Columns","categories":["lumina","column"],"patternName":"lumina/columns-features-2"},"align":"full","layout":{"type":"constrained"},"anchor":"features-2-columns"} -->
 <div class="wp-block-group alignfull" id="features-2-columns"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"50%","className":"is-style-rounded-border"} -->
 <div class="wp-block-column is-style-rounded-border" style="flex-basis:50%"><!-- wp:icon {"icon":"core/capture-photo","align":"center","className":"is-style-round","backgroundColor":"secondary-subtle","ariaLabel":"Art Direction Icon"} /-->
@@ -6379,7 +6379,7 @@ Brown cow</pre>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 3 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-3-columns"},"align":"full","layout":{"type":"constrained"},"anchor":"features-3-columns"} -->
+<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 3 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-3"},"align":"full","layout":{"type":"constrained"},"anchor":"features-3-columns"} -->
 <div class="wp-block-group alignfull" id="features-3-columns"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"33.33%","className":"is-style-rounded-border is-style-first-on-mobile"} -->
 <div class="wp-block-column is-style-rounded-border is-style-first-on-mobile" style="flex-basis:33.33%"><!-- wp:icon {"icon":"core/shadow","align":"center","className":"is-style-round","backgroundColor":"primary-subtle","ariaLabel":"Lighting Icon"} /-->
@@ -6419,7 +6419,7 @@ Brown cow</pre>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 4 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-4-columns"},"align":"full","layout":{"type":"constrained"},"anchor":"features-4-columns"} -->
+<!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Features 4 Columns","categories":["lumina","column","featured"],"patternName":"lumina/columns-features-4"},"align":"full","layout":{"type":"constrained"},"anchor":"features-4-columns"} -->
 <div class="wp-block-group alignfull" id="features-4-columns"><!-- wp:columns {"align":"wide"} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"className":"is-style-rounded-border"} -->
 <div class="wp-block-column is-style-rounded-border"><!-- wp:icon {"icon":"core/shadow","align":"center","className":"is-style-round","backgroundColor":"primary-subtle","ariaLabel":"Light Icon"} /-->
@@ -7061,7 +7061,7 @@ Brown cow</pre>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"Pricing Tables 3 Columns","categories":["lumina","column","pricing"],"patternName":"lumina/columns-pricing-table-3-columns"},"align":"wide","layout":{"type":"constrained"},"anchor":"pricing-tables-3-columns"} -->
+<!-- wp:group {"metadata":{"name":"Pricing Tables 3 Columns","categories":["lumina","column","pricing"],"patternName":"lumina/columns-pricing-tables-3"},"align":"wide","layout":{"type":"constrained"},"anchor":"pricing-tables-3-columns"} -->
 <div class="wp-block-group alignwide" id="pricing-tables-3-columns"><!-- wp:heading {"align":"wide","className":"is-style-separator"} -->
 <h2 class="wp-block-heading alignwide is-style-separator">Creative Session Pricing</h2>
 <!-- /wp:heading -->
@@ -7403,7 +7403,7 @@ Brown cow</pre>
 <p class="has-text-align-center is-style-link-no-underline dashicons dashicons-before dashicons-arrow-up-alt2"><a href="#content-start">Back to Top</a></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"metadata":{"categories":["lumina","column","team"],"name":"Team 3 People","patternName":"lumina/columns-team-3-people"},"align":"wide","className":"is-style-gutter-dividers","layout":{"type":"constrained"},"anchor":"team-3-people"} -->
+<!-- wp:group {"metadata":{"categories":["lumina","column","team"],"name":"Team 3 People","patternName":"lumina/columns-team-3"},"align":"wide","className":"is-style-gutter-dividers","layout":{"type":"constrained"},"anchor":"team-3-people"} -->
 <div class="wp-block-group alignwide is-style-gutter-dividers" id="team-3-people"><!-- wp:heading {"className":"is-style-separator","style":{"typography":{"textAlign":"center"}},"anchor":"team-3-heading"} -->
 <h2 class="wp-block-heading has-text-align-center is-style-separator" id="team-3-heading">Our Creative Directors</h2>
 <!-- /wp:heading -->
@@ -7495,7 +7495,7 @@ Brown cow</pre>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"categories":["lumina","column","team","featured"],"name":"Team 4 People","patternName":"lumina/columns-team-4-people"},"align":"wide","className":"is-style-gutter-dividers","layout":{"type":"constrained"},"anchor":"team-4-people"} -->
+<!-- wp:group {"metadata":{"categories":["lumina","column","team","featured"],"name":"Team 4 People","patternName":"lumina/columns-team-4"},"align":"wide","className":"is-style-gutter-dividers","layout":{"type":"constrained"},"anchor":"team-4-people"} -->
 <div class="wp-block-group alignwide is-style-gutter-dividers" id="team-4-people"><!-- wp:heading {"className":"is-style-separator","style":{"typography":{"textAlign":"center"}},"anchor":"team-4-heading"} -->
 <h2 class="wp-block-heading has-text-align-center is-style-separator" id="team-4-heading">The Studio Collective</h2>
 <!-- /wp:heading -->
@@ -7677,7 +7677,7 @@ Brown cow</pre>
 <p class="has-text-align-center is-style-link-no-underline dashicons dashicons-before dashicons-arrow-up-alt2"><a href="#content-start">Back to Top</a></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:group {"metadata":{"name":"Columns 3 Recent Posts","categories":["lumina","column"],"patternName":"lumina/columns-recent-posts-3-columns"},"align":"wide","layout":{"type":"constrained"},"anchor":"columns-3-recent-posts"} -->
+<!-- wp:group {"metadata":{"name":"Columns 3 Recent Posts","categories":["lumina","column"],"patternName":"lumina/columns-recent-posts-3"},"align":"wide","layout":{"type":"constrained"},"anchor":"columns-3-recent-posts"} -->
 <div class="wp-block-group alignwide" id="columns-3-recent-posts"><!-- wp:heading {"align":"wide","className":"is-style-separator","style":{"typography":{"textAlign":"left"}},"anchor":"our-recent-posts"} -->
 <h2 class="wp-block-heading has-text-align-left alignwide is-style-separator" id="our-recent-posts">Journal &amp; Studio Notes</h2>
 <!-- /wp:heading -->
@@ -7743,7 +7743,7 @@ Brown cow</pre>
 <p class="has-text-align-center is-style-link-no-underline dashicons dashicons-before dashicons-arrow-up-alt2"><a href="#content-start">Back to Top</a></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:columns {"metadata":{"categories":["lumina","column"],"patternName":"lumina/columns-social-media-3-columns","name":"Social Media 3 Columns"},"align":"full","className":"is-style-no-gap","style":{"spacing":{"blockGap":"0px"}},"anchor":"social-3-columns"} -->
+<!-- wp:columns {"metadata":{"categories":["lumina","column"],"patternName":"lumina/columns-social-media-4-dividers","name":"Social Media 3 Columns"},"align":"full","className":"is-style-no-gap","style":{"spacing":{"blockGap":"0px"}},"anchor":"social-3-columns"} -->
 <div class="wp-block-columns alignfull is-style-no-gap" id="social-3-columns"><!-- wp:column {"className":"is-style-default","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"primary-alt"} -->
 <div class="wp-block-column is-style-default has-primary-alt-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":5,"anchor":"facebook"} -->
 <h5 id="facebook" class="wp-block-heading">FACEBOOK</h5>
@@ -7787,7 +7787,7 @@ Brown cow</pre>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:columns {"metadata":{"categories":["lumina","column"],"patternName":"lumina/columns-social-media-4-columns","name":"Social Media 4 Columns"},"align":"full","className":"is-style-no-gap","style":{"spacing":{"blockGap":"0px"}},"anchor":"social-4-columns"} -->
+<!-- wp:columns {"metadata":{"categories":["lumina","column"],"patternName":"lumina/columns-social-icons-4-dividers","name":"Social Media 4 Columns"},"align":"full","className":"is-style-no-gap","style":{"spacing":{"blockGap":"0px"}},"anchor":"social-4-columns"} -->
 <div class="wp-block-columns alignfull is-style-no-gap" id="social-4-columns"><!-- wp:column {"className":"is-style-default","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","right":"var:preset|spacing|60","bottom":"var:preset|spacing|60","left":"var:preset|spacing|60"}}},"backgroundColor":"secondary-alt"} -->
 <div class="wp-block-column is-style-default has-secondary-alt-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-right:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--60)"><!-- wp:heading {"level":5,"anchor":"facebook"} -->
 <h5 id="facebook" class="wp-block-heading">FACEBOOK</h5>
@@ -7849,8 +7849,8 @@ Brown cow</pre>
 <p class="has-text-align-center is-style-link-no-underline dashicons dashicons-before dashicons-arrow-up-alt2"><a href="#content-start">Back to Top</a></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:media-text {"align":"full","mediaLink":"#content-start","linkDestination":"custom","mediaType":"image","mediaWidth":67,"imageFill":false,"metadata":{"name":"Image \u0026 Contact Info"},"className":"is-style-no-gap is-style-default","style":{"spacing":{"margin":{"bottom":"0"}}},"backgroundColor":"secondary-alt","anchor":"columns-image-contact"} -->
-<div class="wp-block-media-text alignfull is-stacked-on-mobile is-style-no-gap is-style-default has-secondary-alt-background-color has-background" style="margin-bottom:0;grid-template-columns:67% auto" id="columns-image-contact"><figure class="wp-block-media-text__media"><a href="#content-start"><img src="https://nichewp.com/wp-content/themes/lumina/assets/images/pages/services-hero.webp" alt=""/></a></figure><div class="wp-block-media-text__content"><!-- wp:group {"metadata":{"name":"Contact Info","patternName":"lumina/text-contact-info","description":"Contact Info with Site Title","categories":["lumina","text"]},"className":"is-style-default","layout":{"type":"constrained"}} -->
+<!-- wp:media-text {"align":"full","mediaLink":"#content-start","linkDestination":"custom","mediaType":"image","mediaWidth":67,"imageFill":false,"metadata":{"name":"Image \u0026 Contact Info"},"className":"is-style-no-gap is-style-default","style":{"spacing":{"margin":{"bottom":"0"}}},"backgroundColor":"secondary-alt","anchor":"columns-image-contact-glass"} -->
+<div class="wp-block-media-text alignfull is-stacked-on-mobile is-style-no-gap is-style-default has-secondary-alt-background-color has-background" style="margin-bottom:0;grid-template-columns:67% auto" id="columns-image-contact-glass"><figure class="wp-block-media-text__media"><a href="#content-start"><img src="https://nichewp.com/wp-content/themes/lumina/assets/images/pages/services-hero.webp" alt=""/></a></figure><div class="wp-block-media-text__content"><!-- wp:group {"metadata":{"name":"Contact Info","patternName":"lumina/text-contact-info","description":"Contact Info with Site Title","categories":["lumina","text"]},"className":"is-style-default","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-default"><!-- wp:site-title {"level":3,"isLink":false} /-->
 
 <!-- wp:paragraph {"className":"is-style-link-no-underline"} -->

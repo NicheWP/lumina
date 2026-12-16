@@ -1,9 +1,9 @@
 <?php
 /**
- * Title: Columns Pricing Table 3 Columns
- * Description: Columns Pricing Table 3 Columns
- * Slug: lumina/columns-pricing-table-3-columns
- * Categories: lumina, column, pricing
+ * Title: Pricing Table 3 Columns
+ * Description: Pricing Table 3 Columns
+ * Slug: lumina/columns-pricing-tables-3
+ * Categories: lumina, column, services
  * Block Types: core/columns
  */
 ?>

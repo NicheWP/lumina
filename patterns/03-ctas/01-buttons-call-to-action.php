@@ -1,10 +1,10 @@
 <?php
 /**
- * Title: Buttons Call To Action
+ * Title: Call To Action
  * Description: Buttons Call To Action
  * Slug: lumina/buttons-call-to-action
- * Categories: lumina, buttons, call-to-action
- * Block Types: core/buttons
+ * Categories: lumina, column, buttons, call-to-action
+ * Block Types: core/columns, core/buttons
  */
 ?>
 <!-- wp:group {"metadata":{"name":"Call-to-Action"},"align":"wide","className":"is-style-rounded-border","backgroundColor":"secondary","layout":{"type":"constrained"}} -->

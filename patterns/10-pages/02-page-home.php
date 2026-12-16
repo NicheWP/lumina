@@ -3,7 +3,7 @@
  * Title: Page Home
  * Description: Studio Home Page layout showcasing brand hero, editorial narrative, multi-column features, media spotlights, and recent posts.
  * Slug: lumina/page-home
- * Categories: lumina, page
+ * Categories: lumina
  * Block Types: core/post-content
  */
 ?>
@@ -36,7 +36,7 @@
 
 <!-- wp:pattern {"slug":"lumina/columns-drop-caps-3"} /-->
 
-<!-- wp:pattern {"slug":"lumina/columns-features-4-columns"} /-->
+<!-- wp:pattern {"slug":"lumina/columns-features-4"} /-->
 
 <!-- wp:pattern {"slug":"lumina/columns-features-dividers-3x2"} /-->
 
@@ -73,6 +73,6 @@
 
 <!-- wp:pattern {"slug":"lumina/text-testimonial"} /-->
 
-<!-- wp:pattern {"slug":"lumina/columns-recent-posts-3-columns"} /-->
+<!-- wp:pattern {"slug":"lumina/columns-recent-posts-3"} /-->
 
 <!-- wp:pattern {"slug":"lumina/buttons-call-to-action-dark-full"} /-->

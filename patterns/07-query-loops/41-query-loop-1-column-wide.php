@@ -3,7 +3,7 @@
  * Title: Query Loop 1 Column Image Wide
  * Description: Query Loop 1 Column Image Wide
  * Slug: lumina/query-loop-1-column-wide
- * Categories: lumina, query
+ * Categories: lumina, posts
  * Block Types: core/query
  */
 ?>

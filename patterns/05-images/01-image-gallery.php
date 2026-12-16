@@ -3,7 +3,7 @@
  * Title: Image Gallery
  * Description: Image Gallery
  * Slug: lumina/image-gallery
- * Categories: lumina, media, featured
+ * Categories: lumina, featured, gallery
  * Block Types: core/gallery
  */
 ?>

@@ -3,11 +3,11 @@
  * Title: Screenshot w/Left And Right Text
  * Description: Screenshot w/Left And Right Text
  * Slug: lumina/image-left-and-right-text-screenshot
- * Categories: lumina, image, media, text
+ * Categories: lumina, media, text
  * Block Types: core/image, core/columns
  */
 ?>
-<!-- wp:group {"metadata":{"categories":["lumina","image"],"name":"Image with Left and Right Text"},"align":"full","className":"is-style-default","backgroundColor":"secondary-alt","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"categories":["lumina","media"],"name":"Image with Left and Right Text"},"align":"full","className":"is-style-default","backgroundColor":"secondary-alt","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull is-style-default has-secondary-alt-background-color has-background"><!-- wp:heading {"style":{"typography":{"textAlign":"center"}}} -->
 <h2 class="wp-block-heading has-text-align-center"><?php esc_html_e("Featured Spotlight", "lumina"); ?></h2>
 <!-- /wp:heading -->
