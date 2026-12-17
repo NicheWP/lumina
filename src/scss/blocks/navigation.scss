@@ -102,13 +102,13 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
    02. GLASS HEADER: Clean Outer Glass & Standard Submenu Flyouts
    ========================================================================== */
 
-/* Outer Header Container (Clean Stacking Root) */
+/* Outer Header Container */
 .site-header:is([class*='is-style-glass']) {
 	position: relative;
 	isolation: isolate;
 	border: none;
 
-	/* 1. Outer Header Glass Surface */
+	// 1. Outer Header Glass Surface
 	&::before {
 		content: "";
 		position: absolute;
@@ -124,7 +124,7 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 		pointer-events: none;
 	}
 
-	/* Prevent parent clipping on flyouts */
+	// Prevent parent clipping on flyouts
 	.wp-block-navigation,
 	.wp-block-navigation__responsive-container:not(.is-menu-open) {
 		overflow: visible;
@@ -132,7 +132,7 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 		background-color: transparent;
 	}
 
-	/* 2. Top-Level Navigation Link Overrides */
+	// 2. Top-Level Navigation Link Overrides
 	.wp-block-navigation {
 
 		:is(.wp-block-navigation-item, .wp-block-pages-list__item):not(.wp-block-navigation__submenu-container *) {
@@ -147,7 +147,7 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 		}
 	}
 	
-	/* 3. Dropdown Submenus */
+	// 3. Dropdown Submenus
 	.wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container {
 		background-color: color-mix(
 			in srgb, 
@@ -373,14 +373,14 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 /* Mute non-clickable placeholder links & suppress tap feedback inside open mobile drawer */
 .wp-block-navigation__responsive-container.is-menu-open {
 
-	/* 1. Mute dummy links visually at rest & strip touch events */
+	// 1. Mute dummy links visually at rest & strip touch events
 	a.wp-block-navigation-item__content:is(:not([href]), [href=""], [href="http://Pages"], [href="#"], [href="#0"]) {
 		opacity: 0.65 !important;
 		pointer-events: none !important;
 		cursor: default !important;
 	}
 
-	/* 2. Suppress hover/active color flashes & font weight shifts on dummy/accordion items */
+	// 2. Suppress hover/active color flashes & font weight shifts on dummy/accordion items
 	:is(
 		.wp-block-navigation-item:has(> a:is(:not([href]), [href=""], [href="http://Pages"], [href="#"], [href="#0"]))
 	) {
@@ -472,9 +472,9 @@ $mobile-nav-padding: calc( 1.25 * var(--wp--preset--spacing--20) );
 	top: -0.5rem;
 }
 
+/* 4. Level 2 Parent LI (Holding Level 3): Lock Row 1, Wrap Level 3 to Row 2 */
 .wp-block-navigation .wp-block-navigation__responsive-container:not(.is-menu-open) {
 
-	/* 4. Level 2 Parent LI (Holding Level 3): Lock Row 1, Wrap Level 3 to Row 2 */
 	.wp-block-navigation__submenu-container .wp-block-navigation__submenu-container > .has-child {
 		display: flex !important;
 		flex-wrap: wrap !important;

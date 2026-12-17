@@ -2,7 +2,7 @@
 # LUMINA Navigation: Custom Block Styles (navigation_dividers.scss)
 --------------------------------------------------------------*/
 
-/* Dynamic divider color bound to contextual currentColor */
+// Dynamic divider color bound to contextual currentColor
 $nav-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, currentColor 18%, transparent));
 
 /* Desktop Submenu Dividers */
@@ -32,7 +32,7 @@ $nav-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, current
 
 /* Mobile & Vertical Navigation Dividers */
 
-/* Reset dropdown menu padding when expanded on mobile overlay nav */
+// Reset dropdown menu padding when expanded on mobile overlay nav
 .wp-block-navigation.is-style-nav-dividers .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .has-child .wp-block-navigation__submenu-container {
 	padding-top: 0;
 	padding-bottom: 0;
@@ -41,7 +41,7 @@ $nav-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, current
 .wp-block-navigation.is-vertical.is-style-nav-dividers,
 .wp-block-navigation.is-style-nav-dividers .wp-block-navigation__responsive-container.is-menu-open {
 
-	/* Expand containers full-width */
+	// Expand containers full-width
 	.wp-block-navigation__container,
 	.wp-block-navigation__submenu-container,
 	.wp-block-page-list {
@@ -58,14 +58,14 @@ $nav-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, current
 			}
 		}
 
-		/* Matches native WordPress core navigation item bottom padding metric */
+		// Matches native WordPress core navigation item bottom padding metric 
 		.wp-block-navigation-item__content {
 			padding-bottom: 0.5em;
 		}
 
-		/* Parent nav items (has-child):
-		   Resolve divider color on the <li> (neutral container ink) and inherit it
-		   on <a> so link hover/active color shifts never bleed into the border */
+		// Parent nav items (has-child):
+		// Resolve divider color on the <li> (neutral container ink) and inherit it
+		// on <a> so link hover/active color shifts never bleed into the border
 		.wp-block-navigation-item.has-child {
 			border-bottom-color: $nav-divider-color;
 
@@ -76,7 +76,7 @@ $nav-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, current
 			}
 		}
 
-		/* Text Alignment & Flex Justification */
+		// Text Alignment & Flex Justification
 		&.items-justified-right {
 
 			.wp-block-navigation-item,
