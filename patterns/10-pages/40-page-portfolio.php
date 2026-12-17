@@ -71,8 +71,8 @@
 
 <!-- wp:pattern {"slug":"lumina/image-gallery-rounded"} /-->
 
-<!-- wp:pattern {"slug":"lumina/columns-social-icons-4-dividers"} /-->
-
 <!-- wp:pattern {"slug":"lumina/text-testimonial"} /-->
 
 <!-- wp:pattern {"slug":"lumina/buttons-call-to-action-centered"} /-->
+
+<!-- wp:pattern {"slug":"lumina/columns-social-icons-4-dividers"} /-->
