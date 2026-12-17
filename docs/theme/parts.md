@@ -13,6 +13,10 @@
 | **Article content with image** | `content-article` | `content` | Structural template part component. |
 | **Home page content (when the blog is the front page)** | `content-home-top` | `content` | Structural template part component. |
 | **Sitemap content (pages, categories, recent posts)** | `content-sitemap` | `content` | Structural template part component. |
+| **Demo Footer 4 Blocks Site Copyright** | `demo-footer-4-blocks-site-copyright` | `uncategorized` | Structural template part component. |
+| **Demo Footer 4 Blocks** | `demo-footer-4-blocks` | `uncategorized` | Structural template part component. |
+| **Demo Footer Compact Site Info** | `demo-footer-compact-site-info` | `uncategorized` | Structural template part component. |
+| **Demo Header Fixed** | `demo-header-fixed` | `uncategorized` | Structural template part component. |
 | **Featured image (linked)** | `featured-image-linked` | `image` | Structural template part component. |
 | **Linked ultrawide featured image (21:9)** | `featured-image-ultrawide-linked` | `image` | Structural template part component. |
 | **Linked wide featured image (16:9)** | `featured-image-wide-linked` | `image` | Structural template part component. |
