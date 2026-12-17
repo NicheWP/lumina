@@ -94,12 +94,11 @@
 /* ==========================================================================
    02. GLASS HEADER: Clean Outer Glass & Standard Submenu Flyouts
    ========================================================================== */
-/* Outer Header Container (Clean Stacking Root) */
+/* Outer Header Container */
 .site-header:is([class*=is-style-glass]) {
   position: relative;
   isolation: isolate;
   border: none;
-  /* 1. Outer Header Glass Surface */
 }
 .site-header:is([class*=is-style-glass])::before {
   content: "";
@@ -111,17 +110,11 @@
   backdrop-filter: var(--wp--custom--color--opacity--blur, blur(8px));
   pointer-events: none;
 }
-.site-header:is([class*=is-style-glass]) {
-  /* Prevent parent clipping on flyouts */
-}
 .site-header:is([class*=is-style-glass]) .wp-block-navigation,
 .site-header:is([class*=is-style-glass]) .wp-block-navigation__responsive-container:not(.is-menu-open) {
   overflow: visible;
   background: transparent;
   background-color: transparent;
-}
-.site-header:is([class*=is-style-glass]) {
-  /* 2. Top-Level Navigation Link Overrides */
 }
 .site-header:is([class*=is-style-glass]) .wp-block-navigation :is(.wp-block-navigation-item, .wp-block-pages-list__item):not(.wp-block-navigation__submenu-container *) {
   background: transparent;
@@ -131,9 +124,6 @@
   background: transparent;
   background-color: transparent;
   box-shadow: none;
-}
-.site-header:is([class*=is-style-glass]) {
-  /* 3. Dropdown Submenus */
 }
 .site-header:is([class*=is-style-glass]) .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container {
   background-color: color-mix(in srgb, var(--wp--custom--color--navigation--background, var(--wp--preset--color--base)) var(--wp--custom--color--navigation--dropdown-glass-opacity, 95%), transparent);
@@ -306,16 +296,10 @@
 # 05. MOBILE NAVIGATION OVERLAY & BUTTONS
 -----------------------------------------------------------------------------*/
 /* Mute non-clickable placeholder links & suppress tap feedback inside open mobile drawer */
-.wp-block-navigation__responsive-container.is-menu-open {
-  /* 1. Mute dummy links visually at rest & strip touch events */
-}
 .wp-block-navigation__responsive-container.is-menu-open a.wp-block-navigation-item__content:is(:not([href]), [href=""], [href="http://Pages"], [href="#"], [href="#0"]) {
   opacity: 0.65 !important;
   pointer-events: none !important;
   cursor: default !important;
-}
-.wp-block-navigation__responsive-container.is-menu-open {
-  /* 2. Suppress hover/active color flashes & font weight shifts on dummy/accordion items */
 }
 .wp-block-navigation__responsive-container.is-menu-open :is(.wp-block-navigation-item:has(> a:is(:not([href]), [href=""], [href="http://Pages"], [href="#"], [href="#0"]))):hover > :is(.wp-block-navigation-item__content, .wp-block-pages-list__item__link),
 .wp-block-navigation__responsive-container.is-menu-open :is(.wp-block-navigation-item:has(> a:is(:not([href]), [href=""], [href="http://Pages"], [href="#"], [href="#0"]))) > :is(.wp-block-navigation-item__content, .wp-block-pages-list__item__link):hover,
@@ -389,9 +373,7 @@
   top: -0.5rem;
 }
 
-.wp-block-navigation .wp-block-navigation__responsive-container:not(.is-menu-open) {
-  /* 4. Level 2 Parent LI (Holding Level 3): Lock Row 1, Wrap Level 3 to Row 2 */
-}
+/* 4. Level 2 Parent LI (Holding Level 3): Lock Row 1, Wrap Level 3 to Row 2 */
 .wp-block-navigation .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container > .has-child {
   display: flex !important;
   flex-wrap: wrap !important;
