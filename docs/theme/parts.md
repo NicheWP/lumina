@@ -6,7 +6,6 @@
 | **Footer about section (tagline and site description)** | `about-us` | `content` | Structural template part component. |
 | **Archive title (categories and tags)** | `archive-title` | `title` | Structural template part component. |
 | **Author bio** | `author-bio` | `content` | Structural template part component. |
-| **Page hero banner (media and text)** | `banner-page-hero-mt` | `content` | Structural template part component. |
 | **Comments** | `comments` | `content` | Structural template part component. |
 | **Contact info** | `contact-info` | `content` | Structural template part component. |
 | **Article list item (image left)** | `content-article-img-left` | `content` | Structural template part component. |
@@ -14,14 +13,9 @@
 | **Article content with image** | `content-article` | `content` | Structural template part component. |
 | **Home page content (when the blog is the front page)** | `content-home-top` | `content` | Structural template part component. |
 | **Sitemap content (pages, categories, recent posts)** | `content-sitemap` | `content` | Structural template part component. |
-| **Page cover image with title and excerpt** | `cover-scroll-page-header` | `content` | Structural template part component. |
 | **Featured image (linked)** | `featured-image-linked` | `image` | Structural template part component. |
-| **Linked slim featured image (16:4.5)** | `featured-image-slim-linked` | `image` | Structural template part component. |
-| **Slim featured image (16:4.5)** | `featured-image-slim` | `image` | Structural template part component. |
 | **Linked ultrawide featured image (21:9)** | `featured-image-ultrawide-linked` | `image` | Structural template part component. |
-| **Ultrawide featured image (21:9)** | `featured-image-ultrawide` | `image` | Structural template part component. |
 | **Linked wide featured image (16:9)** | `featured-image-wide-linked` | `image` | Structural template part component. |
-| **Wide featured image (16:9)** | `featured-image-wide` | `image` | Structural template part component. |
 | **Featured image** | `featured-image` | `image` | Structural template part component. |
 | **Footer with 3 main and 3 sub-footer blocks** | `footer-3-blocks-nav-site-social` | `footer` | Structural template part component. |
 | **Footer with 3 blocks** | `footer-3-blocks` | `footer` | Structural template part component. |
@@ -51,6 +45,8 @@
 | **Header wrapper** | `header` | `uncategorized` | Structural template part component. |
 | **Home title** | `home-title` | `title` | Structural template part component. |
 | **Jetpack sharing buttons** | `jetpack-sharing` | `content` | Structural template part component. |
+| **Page cover image with title and excerpt** | `page-header-cover` | `content` | Structural template part component. |
+| **Page hero banner (media and text)** | `page-header-hero` | `content` | Structural template part component. |
 | **Page title without excerpt** | `page-title-noexcerpt` | `title` | Structural template part component. |
 | **Page title** | `page-title` | `title` | Structural template part component. |
 | **Post meta (author, categories, tags)** | `post-meta` | `content` | Structural template part component. |

@@ -17,14 +17,14 @@ body:has(.is-style-fixed-header, .is-position-sticky) {
   background-color: transparent;
   top: 0;
 }
-.wp-site-blocks > :is(:has(.is-position-sticky), :has(.is-style-fixed-header), .is-position-sticky, .is-style-fixed-header) .site-header {
-  position: relative;
-  top: 0;
-}
 .wp-site-blocks > :is(:has(.is-position-sticky), :has(.is-style-fixed-header), .is-position-sticky, .is-style-fixed-header):has(.site-header.alignwide) {
   top: var(--wp--preset--spacing--40, 24px);
   margin-top: var(--wp--preset--spacing--40, 24px);
   margin-bottom: var(--wp--preset--spacing--40, 24px);
+}
+.wp-site-blocks > :is(:has(.is-position-sticky), :has(.is-style-fixed-header), .is-position-sticky, .is-style-fixed-header) .site-header {
+  position: relative;
+  top: 0;
 }
 
 .admin-bar .wp-site-blocks > :is(:has(.is-position-sticky), :has(.is-style-fixed-header), .is-position-sticky, .is-style-fixed-header) {
@@ -65,7 +65,7 @@ main > :first-child > :first-child > :first-child.wp-block-cover.alignfull) > :i
 .wp-site-blocks:has(main > :first-child.wp-block-cover.alignfull,
 main > :first-child > :first-child.wp-block-cover.alignfull,
 main > :first-child > :first-child > :first-child.wp-block-cover.alignfull) > :is(:has(.is-position-sticky), :has(.is-style-fixed-header), .is-position-sticky, .is-style-fixed-header):not(:has(.site-header.alignfull)):not(.site-header.alignfull) ~ main > :first-child > :first-child > :first-child .wp-block-cover.alignfull {
-  --wp--custom--header--offset: 0px !important;
+  --wp--custom--header--offset: 0 !important;
   padding-top: calc(var(--wp--custom--header--height, 77px) + 2 * var(--wp--preset--spacing--40, 24px)) !important;
 }
 .wp-site-blocks:has(main > :first-child.wp-block-cover.alignfull,
@@ -90,6 +90,6 @@ main > :first-child > :first-child.wp-block-cover.alignfull,
 main > :first-child > :first-child > :first-child.wp-block-cover.alignfull) > :is(:has(.is-position-sticky), :has(.is-style-fixed-header), .is-position-sticky, .is-style-fixed-header):is(:has(.site-header.alignfull[class*=is-style-glass]), .wp-site-blocks:has(main > :first-child.wp-block-cover.alignfull,
 main > :first-child > :first-child.wp-block-cover.alignfull,
 main > :first-child > :first-child > :first-child.wp-block-cover.alignfull) > :is(:has(.is-position-sticky), :has(.is-style-fixed-header), .is-position-sticky, .is-style-fixed-header).site-header.alignfull[class*=is-style-glass]) ~ main > :first-child > :first-child :first-child.wp-block-cover.alignfull {
-  --wp--custom--header--offset: 0px !important;
+  --wp--custom--header--offset: 0 !important;
   padding-top: var(--wp--custom--header--height, 77px) !important;
 }

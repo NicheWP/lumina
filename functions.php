@@ -283,16 +283,17 @@ if ( ! function_exists( 'lumina_load_block_styles' ) ) :
 				continue;
 			}
 
-			$parts      = explode( '_', $file_slug );
-			$block_name = $parts[0];
-			$handle     = "theme-block-{$file_slug}";
+			$parts        = explode( '_', $file_slug );
+			$block_name   = $parts[0];
+			$handle       = "theme-block-{$file_slug}";
+			$file_version = substr( hash_file( 'sha256', $file_path ), 0, 12 );
 
 			wp_enqueue_block_style( "core/{$block_name}", array(
 				'handle' => $handle,
 				'src'    => get_theme_file_uri( $relative_block_path . "{$file_slug}.css" ),
 				'path'   => $file_path,
 				'deps'   => array(),
-				'ver'    => $block_css_version,
+				'ver'    => $file_version,
 			) );
 
 			wp_style_add_data( $handle, 'rtl', 'replace' );

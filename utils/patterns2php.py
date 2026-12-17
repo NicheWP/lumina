@@ -99,15 +99,32 @@ def extract_categories(source: str) -> list[str]:
 
 
 def category_list(slug_base: str, relative_path: str, source: str) -> list[str]:
-    categories = ["lumina", *extract_categories(source)]
+    aliases = {
+        "columns": "column",
+        "image": "media",
+        "pricing": "services",
+        "query": "posts",
+        "lumina-nichewp": "lumina",
+    }
+    is_page = slug_base.startswith("page-")
+    extracted = [] if is_page else extract_categories(source)
+    categories = ["lumina", *(aliases.get(category, category) for category in extracted if category != "page")]
 
     if "button" in slug_base:
         categories.extend(("buttons", "call-to-action"))
-    if "column" in slug_base:
+    if "social" in slug_base:
+        categories.append("buttons")
+    has_columns = bool(re.search(r"<!--\s*wp:columns(?:\s|/|-->)", source))
+    if "column" in slug_base and has_columns:
         categories.append("column")
+    if not has_columns:
+        categories = [category for category in categories if category != "column"]
     if any(keyword in slug_base for keyword in ("cover", "banner", "bokeh")):
         categories.append("banner")
-    if any(keyword in slug_base for keyword in ("image", "media", "gallery")):
+    if "gallery" in slug_base:
+        categories = [category for category in categories if category != "media"]
+        categories.append("gallery")
+    elif "image" in slug_base or ("media" in slug_base and "social-media" not in slug_base):
         categories.append("media")
     if any(
         keyword in slug_base
@@ -117,9 +134,19 @@ def category_list(slug_base: str, relative_path: str, source: str) -> list[str]:
     if "team" in slug_base:
         categories.append("team")
     if "pricing" in slug_base:
-        categories.append("pricing")
-    if "query" in slug_base:
-        categories.append("query")
+        categories.append("services")
+    if "query" in slug_base or "recent-posts" in slug_base:
+        categories.append("posts")
+    if "testimonial" in slug_base:
+        categories.append("testimonials")
+    if "contact" in slug_base:
+        categories.append("contact")
+    if "portfolio" in slug_base:
+        categories.append("portfolio")
+    if "about" in slug_base:
+        categories.append("about")
+    if "services" in slug_base:
+        categories.append("services")
     if "header" in slug_base or "header" in relative_path:
         categories.append("header")
     if "footer" in slug_base or "footer" in relative_path:
@@ -128,7 +155,13 @@ def category_list(slug_base: str, relative_path: str, source: str) -> list[str]:
     return unique(categories)
 
 
-def detect_block_type(slug_base: str, relative_path: str) -> str:
+def detect_block_type(slug_base: str, relative_path: str, source: str = "") -> str:
+    if slug_base.startswith("page-"):
+        return "core/post-content"
+    if "query" in slug_base:
+        return "core/query"
+    if re.match(r"\s*<!--\s*wp:cover(?:\s|/|-->)", source):
+        return "core/cover"
     for key in SORTED_BLOCK_KEYS:
         if key in slug_base or key in relative_path:
             return BLOCK_MAP[key]
@@ -224,8 +257,9 @@ def convert_file(source_file: Path) -> str:
     relative_path = source_file.relative_to(THEME_ROOT).as_posix()
     clean_slug_base = re.sub(r"[^a-zA-Z0-9_-]", "-", slug_base)
     slug = f"lumina/{clean_slug_base}"
-    categories = ", ".join(category_list(slug_base, relative_path, source_file.read_text(encoding="utf-8")))
-    block_type = detect_block_type(slug_base, relative_path)
+    source = source_file.read_text(encoding="utf-8")
+    categories = ", ".join(category_list(slug_base, relative_path, source))
+    block_type = detect_block_type(slug_base, relative_path, source)
     title = build_title(slug_base)
 
     manifest = [
@@ -239,7 +273,7 @@ def convert_file(source_file: Path) -> str:
     if block_type:
         manifest.append(f" * Block Types: {block_type}")
     manifest.extend((" */", "?>", ""))
-    return "\n".join(manifest) + transform(source_file.read_text(encoding="utf-8"))
+    return "\n".join(manifest) + transform(source)
 
 
 def main(arguments: list[str]) -> int:

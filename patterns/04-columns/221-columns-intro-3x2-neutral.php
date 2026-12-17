@@ -1,7 +1,7 @@
 <?php
 /**
- * Title: Columns Intro 3x2 Neutral
- * Description: Columns Intro 3x2 Neutral
+ * Title: Intro 3x2 Neutral
+ * Description: Intro 3x2 Neutral
  * Slug: lumina/columns-intro-3x2-neutral
  * Categories: lumina, column
  * Block Types: core/columns

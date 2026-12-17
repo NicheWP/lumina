@@ -1,7 +1,7 @@
 <?php
 /**
- * Title: Columns Features Dividers 3x2
- * Description: Columns Features Dividers 3x2
+ * Title: Features Dividers 3x2
+ * Description: Features Dividers 3x2
  * Slug: lumina/columns-features-dividers-3x2
  * Categories: lumina, column, featured
  * Block Types: core/columns

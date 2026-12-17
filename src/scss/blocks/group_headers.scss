@@ -28,17 +28,17 @@ $header-top-offset: var(--wp--preset--spacing--40, 24px) !default;
 // 	margin-top: 0;
 // 	margin-bottom: 0;
 
-	// Don't add extra top positioning to the site header
-	.site-header {
-		position: relative;
-		top: 0;
-	}
-
 	// Floating Capsule Variant (Engages ONLY when .site-header itself is .alignwide)
 	&:has(.site-header.alignwide) {
 		top: $header-top-offset;
 		margin-top: $header-top-offset;
 		margin-bottom: $header-top-offset;
+	}
+
+	// Don't add extra top positioning to the site header
+	.site-header {
+		position: relative;
+		top: 0;
 	}
 }
 
@@ -92,10 +92,12 @@ $header-top-offset: var(--wp--preset--spacing--40, 24px) !default;
 			margin-bottom: calc(-1 * (var(--wp--custom--header--height, 77px) + (2 * #{$header-top-offset})));
 
 			~ main {
+
 				> :first-child.wp-block-cover.alignfull,
 				> :first-child > :first-child.wp-block-cover.alignfull,
 				> :first-child > :first-child > :first-child .wp-block-cover.alignfull {
-					--wp--custom--header--offset: 0px !important;
+
+					--wp--custom--header--offset: 0 !important;
 					padding-top: calc(var(--wp--custom--header--height, 77px) + (2 * #{$header-top-offset})) !important;
 				}
 			}
@@ -110,10 +112,12 @@ $header-top-offset: var(--wp--preset--spacing--40, 24px) !default;
 			margin-bottom: calc(-1 * var(--wp--custom--header--height, 77px));
 
 			~ main {
+
 				> :first-child.wp-block-cover.alignfull,
 				> :first-child :first-child.wp-block-cover.alignfull,
 				> :first-child > :first-child :first-child.wp-block-cover.alignfull {
-					--wp--custom--header--offset: 0px !important;
+					
+					--wp--custom--header--offset: 0 !important;
 					padding-top: var(--wp--custom--header--height, 77px) !important;
 				}
 			}

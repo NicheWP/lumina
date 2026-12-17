@@ -1,9 +1,9 @@
 <?php
 /**
  * Title: Subscription Tables 3 Columns
- * Description: Subscription and package grid configured as a creative studio retainer matrix.
+ * Description: Subscription tables 3 Columns
  * Slug: lumina/columns-sub-tables-3
- * Categories: lumina, column
+ * Categories: lumina, column, services
  * Block Types: core/columns
  */
 ?>

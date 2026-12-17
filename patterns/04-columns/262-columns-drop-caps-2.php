@@ -1,7 +1,7 @@
 <?php
 /**
- * Title: Columns Drop Cap 2
- * Description: Columns Drop Cap 2
+ * Title: Drop Caps 2 Columns
+ * Description: Drop Caps 2 Columns
  * Slug: lumina/columns-drop-caps-2
  * Categories: lumina, column
  * Block Types: core/columns

@@ -4,7 +4,7 @@
  * Description: Site Motto + Details Columns
  * Slug: lumina/columns-site-motto-details
  * Categories: lumina, column
- * Block Types: core/columns, core/details
+ * Block Types: core/columns
  */
 ?>
 <!-- wp:group {"lock":{"move":false,"remove":false},"metadata":{"name":"Site Motto + Details"},"align":"full","layout":{"type":"constrained"}} -->

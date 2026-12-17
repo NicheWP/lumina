@@ -51,6 +51,14 @@ Use the [Create Block Theme](https://wordpress.org/plugins/create-block-theme/) 
 
 This will retain your changes while still allowing to load the main Lumina theme to see any major updates provided from version to version. 
 
+== Development Testing ==
+
+Run `npx playwright install chromium` once, then `npm run test:columns` to check responsive column layouts in Chromium. The test compiles the SCSS and uses a minimal WordPress column-style fixture; it does not require a WordPress installation.
+
+To use an installed Chrome instead, run `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:columns`.
+
+Run `npm run test:js` for JavaScript tests and `python3 -m unittest discover -s tests -p test_pattern_converter.py` for the pattern converter tests (Python 3.10 or later).
+
 == Changelog ==
 
 = v1.0.0 Beta =

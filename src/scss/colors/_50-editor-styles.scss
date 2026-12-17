@@ -13,12 +13,12 @@
 // # PASS 5: EDITOR COLOR STYLES
 // # Text, heading, and/or link color overrides needed for the Editor
 //*-----------------------------------------------------------------------------
-/// Pass 5 of 5-Pass Colors Engine: Generates high-specificity link hover and focus
-///		overrides required for Gutenberg block editor styles.
+/// Pass 5 of 5-Pass Colors Engine: Generates link color overrides required for
+///		Gutenberg block editor styles.
 ///
 /// @group Colors Modules
-/// @output Generates editor-scoped link hover and focus overrides across registered
-///		color entries
+/// @output Generates editor-scoped resting and interaction link overrides
+///		across registered color entries
 @mixin build-editor-hover-overrides() {
 
 	/* ==========================================================================
@@ -38,6 +38,12 @@
 		// using very high specificity on this. 
 		@if $link {
 			
+			// @if $link == 'highlight' {
+			// 	#{logic.build-selector-list($color)} .wp-block-site-title :where(a:not(#{logic.$excluded-links})) {
+			// 		color: var(--wp--preset--color--highlight);
+			// 	}
+			// }
+
 			@include logic.apply-link-action(
 				$color: $color, 
 				$link: $link, 
@@ -47,7 +53,9 @@
 		}
 
 		@if $link-light {
+
 			:where(body).theme-light-mode {
+
 				@include logic.apply-link-action(
 					$color: $color,
 					$link: $link-light,
@@ -57,7 +65,9 @@
 		}
 
 		@if $link-dark {
+
 			:where(body).theme-dark-mode {
+
 				@include logic.apply-link-action(
 					$color: $color,
 					$link: $link-dark,

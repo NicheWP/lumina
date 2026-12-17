@@ -3,7 +3,7 @@
  * Title: Frequently Asked Questions (FAQ)
  * Description: Frequently Asked Questions (FAQ)
  * Slug: lumina/text-faq
- * Categories: lumina, text
+ * Categories: lumina, text, column
  */
 ?>
 <!-- wp:group {"metadata":{"name":"FAQ 2 Columns"},"align":"full","layout":{"type":"constrained"}} -->

@@ -1,9 +1,9 @@
 <?php
 /**
  * Title: Blog Index Intro
- * Description: Blog Index Intro
+ * Description: Blog Index Intro Text
  * Slug: lumina/text-blog-index-intro
- * Categories: lumina, text
+ * Categories: lumina, text, posts
  */
 ?>
 <!-- wp:group {"metadata":{"name":"Columns 3 Recent Posts"},"align":"wide","layout":{"type":"constrained"}} -->

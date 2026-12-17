@@ -44,6 +44,29 @@ a:where(
 	}
 }
 
+/* 3b. Image Surface Link Inheritance (Cover blocks & Groups with background images) */
+.wp-block-cover,
+.wp-block-group[style*="background-image"]:not(.has-background) {
+
+	:where(
+		a:not(
+			.wp-element-button,
+			.wp-block-button__link,
+			.wp-block-social-link-anchor,
+			.wp-block-navigation-item__content
+		)
+	) {
+
+		text-decoration-line: underline;
+		
+		&,
+		&:hover,
+		&:focus-visible {
+			color: inherit;
+		}
+	}
+}
+
 /* 4. Basic HTML Form Buttons (Style-matched to block buttons) */
 input[type="button"]:not(.wp-element-button),
 input[type="submit"][class*="button"]:not(.wp-element-button),

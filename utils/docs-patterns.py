@@ -33,6 +33,8 @@ def main() -> None:
         path
         for path in patterns_dir.glob("**/*.php")
         if not any(part.startswith(".") for part in path.relative_to(patterns_dir).parts)
+        and "converted" not in path.relative_to(patterns_dir).parts
+        and not re.search(r"-(?:SAVE|TEST)(?:[-.]|$)", path.name)
     )
 
     if not pattern_files:
