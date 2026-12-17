@@ -69,4 +69,4 @@
 
 <!-- wp:pattern {"slug":"lumina/buttons-call-to-action-2-columns-dark"} /-->
 
-<!-- wp:pattern {"slug":"lumina/columns-map-contact-glass"} /-->
+<!-- wp:pattern {"slug":"lumina/image-map-contact-glass"} /-->

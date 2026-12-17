@@ -2,7 +2,7 @@
 /**
  * Title: Map w/Glass Contact Card
  * Description: Map with Floating Glass Contact Card
- * Slug: lumina/columns-map-contact-glass
+ * Slug: lumina/image-map-contact-glass
  * Categories: lumina, media, contact, featured
  * Block Types: core/cover
  */

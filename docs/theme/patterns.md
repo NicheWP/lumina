@@ -32,19 +32,19 @@
 | **Recent Posts 3 Columns** | `lumina/columns-recent-posts-3` | `lumina, posts` | Recent Posts 3 Columns |
 | **Site Motto + Details Columns** | `lumina/columns-site-motto-details` | `lumina, column` | Site Motto + Details Columns |
 | **Social Media Icons w/Dividers 4-up** | `lumina/columns-social-media-4-dividers` | `lumina, column, buttons` | Minimal 4-column social media separated by hairline gutter dividers. |
-| **Image w/Glass Contact Card** | `lumina/columns-image-contact-glass` | `lumina, media, contact, featured` | Image with Floating Glass Contact Card |
-| **Map w/Glass Contact Card** | `lumina/columns-map-contact-glass` | `lumina, media, contact, featured` | Map with Floating Glass Contact Card |
 | **Lumina Split Section (Heading Left & Content Right)** | `lumina/columns-heading-left` | `lumina, column, text` | 33/67 column layout with a styled heading on the left and body content on the right. |
 | **Lumina Split Section (Content Left & Heading Right)** | `lumina/columns-heading-right` | `lumina, column, text` | 67/33 column layout with body content on the left and styled heading on the right. |
 | **Image Gallery** | `lumina/image-gallery` | `lumina, featured, gallery` | Image Gallery |
 | **Image Gallery No Gap** | `lumina/image-gallery-no-gap` | `lumina, gallery` | Image Gallery No Gap |
 | **Image Gallery Rounded** | `lumina/image-gallery-rounded` | `lumina, gallery` | Image Gallery Rounded |
 | **Image Gallery Card** | `lumina/image-gallery-card` | `lumina, gallery` | Image Gallery Card |
-| **Media Text 2 Blocks** | `lumina/media-text-2-blocks` | `lumina, media` | Media Text 2 Blocks |
 | **Image w/Left And Right Text** | `lumina/image-left-and-right-text` | `lumina, media, text` | Image w/Left And Right Text |
 | **Screenshot w/Left And Right Text** | `lumina/image-left-and-right-text-screenshot` | `lumina, media, text` | Screenshot w/Left And Right Text |
 | **Image Computer Screen** | `lumina/image-computer-screen` | `lumina, media, text` | Image Computer Screen |
 | **Image Portfolio** | `lumina/image-portfolio` | `lumina, media, portfolio` | Image Portfolio |
+| **Image w/Glass Contact Card** | `lumina/image-contact-glass` | `lumina, media, contact, featured` | Image with Floating Glass Contact Card |
+| **Map w/Glass Contact Card** | `lumina/image-map-contact-glass` | `lumina, media, contact, featured` | Map with Floating Glass Contact Card |
+| **Media Text 2 Blocks** | `lumina/media-text-2-blocks` | `lumina, media` | Media Text 2 Blocks |
 | **Testimonial with Avatar** | `lumina/text-testimonial` | `lumina, text, column, testimonials` | Testimonial with Avatar |
 | **Frequently Asked Questions (FAQ)** | `lumina/text-faq` | `lumina, text, column` | Frequently Asked Questions (FAQ) |
 | **Social Icons** | `lumina/text-social-icons` | `lumina, buttons` | Social Icons |
@@ -69,9 +69,9 @@
 | **Index (Blog) Page Title** | `lumina/hidden-title-index` | `lumina, text` | Index (Blog) page title as pattern so can allow for language translations |
 | **Search Page Title** | `lumina/hidden-title-search` | `lumina, text` | Search page title as pattern so can allow for language translations |
 | **404 Page Title** | `lumina/hidden-title-404` | `lumina, text` | 404 page title as pattern so can allow for language translations |
-| **Lumina 404 Hero Banner** | `lumina/hidden-404-featured-image` | `lumina, media` | 404 Slim Featured Image |
 | **Site Map Page Title** | `lumina/hidden-title-sitemap` | `lumina, text` | Site Map page title as pattern so can allow for language translations |
 | **Site Map Page Text** | `lumina/hidden-text-sitemap` | `lumina, text` | Site Map page text as pattern so can allow for language translations |
+| **Lumina 404 Hero Banner** | `lumina/hidden-404-featured-image` | `lumina, media` | 404 Slim Featured Image |
 | **Hidden No Results Content** | `lumina/hidden-no-results` | `lumina, text` | Display no results found |
 | **Hidden Content Start** | `lumina/hidden-content-start` | `lumina` | Hidden Content Start |
 | **Feature Grid Start Anchor** | `lumina/hidden-feature-grid-start` | `lumina` | Feature Grid Start Anchor |

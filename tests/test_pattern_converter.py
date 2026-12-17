@@ -25,11 +25,11 @@ class PatternMetadataTests(unittest.TestCase):
     def test_cover_and_query_contexts_override_filename_heuristics(self):
         cover = '<!-- wp:cover {"metadata":{"categories":["lumina","column","media"]}} -->'
         self.assertEqual(
-            patterns2php.category_list("columns-image-contact-glass", "", cover),
+            patterns2php.category_list("image-contact-glass", "", cover),
             ["lumina", "media", "contact"],
         )
         self.assertEqual(
-            patterns2php.detect_block_type("columns-image-contact-glass", "", cover),
+            patterns2php.detect_block_type("image-contact-glass", "", cover),
             "core/cover",
         )
         self.assertEqual(

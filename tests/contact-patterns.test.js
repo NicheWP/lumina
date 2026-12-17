@@ -2,11 +2,11 @@ const fs = require( 'fs' );
 const path = require( 'path' );
 
 test.each( [
-	'302-columns-image-contact-glass.php',
-	'304-columns-map-contact-glass.php',
+	'40-image-contact-glass.php',
+	'42-image-map-contact-glass.php',
 ] )( '%s has balanced blocks and their HTML wrappers', ( file ) => {
 	const source = fs.readFileSync(
-		path.join( __dirname, '../patterns/04-columns', file ),
+		path.join( __dirname, '../patterns/05-images', file ),
 		'utf8'
 	);
 	const template = document.createElement( 'template' );

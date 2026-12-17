@@ -65,7 +65,7 @@
 
 <!-- wp:pattern {"slug":"lumina/columns-pricing-tables-3"} /-->
 
-<!-- wp:pattern {"slug":"lumina/columns-image-contact-glass"} /-->
+<!-- wp:pattern {"slug":"lumina/image-contact-glass"} /-->
 
 <!-- wp:pattern {"slug":"lumina/text-faq"} /-->
 

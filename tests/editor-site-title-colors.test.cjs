@@ -50,6 +50,9 @@ for ( const [ name, editorCss ] of Object.entries( styles ) ) {
 				:root :where(.wp-block-site-title a:where(:not(.wp-element-button))) {
 					color: var(--wp--preset--color--highlight-alt);
 				}
+				.wp-elements-user a:where(:not(.wp-element-button)) {
+					color: rgb(200, 0, 0);
+				}
 			</style>
 			<div class="editor-styles-wrapper">
 				<header class="has-dark-background-color"><h1 class="wp-block-site-title"><a id="dark">Title</a></h1></header>
@@ -59,6 +62,8 @@ for ( const [ name, editorCss ] of Object.entries( styles ) ) {
 				<header class="has-white-background-color"><h1 class="wp-block-site-title"><a id="light">Title</a></h1></header>
 				<header class="has-dark-background-color"><p><a id="other">Other link</a></p></header>
 				<header class="has-dark-background-color"><h1 class="wp-block-site-title"><a id="image"><img alt=""></a></h1></header>
+				<header class="has-dark-background-color"><h1 class="wp-block-site-title"><a id="svg"><svg></svg></a></h1></header>
+				<header class="has-dark-background-color"><h1 class="wp-block-site-title wp-elements-user"><a id="custom">Custom</a></h1></header>
 			</div>
 		` );
 			for ( const id of [
@@ -66,6 +71,7 @@ for ( const [ name, editorCss ] of Object.entries( styles ) ) {
 				'alternate',
 				'gradient',
 				'inline-gradient',
+				'other',
 			] ) {
 				assert.equal(
 					await page
@@ -75,7 +81,7 @@ for ( const [ name, editorCss ] of Object.entries( styles ) ) {
 					id
 				);
 			}
-			for ( const id of [ 'light', 'image' ] ) {
+			for ( const id of [ 'light', 'image', 'svg' ] ) {
 				assert.equal(
 					await page
 						.locator( `#${ id }` )
@@ -84,11 +90,11 @@ for ( const [ name, editorCss ] of Object.entries( styles ) ) {
 					id
 				);
 			}
-			assert.notEqual(
+			assert.equal(
 				await page
-					.locator( '#other' )
+					.locator( '#custom' )
 					.evaluate( ( el ) => getComputedStyle( el ).color ),
-				'rgb(250, 240, 0)'
+				'rgb(200, 0, 0)'
 			);
 		} finally {
 			await page.close();

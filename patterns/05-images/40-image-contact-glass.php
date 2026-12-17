@@ -2,7 +2,7 @@
 /**
  * Title: Image w/Glass Contact Card
  * Description: Image with Floating Glass Contact Card
- * Slug: lumina/columns-image-contact-glass
+ * Slug: lumina/image-contact-glass
  * Categories: lumina, media, contact, featured
  * Block Types: core/cover
  */

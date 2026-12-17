@@ -291,7 +291,7 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 /// @param {String} $link - Action mode ('inherit', 'dark', 'light', 'darken', 'lighten', 'highlight', 'highlight-alt', or 'filter: <value>')
 /// @param {Boolean} $remove-underline [null] - Remove link underlines on front-end
 /// @param {Boolean} $root [null] - Prepend `:where(:root)` scoping
-/// @param {Boolean} $editor-styles [false] - Output Gutenberg editor hover rules
+/// @param {Boolean} $editor-styles [false] - Output Gutenberg editor link rules
 /// @output Generates scoped link ink rules and underlines
 @mixin apply-link-action(
 	$color,			
@@ -312,7 +312,8 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 	$target-selector: "#{$root-prefix}#{$clean-selectors} :where(a:not(#{$excluded-links}))";
 
 	@if $editor-styles {
-		$target-selector: "#{$clean-selectors} :where(a:not(#{$excluded-links})):is(:hover, :focus-visible)";
+		$editor-link: "#{$clean-selectors} a:where(:not(#{$excluded-links}))";
+		$target-selector: "#{$editor-link}, #{$editor-link}:is(:hover, :focus-visible)";
 	}
 
 	$underline-mode: null;

@@ -90,10 +90,10 @@ test( 'CTA patterns offer contextual suggestions for their buttons and columns',
 } );
 
 test.each( [
-	[ '05-images/01-image-gallery.php', 'gallery' ],
-	[ '05-images/24-image-portfolio.php', 'portfolio' ],
+	[ '05-images/10-image-gallery.php', 'gallery' ],
+	[ '05-images/36-image-portfolio.php', 'portfolio' ],
 	[ '06-text/10-text-testimonial.php', 'testimonials' ],
-	[ '04-columns/302-columns-image-contact-glass.php', 'contact' ],
+	[ '05-images/40-image-contact-glass.php', 'contact' ],
 	[ '04-columns/243-columns-pricing-tables-3.php', 'services' ],
 	[ '04-columns/254-columns-team-4.php', 'column' ],
 	[ '07-query-loops/10-query-loop-2-columns.php', 'posts' ],
