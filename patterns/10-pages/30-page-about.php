@@ -65,6 +65,9 @@
 
 <!-- wp:pattern {"slug":"lumina/columns-team-4"} /-->
 
+<!-- wp:heading {"className":"is-style-separator","style":{"typography":{"textAlign":"center"}}} -->
+<h2 class="wp-block-heading has-text-align-center is-style-separator"><?php esc_html_e( 'A Customer Testimonial', 'lumina' ); ?></h2>
+<!-- /wp:heading -->
 <!-- wp:pattern {"slug":"lumina/text-testimonial"} /-->
 
 <!-- wp:pattern {"slug":"lumina/buttons-call-to-action-2-columns-dark"} /-->
