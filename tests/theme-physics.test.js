@@ -299,6 +299,9 @@ test( 'continues initialization when browser storage throws', () => {
 			.querySelector( '.wp-block-group' )
 			.classList.contains( 'is-interactive-card' )
 	).toBe( true );
+	expect( document.querySelector( '.wp-block-group' ).style.cursor ).toBe(
+		'pointer'
+	);
 	document.querySelector( 'details' ).dispatchEvent( new Event( 'toggle' ) );
 
 	getItem.mockRestore();
@@ -343,4 +346,41 @@ test( 'forwards card activation to the original link with modifier keys', () => 
 	expect( link.target ).toBe( '_blank' );
 	expect( link.rel ).toBe( 'noopener' );
 	expect( link.download ).toBe( '' );
+} );
+
+test( 'makes colored groups with one button inside media-text interactive', () => {
+	document.body.innerHTML = `
+		<div class="wp-block-media-text alignfull is-style-no-padding">
+			<div class="wp-block-media-text__content">
+				<div class="wp-block-group is-style-default has-secondary-background-color has-background">
+					<h4>Curated Portfolios</h4>
+					<div class="wp-block-buttons">
+						<div class="wp-block-button is-style-outline">
+							<a class="wp-block-button__link wp-element-button" href="#content-start">VIEW WORKS</a>
+						</div>
+					</div>
+				</div>
+				<div class="wp-block-group has-primary-background-color has-background">
+					<h4>Bespoke Commissions</h4>
+					<div class="wp-block-buttons">
+						<div class="wp-block-button is-style-outline">
+							<a class="wp-block-button__link wp-element-button" href="#feature-grid">OUR PROCESS</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	`;
+
+	loadPhysics();
+
+	const cards = document.querySelectorAll( '.is-interactive-card' );
+	expect( cards ).toHaveLength( 2 );
+	cards.forEach( ( card ) => {
+		expect( card.classList.contains( 'wp-block-group' ) ).toBe( true );
+		expect( card.style.cursor ).toBe( 'pointer' );
+		expect(
+			card.querySelector( '.lumina-card-arrow-overlay' )
+		).not.toBeNull();
+	} );
 } );

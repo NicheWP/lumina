@@ -230,6 +230,42 @@ figure > a,
   opacity: var(--wp--custom--color--link--hover-opacity, 0.75);
 }
 
+/* 3b. Image Surface Link Inheritance (Cover blocks & Groups with background images) */
+.wp-block-cover :where(a:not(.wp-element-button,
+.wp-block-button__link,
+.wp-block-social-link-anchor,
+.wp-block-navigation-item__content)),
+.wp-block-group[style*=background-image]:not(.has-background) :where(a:not(.wp-element-button,
+.wp-block-button__link,
+.wp-block-social-link-anchor,
+.wp-block-navigation-item__content)) {
+  text-decoration-line: underline;
+}
+.wp-block-cover :where(a:not(.wp-element-button,
+.wp-block-button__link,
+.wp-block-social-link-anchor,
+.wp-block-navigation-item__content)), .wp-block-cover :where(a:not(.wp-element-button,
+.wp-block-button__link,
+.wp-block-social-link-anchor,
+.wp-block-navigation-item__content)):hover, .wp-block-cover :where(a:not(.wp-element-button,
+.wp-block-button__link,
+.wp-block-social-link-anchor,
+.wp-block-navigation-item__content)):focus-visible,
+.wp-block-group[style*=background-image]:not(.has-background) :where(a:not(.wp-element-button,
+.wp-block-button__link,
+.wp-block-social-link-anchor,
+.wp-block-navigation-item__content)),
+.wp-block-group[style*=background-image]:not(.has-background) :where(a:not(.wp-element-button,
+.wp-block-button__link,
+.wp-block-social-link-anchor,
+.wp-block-navigation-item__content)):hover,
+.wp-block-group[style*=background-image]:not(.has-background) :where(a:not(.wp-element-button,
+.wp-block-button__link,
+.wp-block-social-link-anchor,
+.wp-block-navigation-item__content)):focus-visible {
+  color: inherit;
+}
+
 /* 4. Basic HTML Form Buttons (Style-matched to block buttons) */
 input[type=button]:not(.wp-element-button),
 input[type=submit][class*=button]:not(.wp-element-button),
@@ -847,6 +883,12 @@ img.size-cropped-slim,
   opacity: var(--motion-active);
   transform: scale(var(--motion-active)) rotate(-45deg);
 }
+.is-style-pan-zoom-hover {
+  /* Crossfade motion badge out when interactive card navigation badge takes over */
+}
+.is-style-pan-zoom-hover:is(.is-interactive-card, .is-interactive-card *):is(:hover, .is-active, :focus-within)::before, .is-style-pan-zoom-hover:is(.is-interactive-card, .is-interactive-card *):is(:hover, .is-active, :focus-within)::after, .is-interactive-card:is(:hover, .is-active, :focus-within) .is-style-pan-zoom-hover::before, .is-interactive-card:is(:hover, .is-active, :focus-within) .is-style-pan-zoom-hover::after {
+  opacity: 0 !important;
+}
 
 /* ==========================================================================
    SHALLOW VIEWPORT DYNAMIC SCALE FLOOR ENGINE
@@ -1042,8 +1084,8 @@ ol.is-style-list-dividers,
 .is-style-separator::after {
   content: "";
   display: block;
-  width: calc(10 * var(--wp--style--block-gap));
-  height: 3px;
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%);
+  height: var(--wp--custom--separator--accent-height, 3px);
   margin-top: var(--wp--preset--spacing--20);
   margin-bottom: var(--wp--preset--spacing--30);
   background-color: var(--wp--custom--color--heading--separator, var(--wp--preset--color--tertiary));
@@ -1058,14 +1100,14 @@ ol.is-style-list-dividers,
 }
 .is-style-separator:is(.is-layout-flex, [class*=is-layout-flex]) {
   position: relative;
-  padding-bottom: calc(3px + var(--wp--preset--spacing--30));
+  padding-bottom: calc(var(--wp--custom--separator--accent-height, 3px) + var(--wp--preset--spacing--30));
 }
 .is-style-separator:is(.is-layout-flex, [class*=is-layout-flex])::after {
   position: absolute;
   bottom: 0;
   right: 0;
-  width: calc(10 * var(--wp--style--block-gap)) !important;
-  height: 3px !important;
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%) !important;
+  height: var(--wp--custom--separator--accent-height, 3px) !important;
   margin: 0 !important;
   background-color: var(--wp--custom--color--heading--separator, var(--wp--preset--color--tertiary)) !important;
   background-image: none !important;
@@ -1086,8 +1128,8 @@ ol.is-style-list-dividers,
 .is-style-separator-2::after {
   content: "";
   display: block;
-  width: calc(10 * var(--wp--style--block-gap));
-  height: 3px;
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%);
+  height: var(--wp--custom--separator--accent-height, 3px);
   margin-top: var(--wp--preset--spacing--20);
   margin-bottom: var(--wp--preset--spacing--30);
   background-color: var(--wp--custom--color--heading--separator2, var(--wp--preset--color--secondary));
@@ -1102,14 +1144,14 @@ ol.is-style-list-dividers,
 }
 .is-style-separator-2:is(.is-layout-flex, [class*=is-layout-flex]) {
   position: relative;
-  padding-bottom: calc(3px + var(--wp--preset--spacing--30));
+  padding-bottom: calc(var(--wp--custom--separator--accent-height, 3px) + var(--wp--preset--spacing--30));
 }
 .is-style-separator-2:is(.is-layout-flex, [class*=is-layout-flex])::after {
   position: absolute;
   bottom: 0;
   right: 0;
-  width: calc(10 * var(--wp--style--block-gap)) !important;
-  height: 3px !important;
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%) !important;
+  height: var(--wp--custom--separator--accent-height, 3px) !important;
   margin: 0 !important;
   background-color: var(--wp--custom--color--heading--separator2, var(--wp--preset--color--secondary)) !important;
   background-image: none !important;
@@ -1130,8 +1172,8 @@ ol.is-style-list-dividers,
 .is-style-separator-3::after {
   content: "";
   display: block;
-  width: calc(10 * var(--wp--style--block-gap));
-  height: 3px;
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%);
+  height: var(--wp--custom--separator--accent-height, 3px);
   margin-top: var(--wp--preset--spacing--20);
   margin-bottom: var(--wp--preset--spacing--30);
   background-color: var(--wp--custom--color--heading--separator3, var(--wp--preset--color--neutral));
@@ -1146,14 +1188,14 @@ ol.is-style-list-dividers,
 }
 .is-style-separator-3:is(.is-layout-flex, [class*=is-layout-flex]) {
   position: relative;
-  padding-bottom: calc(3px + var(--wp--preset--spacing--30));
+  padding-bottom: calc(var(--wp--custom--separator--accent-height, 3px) + var(--wp--preset--spacing--30));
 }
 .is-style-separator-3:is(.is-layout-flex, [class*=is-layout-flex])::after {
   position: absolute;
   bottom: 0;
   right: 0;
-  width: calc(10 * var(--wp--style--block-gap)) !important;
-  height: 3px !important;
+  width: min(var(--wp--custom--separator--accent-width, 150px), 100%) !important;
+  height: var(--wp--custom--separator--accent-height, 3px) !important;
   margin: 0 !important;
   background-color: var(--wp--custom--color--heading--separator3, var(--wp--preset--color--neutral)) !important;
   background-image: none !important;

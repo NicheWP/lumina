@@ -1,9 +1,9 @@
 <?php
 /**
- * Title: Subscription Tables 4
- * Description: Columns Sub Tables 4
+ * Title: Subscription Tables 4 Columns
+ * Description: Subscription tables 4 Columns
  * Slug: lumina/columns-sub-tables-4
- * Categories: lumina, column
+ * Categories: lumina, column, services
  * Block Types: core/columns
  */
 ?>

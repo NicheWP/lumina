@@ -1,0 +1,265 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Lumina Full Palette - Golden Sun, Ocean Blue, and Lush Sage Green as Main Colors but also with all Named Colors",
+	"description": "Lumina Theme Full Palette - Sun, Water, and Flora: Golden Sun, Ocean Blue, and Lush Sage Green with Named Reds, Oranges, Yellows, Greens, Blues, and Purples",
+	"settings": {
+		"custom": {
+			"color": {
+				"theme": {
+					"scheme": 		"lumina-default-all",
+					"mode": 		"light",
+					"imageFolders": [
+						"gallery-1",
+						"gallery-2"
+					],
+					"imageDefault": "/assets/images/pages/home-hero.webp"
+				},
+				"border": 			"color-mix(in srgb, currentColor 15%, transparent)",
+				"divider": 			"color-mix(in srgb, currentColor 18%, transparent)",
+				"outline": 			"color-mix(in srgb, currentColor 70%, transparent)",
+				"opacity": {
+					"faint":    	"6%",
+					"subtle":   	"12%",
+					"emphasis": 	"20%",
+					"muted":    	"60%",
+
+					"tint":       	"var(--wp--preset--color--base)",
+					"tintFrosted": 	"white",
+          			"tintDark": 	"var(--wp--preset--color--contrast)",
+					"tintColor": 	"var(--wp--preset--color--secondary)",
+          			
+					"blur": 		"blur(6px)",
+					"blur-dense": 	"blur(10px)"
+				},
+				"button": {
+					"background": 	"var(--wp--preset--color--tertiary)",
+					"text": 		"var(--wp--preset--color--off-white)",
+					"hoverOverlayOpacity": "0.15"
+				},
+				"navigation": {
+					"background":          	"var(--wp--preset--color--base)",
+					"backgroundOpacity":   	"100%",
+					"text":                	"var(--wp--preset--color--contrast)",
+					"highlight":           	"var(--wp--preset--color--highlight-alt)",
+					"dropdownOpacity":     	"100%",
+
+					"dropdownGlassOpacity": "95%",
+					"hoverOverlayOpacity": 	"10%"
+				},
+				"linkFilter": {
+					"primary-alt": "saturate(0.20) brightness(2.70)",
+					"secondary-alt": "saturate(0.45) brightness(2.55)",
+					"tertiary-alt": "saturate(0.15) brightness(2.75)"
+				},
+				"image": {
+					"hoverOpacity": "1" 
+				},
+				"link": {
+					"hoverOpacity": "0.75"
+				},
+				"heading": {
+					"text": 		"var(--wp--preset--color--dark)",
+					"separator": 	"var(--wp--preset--color--primary)"
+				},
+				"shadow": {
+					"natural": 		"1px 4px 8px rgba(42, 50, 61, 0.14), 1px 2px 3px rgba(42, 50, 61, 0.08)",
+					"deep":    		"3px 8px 16px rgba(42, 50, 61, 0.20), 1px 4px 6px rgba(42, 50, 61, 0.12)",
+					"sharp":   		"4px 12px 22px rgba(42, 50, 61, 0.24), 2px 8px 10px rgba(42, 50, 61, 0.14)",
+					"crisp":   		"6px 16px 28px rgba(42, 50, 61, 0.22), 3px 12px 14px rgba(42, 50, 61, 0.12)",
+					"outline": 		"0 0 0 2px var(--wp--preset--color--neutral-alt), 1px 4px 8px rgba(42, 50, 61, 0.14)",
+					"default": 		"var:preset|shadow|natural",
+					"hover": 		"var:preset|shadow|deep"
+				}
+			}
+		},	
+		"color": {
+			"palette": [
+				{ "slug": "primary", "color": "hsl(34, 32%, 40%)", "name": "Primary (Antique Gold 40%)" },
+				{ "slug": "secondary", "color": "hsl(206, 24%, 44%)", "name": "Secondary (Ocean Blue 44%)" },
+				{ "slug": "tertiary", "color": "hsl(154, 24%, 38%)", "name": "Tertiary (Crisp Sage 38%)" },
+
+				{ "slug": "primary-subtle", "color": "hsl(34, 22%, 91%)", "name": "Primary Subtle (Whisper Parchment 91%)" },
+				{ "slug": "secondary-subtle", "color": "hsl(206, 24%, 91%)", "name": "Secondary Subtle (Whisper Sky 91%)" },
+				{ "slug": "tertiary-subtle", "color": "hsl(154, 20%, 91%)", "name": "Tertiary Subtle (Whisper Sage 91%)" },
+
+				{ "slug": "primary-alt", "color": "hsl(34, 34%, 32%)", "name": "Primary Alt (Burnished Ochre 32%)" },
+				{ "slug": "secondary-alt", "color": "hsl(206, 26%, 34%)", "name": "Secondary Alt (Storm Navy 34%)" },
+				{ "slug": "tertiary-alt", "color": "hsl(154, 26%, 32%)", "name": "Tertiary Alt (Deep Alpine Sage 32%)" },
+
+				{ "slug": "primary-dark", "color": "hsl(34, 34%, 22%)", "name": "Primary Dark (Antique Gold Deep 22%)" },
+				{ "slug": "primary-dark-alt", "color": "hsl(34, 34%, 14%)", "name": "Primary Dark Alt (Antique Gold Abyssal 14%)" },
+
+				{ "slug": "dark", "color": "hsl(208, 21%, 22%)", "name": "Dark (Midnight Blue 22%)" },
+				{ "slug": "dark-alt", "color": "hsl(209, 24%, 16%)", "name": "Dark Alt (Midnight Blue Deep 16%)" },				
+
+				{ "slug": "tertiary-dark", "color": "hsl(154, 24%, 22%)", "name": "Tertiary Dark (Deep Alpine Sage 22%)" },
+				{ "slug": "tertiary-dark-alt", "color": "hsl(154, 26%, 14%)", "name": "Tertiary Dark Alt (Abyssal Sage 14%)" },
+
+				{ "slug": "highlight", "color": "hsl(154, 65%, 68%)", "name": "Highlight (Electric Sage for Dark BG)" },
+				{ "slug": "highlight-alt", "color": "hsl(150, 88%, 21.5%)", "name": "Highlight Alt (Vivid Pine Links)" },
+
+				{ "slug": "highlight-accent", "color": "hsl(206, 75%, 68%)", "name": "Highlight (Luminescent Sky Links)" },
+				{ "slug": "highlight-accent-alt", "color": "hsl(206, 65%, 35.5%)", "name": "Highlight Alt (Deep Sky Links)" },
+
+				{ "slug": "neutral", "color": "hsl(40, 18%, 94%)", "name": "Neutral (Warm Sand 94%)" },
+				{ "slug": "neutral-alt", "color": "hsl(40, 15%, 88%)", "name": "Neutral Alt (Sand 88%)" },
+				{ "slug": "off-white", "color": "hsl(40, 20%, 97.5%)", "name": "Off White (Desert Alabaster 97.5%)" },
+				{ "slug": "very-light-gray", "color": "hsl(40, 16%, 91.5%)", "name": "Very Light Gray (Warm Sand 91.5%)" },
+				{ "slug": "light-gray", "color": "hsl(40, 14%, 84%)", "name": "Light Gray (Warm Sand Inner 84%)" },
+				{ "slug": "gray", "color": "hsl(40, 8%, 71%)", "name": "Gray (Warm Sand 71%)" },
+				{ "slug": "dark-gray", "color": "hsl(40, 4%, 44%)", "name": "Dark Gray (Muted Espresso 44%)" },
+				{ "slug": "very-dark-gray", "color": "hsl(40, 2%, 25%)", "name": "Very Dark Gray (Smoky Sand Shadow 25%)" },
+
+				{ "slug": "almost-black", "color": "hsl(208, 10%, 14%)", "name": "Almost Black (Tinted Carbon 14%)" },
+				{ "slug": "not-quite-black", "color": "hsl(209, 15%, 11%)", "name": "Not Quite Black (Rich Tinted Carbon)" },
+
+				{ "slug": "base", "color": "hsl(32, 20%, 97%)", "name": "Base (Almond White)" },
+				{ "slug": "contrast", "color": "hsl(214, 12%, 11%)", "name": "Contrast (Midnight Indigo)" },			
+
+
+				{ "slug": "primary-subtle-alt", "color": "hsl(34, 16%, 83%)", "name": "Primary Subtle Alt (Parchment 83%)" },
+				{ "slug": "secondary-subtle-alt", "color": "hsl(206, 18%, 83%)", "name": "Secondary Subtle Alt (Sky 83%)" },
+				{ "slug": "tertiary-subtle-alt", "color": "hsl(154, 16%, 83%)", "name": "Tertiary Subtle Alt (Sage 83%)" },
+
+				{ "slug": "highlight-accent-2", "color": "hsl(206, 80%, 72%)", "name": "Highlight Secondary (Luminescent Sky Links)" },
+				{ "slug": "highlight-accent-2-alt", "color": "hsl(206, 65%, 36%)", "name": "Highlight Secondary Alt (Deep Sky Links)" },
+
+				{ "slug": "deep-green", "color": "hsl(170, 45%, 20%)", "name": "Deep Green (Forest Sage 20%)"},
+				{ "slug": "deep-green-alt", "color": "hsl(170, 50%, 15%)", "name": "Deep Green Alt (Rich Green 15%)"},
+
+				{ "slug": "white", "color": "hsl(0, 0%, 100%)", "name": "White" },
+				{ "slug": "black", "color": "hsl(0, 0%, 0%)", "name": "Black" },
+				
+				{ "slug": "very-light-green", "color": "hsl(154, 20%, 91%)", "name": "Very Light Green (Moss Subtle 91%)" },
+				{ "slug": "light-green", "color": "hsl(154, 16%, 83%)", "name": "Light Green (Moss Subtle Alt 83%)" },
+				{ "slug": "green", "color": "hsl(154, 24%, 38%)", "name": "Green (Crisp Sage 38%)" },
+				{ "slug": "dark-green", "color": "hsl(154, 26%, 32%)", "name": "Dark Green (Deep Alpine Sage 32%)" },
+
+				{ "slug": "bright-green", "color": "hsl(140, 40%, 45%)", "name": "Bright Green" },
+				{ "slug": "dark-bright-green", "color": "hsl(140, 45%, 25%)", "name": "Dark Bright Green" },
+				
+				{ "slug": "very-light-yellow", "color": "hsl(34, 22%, 91%)", "name": "Very Light Yellow (Ochre Subtle 91%)" },
+				{ "slug": "light-yellow", "color": "hsl(34, 16%, 83%)", "name": "Light Yellow (Ochre Subtle Alt 83%)" },
+				{ "slug": "yellow", "color": "hsl(34, 32%, 40%)", "name": "Yellow (Antique Gold 40%)"},
+				{ "slug": "dark-yellow", "color": "hsl(34, 34%, 32%)", "name": "Dark Yellow (Burnished Ochre 32%)" },
+				
+				{ "slug": "very-light-orange", "color": "hsl(26, 22%, 91%)", "name": "Very Light Orange (Whisper Terracotta 91%)" },
+				{ "slug": "light-orange", "color": "hsl(26, 16%, 83%)", "name": "Light Orange (Terracotta Tint 83%)" },
+				{ "slug": "orange", "color": "hsl(12, 32%, 47%)", "name": "Orange (Ember Terracotta 47%)" },
+				{ "slug": "dark-orange", "color": "hsl(12, 32%, 30%)", "name": "Dark Orange (Burnt Sienna 30%)" },
+				
+				{ "slug": "very-light-blue", "color": "hsl(206, 24%, 91%)", "name": "Very Light Blue (Ocean Subtle 91%)" },
+				{ "slug": "light-blue", "color": "hsl(206, 18%, 83%)", "name": "Light Blue (Ocean Subtle Alt 83%)" },
+				{ "slug": "blue", "color": "hsl(206, 24%, 44%)", "name": "Blue (Ocean Primary 44%)" },
+				{ "slug": "dark-blue", "color": "hsl(206, 26%, 34%)", "name": "Dark Blue (Ocean Alt 34%)" },
+				{ "slug": "midnight-blue", "color": "hsl(208, 21%, 22%)", "name": "Midnight Blue 22%" },
+				{ "slug": "dark-midnight-blue", "color": "hsl(209, 24%, 16%)", "name": "Dark Midnight Blue 16%" },
+				
+				{ "slug": "very-light-purple", "color": "hsl(327, 14%, 92%)", "name": "Very Light Purple (Whisper Lavender 92%)" },
+				{ "slug": "light-purple", "color": "hsl(327, 12%, 83%)", "name": "Light Purple (Velvet Tint 83%)" },
+				{ "slug": "purple", "color": "hsl(327, 12%, 46%)", "name": "Purple (Smoky Heather Velvet 46%)" },
+				{ "slug": "dark-purple", "color": "hsl(327, 12%, 38%)", "name": "Dark Purple (Deep Dusky Plum 38%)" },
+				
+				{ "slug": "very-light-red", "color": "hsl(353, 18%, 91%)", "name": "Very Light Red (Whisper Rose 91%)" },
+				{ "slug": "light-red", "color": "hsl(353, 16%, 83%)", "name": "Light Red (Crimson Tint 83%)" },
+				{ "slug": "red", "color": "hsl(353, 28%, 48%)", "name": "Red (Deep Ruby Crimson 48%)" },
+				{ "slug": "dark-red", "color": "hsl(353, 28%, 38%)", "name": "Dark Red (Garnet 38%)" }
+			],
+			"duotone": [
+				{ "colors": ["hsl(34, 32%, 40%)", "hsl(32, 20%, 97%)"], "slug": "primary", "name": "Primary (Antique Gold)" },
+				{ "colors": ["hsl(34, 34%, 32%)", "hsl(32, 20%, 97%)"], "slug": "primary-alt", "name": "Primary Alt (Burnished Ochre)" },
+				{ "colors": ["hsl(206, 24%, 44%)", "hsl(32, 20%, 97%)"], "slug": "secondary", "name": "Secondary (Ocean Blue)" },
+				{ "colors": ["hsl(206, 26%, 34%)", "hsl(32, 20%, 97%)"], "slug": "secondary-alt", "name": "Secondary Alt (Storm Navy)" },
+				{ "colors": ["hsl(154, 24%, 38%)", "hsl(32, 20%, 97%)"], "slug": "tertiary", "name": "Tertiary (Crisp Sage)" },
+				{ "colors": ["hsl(154, 26%, 32%)", "hsl(32, 20%, 97%)"], "slug": "tertiary-alt", "name": "Tertiary Alt (Deep Alpine Sage)" },
+				{ "colors": ["hsl(209, 24%, 16%)", "hsl(34, 32%, 40%)"], "slug": "midnight", "name": "Midnight Gold" },
+				{ "colors": ["hsl(0, 0%, 0%)", "hsl(0, 0%, 100%)"], "slug": "grayscale", "name": "Grayscale" },
+				{ "colors": ["hsl(0, 0%, 11%)", "hsl(32, 6%, 71%)"], "slug": "dark-grayscale", "name": "Dark Grayscale (Muted Carbon)" },
+			
+				{ "colors": ["hsl(327, 12%, 46%)", "hsl(34, 32%, 40%)"], "slug": "purple-yellow", "name": "Purple and Yellow" },
+				{ "colors": ["hsl(206, 26%, 34%)", "hsl(353, 28%, 48%)"], "slug": "blue-red", "name": "Blue and Red" },
+				{ "colors": ["hsl(353, 28%, 48%)", "hsl(34, 32%, 40%)"], "slug": "magenta-yellow", "name": "Red and Yellow" },
+				{ "colors": ["hsl(327, 12%, 46%)", "hsl(154, 24%, 38%)"], "slug": "purple-green", "name": "Purple and Green" },
+				{ "colors": ["hsl(206, 24%, 44%)", "hsl(12, 32%, 47%)"], "slug": "blue-orange", "name": "Blue and Orange" }
+			],
+			"gradients": [
+				{ 
+					"slug": "primary", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--primary), var(--wp--preset--color--primary-alt))", 
+					"name": "Primary (Core Fade)" 
+				},
+				{ 
+					"slug": "secondary", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--secondary), var(--wp--preset--color--secondary-alt))", 
+					"name": "Secondary (Core Fade)" 
+				},
+				{ 
+					"slug": "tertiary", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--tertiary), var(--wp--preset--color--tertiary-alt))", 
+					"name": "Tertiary (Core Fade)" 
+				},
+				{ 
+					"slug": "primary-subtle", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--primary-subtle), var(--wp--preset--color--base))", 
+					"name": "Primary Subtle Sheen" 
+				},
+				{ 
+					"slug": "secondary-subtle", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--secondary-subtle), var(--wp--preset--color--base))", 
+					"name": "Secondary Subtle Sheen" 
+				},
+				{ 
+					"slug": "tertiary-subtle", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--tertiary-subtle), var(--wp--preset--color--base))", 
+					"name": "Tertiary Subtle Sheen" 
+				},
+				{ 
+					"slug": "green", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--green), var(--wp--preset--color--dark-green))",
+					"name": "Moss Green" 
+				},
+				{ 
+					"slug": "yellow", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--yellow), var(--wp--preset--color--dark-yellow))",
+					"name": "Ochre Yellow" 
+				},
+				{ 
+					"slug": "blue", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--blue), var(--wp--preset--color--dark-blue))",
+					"name": "Ocean Blue" 
+				},
+				{ 
+					"slug": "orange", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--orange), var(--wp--preset--color--dark-orange))",
+					"name": "Flame Orange" 
+				},
+				{ 
+					"slug": "purple", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--purple), var(--wp--preset--color--dark-purple))",
+					"name": "Velvet Purple" 
+				},
+				{ 
+					"slug": "red", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--red), var(--wp--preset--color--dark-red))",
+					"name": "Ember Red" 
+				},
+				{ 
+					"slug": "midnight", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--dark), var(--wp--preset--color--dark-alt))",
+					"name": "Midnight"
+				},
+				{ 
+					"slug": "gray", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--light-gray), var(--wp--preset--color--gray))",
+					"name": "Muted Slate Gray" 
+				},
+				{ 
+					"slug": "dark-gray", 
+					"gradient": "linear-gradient(160deg, var(--wp--preset--color--dark-gray), var(--wp--preset--color--very-dark-gray))",
+					"name": "Dark Obsidian Gray" 
+				}
+			]
+		}
+	}
+}

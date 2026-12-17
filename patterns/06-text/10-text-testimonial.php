@@ -1,9 +1,9 @@
 <?php
 /**
- * Title: Text Testimonial
- * Description: Text Testimonial
+ * Title: Testimonial with Avatar
+ * Description: Testimonial with Avatar
  * Slug: lumina/text-testimonial
- * Categories: lumina, text
+ * Categories: lumina, text, column, testimonials
  * Block Types: core/paragraph
  */
 ?>

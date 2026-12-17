@@ -77,7 +77,6 @@
   ========================================================================== */
   transform: translateY(0) var(--wp--custom--animation--button--hover-transform, var(--wp--custom--animation--default--hover-transform, scale(1.05)));
   box-shadow: var(--wp--custom--color--shadow--hover, var(--wp--preset--shadow--deep, 3px 8px 16px rgba(42, 50, 61, 0.2), 1px 4px 6px rgba(42, 50, 61, 0.12)));
-  opacity: var(--wp--custom--color--button--hover-opacity, 1);
 }
 
 [class*=wp-block-]:not(.alignfull, .wp-block-button, .is-style-object-static, .site-header, .site-footer, .footer-info, .wp-block-navigation, .wp-block-navigation *):is(.has-background, .is-style-rounded-border, .is-style-thick-rounded-border, .is-style-rounded-corners, [class*=is-style-glass], .wp-block-cover):has(a:not(figcaption a), button:not(.lightbox-trigger), .wp-element-button):hover [class*=wp-block-]:not(.alignfull, .wp-block-button, .is-style-object-static, .site-header, .site-footer, .footer-info, .wp-block-navigation, .wp-block-navigation *):is(.has-background, .is-style-rounded-border, .is-style-thick-rounded-border, .is-style-rounded-corners, [class*=is-style-glass], .wp-block-cover):has(a:not(figcaption a), button:not(.lightbox-trigger), .wp-element-button),

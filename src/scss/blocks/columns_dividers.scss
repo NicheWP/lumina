@@ -97,14 +97,14 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
  * ------------------------------------------------------------------------- */
 
 /* --- A. Tablet Grids & Exceptions (600px to 959px / $break-small to $break-large - 1) ---
- *    Preserves 2x2 grids for 4-up, 1+2 grids for opt-in 3-up, and Smart 2-Up.
+ *    Preserves 2x2 grids for 4-up and 1+2 grids for opt-in 3-up.
  */
 @media (min-width: breakpoints.$break-small) and (max-width: #{breakpoints.$break-large - 1}) {
 
 	/* --- A1. 4-Column Container -> 2x2 Grid on Tablet --- */
 	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(4)) {
-		display: grid !important;
-		grid-template-columns: repeat(2, 1fr) !important;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
 
 		> .wp-block-column {
 			width: 100% !important;
@@ -165,18 +165,18 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
 	}
 
 	/* --- A2. OPT-IN 3-Column Container -> 1 + 2 Grid on Tablet ---
-	   (Triggers when .is-style-first-on-mobile, .is-first-on-mobile, or .first-on-mobile exists) */
-	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):has(> .wp-block-column:is(.is-style-first-on-mobile, .is-first-on-mobile, .first-on-mobile)) {
-		display: grid !important;
-		grid-template-columns: repeat(2, 1fr) !important;
+	   (Triggers when .is-style-first-on-mobile exists) */
+	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):has(> .wp-block-column.is-style-first-on-mobile) {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
 
 		> .wp-block-column {
 			width: 100% !important;
 			max-width: 100% !important;
 			flex-basis: auto !important;
 
-			&:is(.is-style-first-on-mobile, .is-first-on-mobile, .first-on-mobile) {
-				grid-column: span 2 !important;
+			&.is-style-first-on-mobile {
+				grid-column: span 2;
 				order: -1 !important;
 			}
 		}
@@ -187,14 +187,15 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
 	}
 
 	/* Crosshair Dividers: 3-Up in Opt-In 1 + 2 Grid */
-	.wp-block-columns.is-style-gutter-dividers:has(> .wp-block-column:first-child:nth-last-child(3)):has(> .wp-block-column:is(.is-style-first-on-mobile, .is-first-on-mobile, .first-on-mobile)) {
+	.wp-block-columns.is-style-gutter-dividers:has(> .wp-block-column:first-child:nth-last-child(3)):has(> .wp-block-column.is-style-first-on-mobile) {
 
 		> .wp-block-column:not(:first-child)::before {
 			content: none;
 		}
 
 		/* Vertical divider between bottom two columns extending UP into gap */
-		> .wp-block-column:not(.is-style-first-on-mobile):not(.is-first-on-mobile):not(.first-on-mobile):last-child::before {
+		> .wp-block-column:not(.is-style-first-on-mobile):last-child::before,
+		> .wp-block-column:not(.is-style-first-on-mobile):has(+ .wp-block-column.is-style-first-on-mobile:last-child)::before {
 			content: "";
 			position: absolute;
 			width: 1px;
@@ -207,7 +208,7 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
 		}
 
 		/* Horizontal divider under featured top column */
-		> .wp-block-column:is(.is-style-first-on-mobile, .is-first-on-mobile, .first-on-mobile)::after {
+		> .wp-block-column.is-style-first-on-mobile::after {
 			content: "";
 			position: absolute;
 			height: 1px;
@@ -217,32 +218,6 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
 			background-color: $gutter-divider-color;
 			z-index: 2;
 			pointer-events: none;
-		}
-	}
-
-	/* --- A3. Smart 2-Up Exception: Preserves side-by-side on Tablet --- */
-	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.has-background):is(
-		.is-style-keep-2-up,
-		.is-style-gutter-dividers,
-		:has(> .wp-block-column:is(
-			.has-background,
-			.is-style-rounded-border,
-			.is-style-rounded-corners,
-			.is-style-outline-border,
-			.is-style-card,
-			.has-border-color,
-			[class*="has-border-color"]
-		))
-	) {
-		flex-direction: row !important;
-		flex-wrap: nowrap !important;
-
-		> .wp-block-column {
-			flex-basis: 0 !important;
-			flex-grow: 1 !important;
-			min-width: 0;
-			width: auto !important;
-			max-width: none !important;
 		}
 	}
 
@@ -269,6 +244,34 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
  */
 @media (min-width: breakpoints.$break-small) and (max-width: #{breakpoints.$break-medium - 1}) {
 
+	/* Smart 2-Up Exception: Preserve equal side-by-side columns on narrow portrait tablets. */
+	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.has-background):is(
+		.is-style-keep-2-up,
+		.is-style-gutter-dividers,
+		:has(> .wp-block-column:is(
+			.has-background,
+			.is-style-rounded-border,
+			.is-style-rounded-corners,
+			.is-style-outline-border,
+			.is-style-card,
+			.has-border-color,
+			[class*="has-border-color"]
+		))
+	) {
+		flex-direction: row !important;
+		flex-wrap: nowrap !important;
+
+		> .wp-block-column {
+			// A 50% basis keeps columns equal even when only one has padding/border.
+			flex-basis: 50% !important;
+			flex-grow: 1 !important;
+			flex-shrink: 1 !important;
+			min-width: 0;
+			width: auto !important;
+			max-width: none !important;
+		}
+	}
+
 	/* Plain 2-Column Container -> Default Stacking on Portrait Tablet */
 	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(2)):not(.has-background):not(.is-style-keep-2-up):not(.is-style-gutter-dividers):not(:has(> .wp-block-column:is(.has-background, .is-style-rounded-border, .is-style-rounded-corners, .is-style-outline-border, .is-style-card, .has-border-color, [class*="has-border-color"]))) {
 		flex-direction: column !important;
@@ -281,11 +284,13 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
 		}
 	}
 
-	/* Standard 3-column container -> stack to one column */
-	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)) {
+	/* Standard 3-column container -> stack to one column; two- and three-column selectors cannot overlap. */
+	/* stylelint-disable-next-line no-descending-specificity */
+	.wp-block-columns.wp-block-columns:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)) {
 		flex-direction: column !important;
 		flex-wrap: wrap !important;
 
+		/* stylelint-disable-next-line no-descending-specificity */
 		> .wp-block-column {
 			flex-basis: 100% !important;
 			width: 100% !important;
@@ -299,7 +304,7 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
 	}
 
 	/* Hairlines for standard 3-column containers stacked on portrait tablet */
-	.wp-block-columns.is-style-gutter-dividers:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)):not(:has(> .wp-block-column.is-first-on-mobile)):not(:has(> .wp-block-column.first-on-mobile)) {
+	.wp-block-columns.is-style-gutter-dividers:not(.is-not-stacked-on-mobile):has(> .wp-block-column:first-child:nth-last-child(3)):not(:has(> .wp-block-column.is-style-first-on-mobile)) {
 
 		> .wp-block-column:not(:first-child)::before {
 			content: "" !important;
@@ -377,7 +382,7 @@ $gutter-divider-color: var(--wp--custom--color--divider, color-mix(in srgb, curr
 	.wp-block-columns:not(.is-not-stacked-on-mobile) {
 
 		> .wp-block-column:has(.wp-block-video, .wp-block-image),
-		> .wp-block-column:is(.is-style-first-on-mobile, .is-first-on-mobile, .first-on-mobile) {
+		> .wp-block-column.is-style-first-on-mobile {
 			order: -1 !important;
 		}
 	}

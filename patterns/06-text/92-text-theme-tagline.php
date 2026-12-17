@@ -4,7 +4,6 @@
  * Description: Theme Tagline
  * Slug: lumina/text-theme-tagline
  * Categories: lumina, text
- * Block Types: 
  */
 
 // Get the theme attributes

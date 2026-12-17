@@ -13,7 +13,7 @@
 						"gallery-1",
 						"gallery-2"
 					],
-					"imageDefault": "/assets/images/pages/home-hero.webp",
+					"imageDefault": "/assets/images/gallery-1/01.webp",
 					"logoDefault": "/assets/images/logo/site-logo.webp"
 				},
 				"border": 			"color-mix(in srgb, currentColor 15%, transparent)",
@@ -1160,28 +1160,8 @@
 			"area": "image"
 		},
 		{
-			"name": "featured-image-wide",
-			"title": "Wide featured image (16:9)",
-			"area": "image"
-		},
-		{
 			"name": "featured-image-wide-linked",
 			"title": "Linked wide featured image (16:9)",
-			"area": "image"
-		},
-		{
-			"name": "featured-image-slim",
-			"title": "Slim featured image (16:4.5)",
-			"area": "image"
-		},
-		{
-			"name": "featured-image-slim-linked",
-			"title": "Linked slim featured image (16:4.5)",
-			"area": "image"
-		},
-		{
-			"name": "featured-image-ultrawide",
-			"title": "Ultrawide featured image (21:9)",
 			"area": "image"
 		},
 		{
@@ -1200,12 +1180,12 @@
 			"area": "content"
 		},
 		{
-			"name": "cover-scroll-page-header",
+			"name": "page-header-cover",
 			"title": "Page cover image with title and excerpt",
 			"area": "content"
 		},
 		{
-			"name": "banner-page-hero-mt",
+			"name": "page-header-hero",
 			"title": "Page hero banner (media and text)",
 			"area": "content"
 		},
@@ -1393,7 +1373,7 @@
 			"postTypes": ["page"]
 		},
 		{
-			"name": "page-hero-banner",
+			"name": "page-hero",
 			"title": "Page with media and text hero",
 			"postTypes": ["page"]
 		},
@@ -1408,7 +1388,7 @@
 			"postTypes": ["page"]
 		},
 		{
-			"name": "page-hero-banner-sidebar-right",
+			"name": "page-hero-sidebar-right",
 			"title": "Page with media and text hero and right sidebar",
 			"postTypes": ["page"]
 		},
@@ -1463,7 +1443,7 @@
 			"postTypes": ["post"]
 		},
 		{
-			"name": "single-hero-banner-sidebar-right",
+			"name": "single-hero-sidebar-right",
 			"title": "Post with media and text hero and right sidebar",
 			"postTypes": ["post"]
 		},

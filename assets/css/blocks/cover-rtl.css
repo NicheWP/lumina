@@ -17,21 +17,41 @@
   max-width: var(--wp--style--global--wide-size);
 }
 
-/* 2. If cover used as site header, make sure it is layered above other covers */
+/* 2. Ensure content doesn't press up against browser edges & alignfull respects wide-size gutters */
+.wp-block-cover,
+.wp-block-cover-image {
+  padding: var(--wp--preset--spacing--40);
+}
+.wp-block-cover.alignfull,
+.wp-block-cover-image.alignfull {
+  padding-right: max(var(--wp--style--root--padding-left, var(--wp--preset--spacing--40)), 0.5 * (100% - var(--wp--style--global--wide-size)));
+  padding-left: max(var(--wp--style--root--padding-right, var(--wp--preset--spacing--40)), 0.5 * (100% - var(--wp--style--global--wide-size)));
+}
+.wp-block-cover,
+.wp-block-cover-image {
+  /* Compensate for negative margins when inside a .has-global-padding container */
+}
+.has-global-padding > .wp-block-cover.alignfull,
+.has-global-padding > .wp-block-cover-image.alignfull {
+  padding-right: max(var(--wp--style--root--padding-left, var(--wp--preset--spacing--40)), 0.5 * (100% - var(--wp--style--global--wide-size)) + var(--wp--style--root--padding-left, 0px));
+  padding-left: max(var(--wp--style--root--padding-right, var(--wp--preset--spacing--40)), 0.5 * (100% - var(--wp--style--global--wide-size)) + var(--wp--style--root--padding-right, 0px));
+}
+
+/* 3. If cover used as site header, make sure it is layered above other covers */
 header > .wp-block-cover {
   overflow: visible;
   z-index: 3;
 }
 
-/* 3. Default Contrast Color - Use black and white since base and contrast can change */
+/* 4. Default Contrast Color - Use always-dark and always-light tokens since base and contrast flip in dark mode */
 :where(.wp-block-cover.is-light:not(.has-text-color)) {
-  color: var(--wp--preset--color--contrast);
+  color: var(--wp--preset--color--almost-black);
 }
-:where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-30), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-40), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-50), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-60), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-70), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-80), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-90) {
+:where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-30), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-40), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-50), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-60), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-70), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-80), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-90), :where(.wp-block-cover.is-light:not(.has-text-color)):has(.has-background-dim-100) {
   color: var(--wp--preset--color--off-white);
 }
 
-/* 4. Full-Viewport Cover Blocks (Dynamic Header Height Nudge) */
+/* 5. Full-Viewport Cover Blocks (Dynamic Header Height Nudge) */
 .wp-block-cover:is([style*="100vh"], [style*="100svh"], [style*="100dvh"]) {
   min-height: calc(100vh - var(--wp--custom--header--offset, 0px) - var(--wp-admin--admin-bar--height, 0px)) !important;
 }
