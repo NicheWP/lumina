@@ -8688,9 +8688,9 @@ With the click of a button you can add pan-zoom motion or a frame to simulate a 
 		<dc:creator><![CDATA[timnicholson]]></dc:creator>
 		<guid isPermaLink="false">https://lumina.nichewp.com/2026/10/18/default-footer-4-blocks-site-copyright-copy/</guid>
 		<description></description>
-		<content:encoded><![CDATA[<!-- wp:template-part {"slug":"footer-4-blocks","theme":"lumina","tagName":"div"} /-->
+		<content:encoded><![CDATA[<!-- wp:template-part {"slug":"footer-4-blocks","tagName":"div"} /-->
 
-<!-- wp:template-part {"slug":"footer-compact-site-info","theme":"lumina","tagName":"div"} /-->]]></content:encoded>
+<!-- wp:template-part {"slug":"footer-compact-site-info","tagName":"div"} /-->]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>479</wp:post_id>
 		<wp:post_date><![CDATA[2026-10-18 18:38:15]]></wp:post_date>
@@ -8746,7 +8746,7 @@ With the click of a button you can add pan-zoom motion or a frame to simulate a 
 		<dc:creator><![CDATA[timnicholson]]></dc:creator>
 		<guid isPermaLink="false">https://lumina.nichewp.com/2026/10/18/footer/</guid>
 		<description></description>
-		<content:encoded><![CDATA[<!-- wp:template-part {"slug":"default-footer-4-blocks-site-copyright-copy","theme":"lumina","lock":{"move":true,"remove":true}} /-->]]></content:encoded>
+		<content:encoded><![CDATA[<!-- wp:template-part {"slug":"default-footer-4-blocks-site-copyright-copy","lock":{"move":true,"remove":true}} /-->]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
 		<wp:post_id>482</wp:post_id>
 		<wp:post_date><![CDATA[2026-10-18 19:04:55]]></wp:post_date>
@@ -8779,7 +8779,7 @@ With the click of a button you can add pan-zoom motion or a frame to simulate a 
 		<content:encoded><![CDATA[<!-- wp:group {"metadata":{"name":"Footer 4 Blocks"},"align":"full","className":"site-footer","style":{"spacing":{"margin":{"top":"0"}}},"backgroundColor":"very-light-gray","layout":{"type":"constrained"},"anchor":"site-footer"} -->
 <div class="wp-block-group alignfull site-footer has-very-light-gray-background-color has-background" id="site-footer" style="margin-top:0"><!-- wp:columns {"align":"wide","className":"footer-widgets is-style-thick-gap"} -->
 <div class="wp-block-columns alignwide footer-widgets is-style-thick-gap"><!-- wp:column {"className":"footer-column"} -->
-<div class="wp-block-column footer-column"><!-- wp:template-part {"slug":"about-us","theme":"lumina"} /--></div>
+<div class="wp-block-column footer-column"><!-- wp:template-part {"slug":"about-us"} /--></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"className":"footer-column"} -->
@@ -8803,7 +8803,7 @@ With the click of a button you can add pan-zoom motion or a frame to simulate a 
 <h3 class="wp-block-heading widget-title">Contact</h3>
 <!-- /wp:heading -->
 
-<!-- wp:template-part {"slug":"contact-info","theme":"lumina"} /--></div>
+<!-- wp:template-part {"slug":"contact-info"} /--></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->]]></content:encoded>
