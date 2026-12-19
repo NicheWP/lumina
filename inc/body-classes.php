@@ -7,7 +7,7 @@
  * 
  * Directly queries global styles background color and custom theme settings to apply:
  *   1. Canvas Luminance:   is-dark-background | is-light-background (opt-in)
- *   2. Theme Engine Mode:  theme-dark-mode | theme-light-mode
+ *   2. Theme Engine Mode:  theme-dark-mode | theme-light-mode, plus theme-very-light-mode
  *   3. Color Scheme Variant: color-scheme-{$slug}
  * 
  * Transient keys are dynamically scoped per active theme/child-theme slug.
@@ -102,6 +102,12 @@ if ( ! function_exists( __NAMESPACE__ . '\add_body_classes' ) ) :
 
 		$transient_key = get_transient_key();
 		$theme_meta    = $bypass_cache ? false : get_transient( $transient_key );
+		$mode_setting  = wp_get_global_settings( array( 'custom', 'color', 'theme', 'mode' ) );
+		$mode          = is_string( $mode_setting ) ? preg_replace( '/[_-]named$/', '', $mode_setting ) : '';
+		$mode_class    = in_array( $mode, array( 'light', 'very-light', 'dark' ), true ) ? $mode : 'light';
+		if ( is_array( $theme_meta ) && ( $theme_meta['mode_class'] ?? null ) !== $mode_class ) {
+			$theme_meta = false;
+		}
 
 		if ( false === $theme_meta || ! is_array( $theme_meta ) ) {
 
@@ -153,9 +159,6 @@ if ( ! function_exists( __NAMESPACE__ . '\add_body_classes' ) ) :
 			// -----------------------------------------------------------------
 			// 2. QUERY THEME ENGINE MODE & SCHEME VARIANT
 			// -----------------------------------------------------------------
-			$mode_setting = wp_get_global_settings( array( 'custom', 'color', 'theme', 'mode' ) );
-			$mode_class   = 'dark' === $mode_setting ? 'dark' : 'light';
-			
 			$scheme_setting = wp_get_global_settings( array( 'custom', 'color', 'theme', 'scheme' ) );
 			$scheme_slug    = ( ! empty( $scheme_setting ) && is_string( $scheme_setting ) ) ? sanitize_html_class( $scheme_setting ) : 'default';
 			$scheme_class   = 'color-scheme-' . $scheme_slug;
@@ -185,6 +188,9 @@ if ( ! function_exists( __NAMESPACE__ . '\add_body_classes' ) ) :
 			$classes[] = 'dark' === $theme_meta['mode_class']
 				? 'theme-dark-mode'
 				: 'theme-light-mode';
+			if ( 'very-light' === $theme_meta['mode_class'] ) {
+				$classes[] = 'theme-very-light-mode';
+			}
 		}
 		if ( ! empty( $theme_meta['scheme_class'] ) ) {
 			$classes[] = $theme_meta['scheme_class'];

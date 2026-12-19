@@ -7,7 +7,7 @@
 		"custom": {		
 			"color": {		
 				"theme": {
-					"mode": 		"light",
+					"mode": 		"very-light",
 					"scheme": 		"light"
 				},
 				"border": 			"color-mix(in srgb, currentColor 8%, transparent)",

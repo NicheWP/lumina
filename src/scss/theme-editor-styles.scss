@@ -21,6 +21,6 @@
 @use "editor";
 
 // LOAD EDITOR STYLES COLORS LOGIC
-@use "colors/50-editor-styles" as colors;
-@include colors.build-editor-hover-overrides();
+@use "colors/60-editor-styles" as colors;
+@include colors.build-editor-color-overrides();
 

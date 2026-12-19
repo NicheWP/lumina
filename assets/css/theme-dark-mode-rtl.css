@@ -95,10 +95,6 @@ h1, h2, h3, h4, h5, h6) {
   text-decoration-line: underline;
 }
 
-:where(:root) :where(body.theme-dark-mode) .wp-block-post-content .has-contrast-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :where(body.theme-dark-mode) .wp-block-post-content .has-white-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :where(body.theme-dark-mode) .wp-block-post-content .has-off-white-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
-  text-decoration-line: none;
-}
-
 /* ==========================================================================
    40 DARK-MODE COLORS: Apply text, heading, and link colors for dark-mode
    	  color schemes.
@@ -135,40 +131,4 @@ h1, h2, h3, h4, h5, h6) {
 }
 :where(:root) :where(body.theme-dark-mode) .has-very-dark-gray-background-color {
   color: var(--wp--custom--color--contrast--very-dark-gray, var(--wp--preset--color--almost-black));
-}
-:where(:root) :where(body.theme-dark-mode) .has-very-light-green-background-color {
-  color: var(--wp--custom--color--contrast--very-light-green, var(--wp--preset--color--off-white));
-}
-:where(:root) :where(body.theme-dark-mode) .has-light-green-background-color {
-  color: var(--wp--custom--color--contrast--light-green, var(--wp--preset--color--off-white));
-}
-:where(:root) :where(body.theme-dark-mode) .has-very-light-yellow-background-color {
-  color: var(--wp--custom--color--contrast--very-light-yellow, var(--wp--preset--color--off-white));
-}
-:where(:root) :where(body.theme-dark-mode) .has-light-yellow-background-color {
-  color: var(--wp--custom--color--contrast--light-yellow, var(--wp--preset--color--off-white));
-}
-:where(:root) :where(body.theme-dark-mode) .has-very-light-orange-background-color {
-  color: var(--wp--custom--color--contrast--very-light-orange, var(--wp--preset--color--off-white));
-}
-:where(:root) :where(body.theme-dark-mode) .has-light-orange-background-color {
-  color: var(--wp--custom--color--contrast--light-orange, var(--wp--preset--color--off-white));
-}
-:where(:root) :where(body.theme-dark-mode) .has-very-light-blue-background-color {
-  color: var(--wp--custom--color--contrast--very-light-blue, var(--wp--preset--color--off-white));
-}
-:where(:root) :where(body.theme-dark-mode) .has-light-blue-background-color {
-  color: var(--wp--custom--color--contrast--light-blue, var(--wp--preset--color--off-white));
-}
-:where(:root) :where(body.theme-dark-mode) .has-very-light-purple-background-color {
-  color: var(--wp--custom--color--contrast--very-light-purple, var(--wp--preset--color--off-white));
-}
-:where(:root) :where(body.theme-dark-mode) .has-light-purple-background-color {
-  color: var(--wp--custom--color--contrast--light-purple, var(--wp--preset--color--off-white));
-}
-:where(:root) :where(body.theme-dark-mode) .has-very-light-red-background-color {
-  color: var(--wp--custom--color--contrast--very-light-red, var(--wp--preset--color--off-white));
-}
-:where(:root) :where(body.theme-dark-mode) .has-light-red-background-color {
-  color: var(--wp--custom--color--contrast--light-red, var(--wp--preset--color--off-white));
 }

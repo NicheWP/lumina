@@ -8,12 +8,13 @@
 			"color": {
 				"theme": {
 					"scheme": 		"lumina-default-all",
-					"mode": 		"light",
+					"mode": 		"light_named",
 					"imageFolders": [
 						"gallery-1",
 						"gallery-2"
 					],
-					"imageDefault": "/assets/images/pages/home-hero.webp"
+					"imageDefault": "/assets/images/gallery-1/01.webp",
+					"logoDefault": "/assets/images/logo/site-logo.webp"
 				},
 				"border": 			"color-mix(in srgb, currentColor 15%, transparent)",
 				"divider": 			"color-mix(in srgb, currentColor 18%, transparent)",
@@ -115,8 +116,7 @@
 				{ "slug": "not-quite-black", "color": "hsl(209, 15%, 11%)", "name": "Not Quite Black (Rich Tinted Carbon)" },
 
 				{ "slug": "base", "color": "hsl(32, 20%, 97%)", "name": "Base (Almond White)" },
-				{ "slug": "contrast", "color": "hsl(214, 12%, 11%)", "name": "Contrast (Midnight Indigo)" },			
-
+				{ "slug": "contrast", "color": "hsl(214, 12%, 11%)", "name": "Contrast (Midnight Indigo)" },
 
 				{ "slug": "primary-subtle-alt", "color": "hsl(34, 16%, 83%)", "name": "Primary Subtle Alt (Parchment 83%)" },
 				{ "slug": "secondary-subtle-alt", "color": "hsl(206, 18%, 83%)", "name": "Secondary Subtle Alt (Sky 83%)" },

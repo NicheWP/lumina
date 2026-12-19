@@ -5,7 +5,9 @@
 
 	let canvasBody = null;
 	let scheduled = false;
-	let mode = window.luminaEditorBodyClasses.includes( 'theme-dark-mode' ) ? 'dark' : 'light';
+	let mode = window.luminaEditorBodyClasses.includes( 'theme-very-light-mode' )
+		? 'very-light'
+		: window.luminaEditorBodyClasses.includes( 'theme-dark-mode' ) ? 'dark' : 'light';
 	let scheme = window.luminaEditorBodyClasses.find( ( name ) => name.startsWith( 'color-scheme-' ) );
 	let background = window.luminaEditorBodyClasses.find(
 		( name ) => name === 'is-dark-background' || name === 'is-light-background'
@@ -16,7 +18,8 @@
 	// WordPress controls is-dark-theme using canvas luminance, not Lumina's mode.
 	function updateClasses() {
 		const classes = [
-			`theme-${ mode }-mode`,
+			mode === 'dark' ? 'theme-dark-mode' : 'theme-light-mode',
+			mode === 'very-light' ? 'theme-very-light-mode' : null,
 			scheme,
 			background,
 		].filter( Boolean );
@@ -54,8 +57,9 @@
 		const currentMode = styles.getPropertyValue( '--wp--custom--color--theme--mode' ).trim();
 		const currentScheme = styles.getPropertyValue( '--wp--custom--color--theme--scheme' ).trim();
 
-		if ( currentMode === 'light' || currentMode === 'dark' ) {
-			mode = currentMode;
+		const baseMode = currentMode.replace( /[_-]named$/, '' );
+		if ( baseMode === 'light' || baseMode === 'very-light' || baseMode === 'dark' ) {
+			mode = baseMode;
 		} else if ( currentMode ) {
 			console.error( 'Lumina: unrecognized editor theme mode:', currentMode );
 		}

@@ -12,23 +12,27 @@
 /// @group Colors Configuration
 /// @type Map
 /// @prop {String} color - Color slug identifier (e.g. primary, neutral-alt)
+/// @prop {String} type - Color category (semantic, named)
 /// @prop {String} text - Contrast mode (light, dark, dark-light, light-dark, no-fallback)
 /// @prop {String} heading - Global heading action (inherit, dark, light, lighten, darken, accent)
 /// @prop {String} heading-light - Light-mode heading override
 /// @prop {String} heading-dark - Dark-mode heading override
 /// @prop {String} link - Global link ink action (inherit, dark, light, lighten, darken, highlight, highlight-alt)
 /// @prop {String} link-light - Light-mode link ink override
+/// @prop {String} link-very-light - Very-light-mode link ink override
 /// @prop {String} link-dark - Dark-mode link ink override
 /// @prop {String} footer - Global footer action
 /// @prop {String} footer-dark - Dark-mode footer override
 $color-defaults: (
     color:           null,
+    type:            null,
     text:            null,
     heading:		 null,
     heading-light:	 null,
     heading-dark:    null,
     link:            null,
     link-light:      null,
+    link-very-light: null,
     link-dark:       null,
     footer:          null,
     footer-dark:     null,
@@ -39,6 +43,10 @@ $color-defaults: (
 /// @group Colors Configuration
 /// @type Map
 $color-registry: (
+
+    // ==========================================================================
+    // SEMANTIC COLORS: Included in every color scheme
+    // ==========================================================================
 
 	// --- MAIN SEMANTIC COLORS ---
     ( color: 'primary',          	text: 'light',  	link: 'inherit',
@@ -88,7 +96,7 @@ $color-registry: (
 	( color: 'contrast',          	text: 'light-dark', link-light: 'highlight', 
 			heading: 'inherit',		link-dark: 'highlight-alt' ),
 
-    // --- NEUTRALS ---
+    // --- NEUTRAL COLORS ---
     ( color: 'neutral',             text: 'dark-light', heading: 'accent',
     		footer-dark: 'hover-highlight' 
     ),
@@ -105,7 +113,7 @@ $color-registry: (
     ( color: 'highlight-accent-alt', text: 'light', link: 'light', heading: 'inherit' ),
     ( color: 'highlight-accent-2-alt', text: 'light', link: 'light', heading: 'inherit' ),
         
-    // --- WHITE & GRAY NAMED COLORS ---
+    // --- WHITE & GRAY COLORS ---
     ( color: 'white',      			text: 'dark', 		heading-dark: 'inherit',
     		link-dark: 'highlight-alt',	footer: 'hover-highlight-alt' 
     ),
@@ -139,68 +147,71 @@ $color-registry: (
 	// 	link-light: 'lighten', 	link-dark: 'inherit',	footer: 'hover-highlight-alt'
 	// ),
     
-    // --- DARK SEMANTIC COLORS ---
-    ( color: 'dark',			text: 'light',	link: 'highlight', heading: 'inherit' ),
+    // --- DARK COLORS ---
+    ( color: 'dark',			text: 'light',	link: 'highlight', heading: 'inherit', link-very-light: 'inherit' ),
     ( color: 'dark-alt',		text: 'light',	link: 'highlight', heading: 'inherit',
-    		footer: 'hover-highlight' ),
+    		footer: 'hover-highlight', link-very-light: 'inherit' ),
 
     ( color: 'primary-dark',        text: 'light', 		link: 'highlight', heading: 'inherit',
-            footer: 'hover-highlight' ),    
+            footer: 'hover-highlight', link-very-light: 'inherit' ),
     ( color: 'primary-dark-alt',    text: 'light', 		link: 'highlight', heading: 'inherit',
-    		footer: 'hover-highlight' ),
-    ( color: 'tertiary-dark',       text: 'light', 		link: 'highlight', heading: 'inherit' ),
+    		footer: 'hover-highlight', link-very-light: 'inherit' ),
+    ( color: 'tertiary-dark',       text: 'light', 		link: 'highlight', heading: 'inherit', link-very-light: 'inherit' ),
     ( color: 'tertiary-dark-alt',   text: 'light', 		link: 'highlight', heading: 'inherit',
-    		footer: 'hover-highlight' ),
+    		footer: 'hover-highlight', link-very-light: 'inherit' ),
         
-    // --- VERY DARK NAMED COLORS ---
+    // --- VERY DARK COLORS ---
     ( color: 'not-quite-black',	text: 'light',	link: 'highlight', heading: 'inherit' ),
     ( color: 'almost-black',	text: 'light',	link: 'highlight', heading: 'inherit' ),
     ( color: 'black',			text: 'light',	link: 'highlight', heading: 'inherit' ), 
     
+    // ==========================================================================
+    // NAMED COLORS: Included only in All Colors scheme
+    // ==========================================================================
+
     // --- GREEN NAMED COLORS ---
-    ( color: 'very-light-green',   text: 'dark-light', link: 'inherit' ),
-    ( color: 'light-green',       text: 'dark-light', link: 'inherit' ),
-    ( color: 'green',             text: 'light',  	link: 'inherit' ),
-    ( color: 'dark-green',        text: 'light',  	link: 'inherit' ),
-    ( color: 'bright-green',      text: 'dark', 	link: 'inherit' ),
-    ( color: 'dark-bright-green', text: 'light',  	link: 'inherit' ),
-    ( color: 'deep-green',        text: 'light',  	link: 'highlight' ),
-    ( color: 'deep-green-alt',    text: 'light',  	link: 'highlight' ),
+    ( color: 'very-light-green',  text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'light-green',       text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'green',             text: 'light',  	    link: 'inherit',    type: 'named' ),
+    ( color: 'dark-green',        text: 'light',  	    link: 'inherit',    type: 'named' ),
+    ( color: 'bright-green',      text: 'dark', 	    link: 'inherit',    type: 'named' ),
+    ( color: 'dark-bright-green', text: 'light',  	    link: 'inherit',    type: 'named' ),
 
     // --- YELLOW & ORANGE NAMED COLORS ---
-    ( color: 'very-light-yellow', text: 'dark-light', link: 'inherit' ),
-    ( color: 'light-yellow',      text: 'dark-light', link: 'inherit' ),
-    ( color: 'yellow',            text: 'light', 	link: 'inherit' ),
-    ( color: 'dark-yellow',       text: 'light', 	link: 'inherit' ),
-    ( color: 'very-light-orange', text: 'dark-light', link: 'inherit' ),
-    ( color: 'light-orange',      text: 'dark-light', link: 'inherit' ),
-    ( color: 'orange',            text: 'light',  	link: 'inherit' ),
-    ( color: 'dark-orange',       text: 'light',  	link: 'inherit' ),
+    ( color: 'very-light-yellow', text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'light-yellow',      text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'yellow',            text: 'light',  	    link: 'inherit',    type: 'named' ),
+    ( color: 'dark-yellow',       text: 'light',  	    link: 'inherit',    type: 'named' ),
+    ( color: 'very-light-orange', text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'light-orange',      text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'orange',            text: 'light',  	    link: 'inherit',    type: 'named' ),
+    ( color: 'dark-orange',       text: 'light',  	    link: 'inherit',    type: 'named' ),
 
     // --- BLUE NAMED COLORS ---
-    ( color: 'very-light-blue',   text: 'dark-light', link: 'inherit' ),
-    ( color: 'light-blue',        text: 'dark-light', link: 'inherit' ),
-    ( color: 'blue',              text: 'light',  	link: 'inherit' ),
-    ( color: 'dark-blue',         text: 'light',  	link: 'inherit' ),
-    ( color: 'midnight-blue',     text: 'light',  	link: 'inherit' ),
+    ( color: 'very-light-blue',   text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'light-blue',        text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'blue',              text: 'light',  	    link: 'inherit',    type: 'named' ),
+    ( color: 'dark-blue',         text: 'light',  	    link: 'inherit',    type: 'named' ),
 
-    ( color: 'dark-midnight-blue',text: 'light',  	link: 'highlight' ),
+    ( color: 'midnight-blue',     text: 'light',  	    link: 'inherit',    type: 'named' ),
+    ( color: 'dark-midnight-blue',text: 'light',  	    link: 'highlight', type: 'named' ),
 
     // --- PURPLE NAMED COLORS ---
-    ( color: 'very-light-purple', text: 'dark-light', link: 'inherit' ),
-    ( color: 'light-purple',      text: 'dark-light', link: 'inherit' ),
-    ( color: 'purple',            text: 'light',  	link: 'inherit' ),
-    ( color: 'dark-purple',       text: 'light',  	link: 'inherit' ),
+    ( color: 'very-light-purple', text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'light-purple',      text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'purple',            text: 'light',  	    link: 'inherit',    type: 'named' ),
+    ( color: 'dark-purple',       text: 'light',  	    link: 'inherit',    type: 'named' ),
 
     // --- RED NAMED COLORS ---
-    ( color: 'very-light-red',    text: 'dark-light', link: 'inherit' ),
-    ( color: 'light-red',         text: 'dark-light', link: 'inherit' ),
-    ( color: 'red',               text: 'light',  	link: 'inherit' ),
-    ( color: 'dark-red',          text: 'light',  	link: 'inherit' ),
+    ( color: 'very-light-red',    text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'light-red',         text: 'dark',         link: 'inherit',    type: 'named' ),
+    ( color: 'red',               text: 'light',  	    link: 'inherit',    type: 'named' ),
+    ( color: 'dark-red',          text: 'light',  	    link: 'inherit',    type: 'named' ),
 
 );
 
 /// Map of solid color slugs to their equivalent preset gradient slugs.
+/// Each gradient inherits its semantic or named type from the color registry.
 ///
 /// @group Colors Configuration
 /// @type Map

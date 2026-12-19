@@ -48,6 +48,8 @@ if ( ! function_exists( 'lumina_theme_support' ) ) :
 			'assets/css/theme-styles.css',
 			'assets/css/theme-light-mode.css',
 			'assets/css/theme-dark-mode.css',
+			// The editor can preview a named scheme before it is saved.
+			'assets/css/theme-named-colors.css',
 			'assets/css/theme-engine.css',
 			'assets/css/theme-editor-styles.css',
 		);
@@ -190,11 +192,16 @@ if ( ! function_exists( 'lumina_load_styles' ) ) :
 		// 1. Core Theme CSS
 		lumina_enqueue_style( 'assets/css/theme-styles.css', $deps );
 
-		// 2. Conditionally Enqueue Light or Dark Mode
+		// 2. Enqueue the base mode and, when requested, named colors.
 		$active_mode = lumina_get_active_theme_mode();
 		$mode_file   = ( $active_mode === 'dark' ) ? 'theme-dark-mode.css' : 'theme-light-mode.css';
 
 		lumina_enqueue_style( 'assets/css/' . $mode_file, array( 'theme-styles' ) );
+
+		$mode_setting = wp_get_global_settings( array( 'custom', 'color', 'theme', 'mode' ) );
+		if ( is_string( $mode_setting ) && preg_match( '/^(light|very-light|dark)[_-]named$/', $mode_setting ) ) {
+			lumina_enqueue_style( 'assets/css/theme-named-colors.css', array( 'theme-styles' ) );
+		}
 
 		// 3. Lumina Engine Resting State CSS
 		lumina_enqueue_style( 'assets/css/theme-engine.css', array( 'theme-styles' ) );
@@ -443,17 +450,17 @@ endif;
 if ( ! function_exists( 'lumina_get_active_theme_mode' ) ) :
 
 	/**
-	 * Detect active theme canvas mode ('dark' vs 'light') from global settings or
-	 * calculated luminance.
+	 * Detect the active theme mode from global settings or calculated luminance.
 	 *
 	 * @package lumina
-	 * @return string Active theme mode ('dark' or 'light').
+	 * @return string Active theme mode ('dark', 'light', or 'very-light').
 	 */
 	function lumina_get_active_theme_mode() {
 
 		$mode_setting = wp_get_global_settings( array( 'custom', 'color', 'theme', 'mode' ) );
 		if ( ! empty( $mode_setting ) && is_string( $mode_setting ) ) {
-			return 'dark' === $mode_setting ? 'dark' : 'light';
+			$mode = preg_replace( '/[_-]named$/', '', $mode_setting );
+			return in_array( $mode, array( 'light', 'very-light', 'dark' ), true ) ? $mode : 'light';
 		}
 
 		if ( function_exists( 'NicheWP\get_transient_key' ) ) {

@@ -53,6 +53,8 @@ This will retain your changes while still allowing to load the main Lumina theme
 
 == Development Testing ==
 
+Color variations set `settings.custom.color.theme.mode` to `light`, `very-light`, or `dark`. Append `_named` to load named-color styles, for example `very-light_named`.
+
 Run `npx playwright install chromium` once, then `npm run test:columns` to check responsive column layouts in Chromium. The test compiles the SCSS and uses a minimal WordPress column-style fixture; it does not require a WordPress installation.
 
 To use an installed Chrome instead, run `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:columns`.

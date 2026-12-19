@@ -6,7 +6,7 @@
 @use "index" as logic;
 
 //*-----------------------------------------------------------------------------
-// # GLOBAL 5-PASS COLORS ENGINE
+// # GLOBAL 6-PASS COLORS ENGINE
 //*-----------------------------------------------------------------------------
 
 //*-----------------------------------------------------------------------------
@@ -14,26 +14,36 @@
 // # Text, heading, and link defaults on gradient backgrounds
 //*-----------------------------------------------------------------------------
 
-/// Pass 2 of 5-Pass Colors Engine: Applies fallback colors to other gradient background containers.
+/// Pass 2 of 6-Pass Colors Engine: Applies fallback colors to other gradient background containers.
 ///
 /// @group Colors Modules
 /// @output Generates fallback text, link, and heading colors for unmapped preset gradients
 @mixin apply-colors-gradients {
 
+	// Exclude every mapped gradient from the shared fallback, regardless of
+	// which stylesheet supplies its color-specific rules.
 	$mapped-gradients: logic.build-gradient-selector-list(map.values(logic.$gradient-surfaces));
 
 	/* ==========================================================================
 	   20 GRADIENT COLORS: Set colors on gradient backgrounds
 	========================================================================== */
 
-	:root :where([style*="--wp--preset--gradient--"]:not(#{$mapped-gradients}), [class*="-gradient-background"]:not(#{$mapped-gradients})) {
+	:root :where(
+			[style*="--wp--preset--gradient--"]:not(#{$mapped-gradients}), 
+			[class*="-gradient-background"]:not(#{$mapped-gradients})
+	) {
 		color: var(--wp--preset--color--off-white);
 
 		:where(a:not(.wp-element-button)) {
 			color: inherit;
 		}
 
-		:where(:is(.wp-block-heading, .wp-block-post-title, .wp-block-query-title, .wp-block-site-title, .wp-block-site-tagline, h1, h2, h3, h4, h5, h6)) {
+		:where(:is(.wp-block-heading, 
+			.wp-block-post-title, 
+			.wp-block-query-title, 
+			.wp-block-site-title, 
+			.wp-block-site-tagline, 
+			h1, h2, h3, h4, h5, h6)) {
 			color: inherit;
 		}
 	}

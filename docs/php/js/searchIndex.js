@@ -53,7 +53,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\lumina_get_active_theme_mode\u0028\u0029",
             "name": "lumina_get_active_theme_mode",
-            "summary": "Detect\u0020active\u0020theme\u0020canvas\u0020mode\u0020\u0028\u0027dark\u0027\u0020vs\u0020\u0027light\u0027\u0029\u0020from\u0020global\u0020settings\u0020or\ncalculated\u0020luminance.",
+            "summary": "Detect\u0020the\u0020active\u0020theme\u0020mode\u0020from\u0020global\u0020settings\u0020or\u0020calculated\u0020luminance.",
             "url": "namespaces/default.html#function_lumina_get_active_theme_mode"
         },                {
             "fqsen": "\\NicheWP\\register_block_bindings\u0028\u0029",

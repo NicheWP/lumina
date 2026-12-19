@@ -78,6 +78,28 @@ test( 'updates background classes when enabled', async () => {
 	expect( classes.contains( 'is-dark-background' ) ).toBe( false );
 } );
 
+test( 'uses the base mode when previewing named color schemes', async () => {
+	const { canvas, style } = createCanvas();
+	await waitForStyles();
+	const classes = canvas.document.body.classList;
+
+	setThemeStyles( style, 'dark_named', 'named-dark', 'rgb(33, 45, 59)' );
+	await waitForStyles();
+	expect( classes.contains( 'theme-dark-mode' ) ).toBe( true );
+	expect( classes.contains( 'theme-light-mode' ) ).toBe( false );
+
+	setThemeStyles( style, 'very-light_named', 'named-light', 'rgb(249, 247, 246)' );
+	await waitForStyles();
+	expect( classes.contains( 'theme-light-mode' ) ).toBe( true );
+	expect( classes.contains( 'theme-dark-mode' ) ).toBe( false );
+	expect( classes.contains( 'theme-very-light-mode' ) ).toBe( true );
+
+	setThemeStyles( style, 'light_named', 'named-light', 'rgb(249, 247, 246)' );
+	await waitForStyles();
+	expect( classes.contains( 'theme-light-mode' ) ).toBe( true );
+	expect( classes.contains( 'theme-very-light-mode' ) ).toBe( false );
+} );
+
 test( 'preserves WordPress dark-theme class and handles canvas body replacement', async () => {
 	const { canvas } = createCanvas();
 	await waitForStyles();

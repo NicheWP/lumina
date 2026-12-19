@@ -1,28 +1,28 @@
 //* ==========================================================================
-//   50 EDITOR COLOR STYLES: Set colors in the Editor
+//   60 EDITOR COLOR STYLES: Set colors in the Editor
 //   ========================================================================== */
 
 @use 'sass:map';
 @use "index" as logic;
 
 //*-----------------------------------------------------------------------------
-// # GLOBAL 5-PASS COLORS ENGINE
+// # GLOBAL 6-PASS COLORS ENGINE
 //*-----------------------------------------------------------------------------
 
 //*-----------------------------------------------------------------------------
-// # PASS 5: EDITOR COLOR STYLES
+// # PASS 6: EDITOR COLOR STYLES
 // # Text, heading, and/or link color overrides needed for the Editor
 //*-----------------------------------------------------------------------------
-/// Pass 5 of 5-Pass Colors Engine: Generates link color overrides required for
+/// Pass 6 of 6-Pass Colors Engine: Generates link color overrides required for
 ///		Gutenberg block editor styles.
 ///
 /// @group Colors Modules
 /// @output Generates editor-scoped resting and interaction link overrides
 ///		across registered color entries
-@mixin build-editor-hover-overrides() {
+@mixin build-editor-color-overrides() {
 
 	/* ==========================================================================
-	   50 EDITOR COLOR STYLES: Set colors in the Editor
+	   60 EDITOR STANDARD COLOR STYLES: Set standard colors in the Editor
 	========================================================================== */
 
 	// Loop through color registry
@@ -62,6 +62,7 @@
 					$editor-styles: true
 				);
 			}
+
 		}
 
 		@if $link-dark {
@@ -73,6 +74,22 @@
 					$link: $link-dark,
 					$editor-styles: true
 				);
+			}
+		}
+
+	/* ==========================================================================
+	   61 EDITOR VERY LIGHT COLOR STYLES: Set very light colors in the Editor
+	========================================================================== */
+		:where(body).theme-very-light-mode {
+
+			@each $entry in logic.color-entries() {
+				$color: map.get($entry, color);
+				$link: map.get($entry, link-very-light);
+
+				@if $link {
+
+					@include logic.apply-link-action($color: $color, $link: $link, $editor-styles: true);
+				}
 			}
 		}
 	}

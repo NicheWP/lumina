@@ -6,7 +6,7 @@
 @use "index" as logic;
 
 //*-----------------------------------------------------------------------------
-// # GLOBAL 5-PASS COLORS ENGINE
+// # GLOBAL 6-PASS COLORS ENGINE
 //*-----------------------------------------------------------------------------
 
 //*-----------------------------------------------------------------------------
@@ -14,7 +14,7 @@
 // # Text, headings, and links default to light in dark mode
 // -----------------------------------------------------------------------------*/
 
-/// Pass 4 of 5-Pass Colors Engine: Applies text, heading, link, and footer 
+/// Pass 4 of 6-Pass Colors Engine: Applies text, heading, link, and footer 
 ///		action overrides for dark-mode theme contexts.
 ///
 /// @group Colors Modules
@@ -29,14 +29,14 @@
 
 	:where(:root) :where(body.theme-dark-mode) {
 	
-		@each $entry in logic.$color-registry {
+		@each $entry in logic.color-entries() {
 			$config:       		map.merge(logic.$color-defaults, $entry);
 			$color:        		map.get($config, color);
 			$text:   			map.get($config, text);    
 			$link-dark:    		map.get($config, link-dark);
 			$heading-dark: 		map.get($config, heading-dark);
 			$footer-dark: 		map.get($config, footer-dark);
-	
+
 			$selectors: logic.build-selector-list($color);
 
 			@if $text == 'dark-light' {

@@ -1,0 +1,23 @@
+/**
+ * File:	   theme-named-colors.css
+ * Theme:	Lumina
+ * 
+ * The stylesheet for Lumina's NAMED COLORS.
+ *
+ * NOTE: This file is AUTO-GENERATED from the SASS source files 
+ * in /src/scss/lumina-theme.scss. Do not make updates here.
+ * 
+ * @package lumina
+ * @since 	1.0
+ */
+
+/* ==========================================================================
+   LUMINA THEME: NAMED COLORS CSS styles
+   v1.0.0 Beta
+   ========================================================================== */
+
+// LOAD NAMED COLORS LOGIC
+@use "colors/50-named-colors" as named-colors;
+
+// LOAD NAMED COLORS CSS
+@include named-colors.apply-colors-named;

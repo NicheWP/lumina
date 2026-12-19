@@ -210,9 +210,9 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 -----------------------------------------------------------------------------*/
 
 /* Minimum drop-down menu width */
-.wp-block-navigation .has-child .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container, 
-.wp-block-navigation .has-child:not(.open-on-click):hover > .wp-block-navigation__submenu-container, 
-.wp-block-navigation .has-child:not(.open-on-click):not(.open-on-hover-click):focus-within > .wp-block-navigation__submenu-container {
+/* Core's most specific open-state selector is 0,7,0; this broad selector is 0,8,0. */
+.wp-block-navigation.wp-block-navigation.wp-block-navigation.wp-block-navigation.wp-block-navigation.wp-block-navigation
+	.has-child > .wp-block-navigation__submenu-container {
 	min-width: var(--wp--custom--navigation--width, 260px);
 }
 

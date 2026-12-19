@@ -1,0 +1,74 @@
+//* ==========================================================================
+//   50 NAMED COLORS: Set colors for named colors
+//   ========================================================================== */
+
+@use 'sass:map';
+@use "index" as logic;
+
+//*-----------------------------------------------------------------------------
+// # GLOBAL 6-PASS COLORS ENGINE
+//*-----------------------------------------------------------------------------
+
+//*-----------------------------------------------------------------------------
+// # PASS 5: NAMED COLORS
+// # Apply colors for named color schemes
+// -----------------------------------------------------------------------------*/
+
+/// Pass 5 of 6-Pass Colors Engine: Applies colors for named color schemes.
+///
+/// @group Colors Modules
+/// @output Generates named color scheme rules
+@mixin apply-colors-named {
+
+	/* ==========================================================================
+	   50 NAMED COLORS: Apply text, heading, and link colors for named
+	   	  colors.
+	========================================================================== */
+
+	// Loop through the colors and output CSS
+	@each $entry in logic.color-entries($named: true) {
+		$config: 	map.merge(logic.$color-defaults, $entry);
+		$color:  	map.get($config, color);
+		$text:   	map.get($config, text);
+		$heading:   map.get($config, heading);
+		$link:   	map.get($config, link);
+		
+		// Always need to add :where(:root) in the global space to override parent theme
+		$root: true; 
+
+		// Named colors use the same contrast in light and dark modes.
+		@if $text == 'light' {
+
+			@include logic.apply-contrast-color($color, 'light', $root);
+            
+		} @else if $text == 'dark' {
+
+			@include logic.apply-contrast-color($color, 'dark', $root);
+
+		} @else if $text == 'no-fallback' or $text == 'base' or $text == 'contrast' {
+
+			@include logic.apply-contrast-color($color, $text, $root);
+		}
+
+		// Handle heading override in the global space
+		@if $heading {
+
+			@include logic.apply-heading-action(
+				$color: $color, 
+				$heading: $heading, 
+				$root: $root
+			);
+		}
+		
+		// If link color, then apply it in the global space
+		@if $link {
+
+			@include logic.apply-link-action(
+				$color: $color, 
+				$link: $link, 
+				$remove-underline: true,
+				$root: $root
+			);
+		}
+	}
+}

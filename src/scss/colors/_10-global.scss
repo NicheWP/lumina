@@ -7,7 +7,7 @@
 @use "index" as logic;
 
 //*-----------------------------------------------------------------------------
-// # GLOBAL 5-PASS COLORS ENGINE
+// # GLOBAL 6-PASS COLORS ENGINE
 //*-----------------------------------------------------------------------------
 
 //*-----------------------------------------------------------------------------
@@ -15,7 +15,7 @@
 // # Text, headings, and links default to dark in the main theme palette
 //*-----------------------------------------------------------------------------
 
-/// Pass 1 of 5-Pass Colors Engine: Applies static global text, heading, and link 
+/// Pass 1 of 6-Pass Colors Engine: Applies static global text, heading, and link 
 /// 	defaults across all registered palette tokens.
 ///
 /// @group Colors Modules
@@ -35,7 +35,7 @@
 // 	}
 
 	// Loop through the colors and output CSS
-	@each $entry in logic.$color-registry {
+	@each $entry in logic.color-entries() {
 		$config: 	map.merge(logic.$color-defaults, $entry);
 		$color:  	map.get($config, color);
 		$text:   	map.get($config, text);
@@ -76,7 +76,7 @@
 			@include logic.apply-link-action(
 				$color: $color, 
 				$link: $link, 
-				$remove-underline: true,
+				// $remove-underline: true,
 				$root: $root
 			);
 		}

@@ -6,14 +6,14 @@
 @use "index" as logic;
 
 //*-----------------------------------------------------------------------------
-// # GLOBAL 5-PASS COLORS ENGINE
+// # GLOBAL 6-PASS COLORS ENGINE
 //*-----------------------------------------------------------------------------
 
 //*-----------------------------------------------------------------------------
 // # PASS 3: LIGHT THEME CONTEXT
 // # Text, headings, and links default to dark in light mode
 // -----------------------------------------------------------------------------*/
-/// Pass 3 of 5-Pass Colors Engine: Applies text, heading, link, and footer 
+/// Pass 3 of 6-Pass Colors Engine: Applies text, heading, link, and footer 
 ///		action overrides for light-mode theme contexts.
 ///
 /// @group Colors Modules
@@ -28,14 +28,14 @@
 
 	:where(:root) :where(body.theme-light-mode) {
 
-		@each $entry in logic.$color-registry {
+		@each $entry in logic.color-entries() {
 			$config: 		map.merge(logic.$color-defaults, $entry);
 			$color:  		map.get($config, color);
 			$text:   		map.get($config, text);    
 			$heading-light: map.get($config, heading-light);    
 			$link-light: 	map.get($config, link-light);    
 			$footer: 		map.get($config, footer);
-			
+
 			$selectors: logic.build-selector-list($color);
 	
 			@if $text == 'dark-light' {
@@ -66,6 +66,25 @@
 			@if $footer {
 
 				@include logic.apply-footer-action($selectors, $footer);
+			}
+
+		}
+	}
+
+	/* ==========================================================================
+	   31 VERY LIGHT-MODE COLORS: Apply text, heading, and link colors for 
+	   	  very-light mode color schemes.
+	========================================================================== */
+
+	:where(:root) :where(body.theme-very-light-mode) {
+
+		@each $entry in logic.color-entries() {
+			$color: map.get($entry, color);
+			$very-light-link: map.get($entry, link-very-light);
+
+			@if $very-light-link {
+
+				@include logic.apply-link-action($color: $color, $link: $very-light-link);
 			}
 		}
 	}

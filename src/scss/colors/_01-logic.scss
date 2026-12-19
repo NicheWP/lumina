@@ -12,6 +12,24 @@
 
 $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg)";
 
+/// Returns either named or non-named color registry entries.
+///
+/// @group Colors Logic
+/// @param {Boolean} $named [false] - Select named colors
+/// @return {List} Matching color registry entries
+@function color-entries($named: false) {
+	$entries: ();
+
+	@each $entry in config.$color-registry {
+
+		@if (map.get($entry, type) == 'named') == $named {
+			$entries: list.append($entries, $entry);
+		}
+	}
+
+	@return $entries;
+}
+
 /// Builds selectors for color backgrounds and their mapped preset gradients.
 ///
 /// @group Colors Logic
@@ -338,12 +356,12 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 		} @else if $link == 'highlight' {
 
 			@extend %engine-link-highlight;
-			$underline-mode: 'remove';
+			// $underline-mode: 'remove';
 
 		} @else if $link == 'highlight-alt' {
 
 			@extend %engine-link-highlight-alt;
-			$underline-mode: 'remove';
+			// $underline-mode: 'remove';
 
 		// } @else if $link == 'lighten' {
 

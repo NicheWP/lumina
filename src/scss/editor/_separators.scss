@@ -1,0 +1,56 @@
+@use "../styles/separator-config" as *;
+
+@each $separator, $color in $separators {
+    .block-editor-block-list__block#{$separator} {
+        --lumina-editor-separator-color: #{$color};
+    }
+}
+
+// Keep ::after available for the editor's selection and focus indicators.
+.block-editor-block-list__block:is(.is-style-separator, .is-style-separator-2, .is-style-separator-3) {
+    position: relative;
+    padding-bottom: calc(#{$sep-top} + #{$sep-height} + #{$sep-bottom});
+
+    &::before {
+        content: "";
+        display: block;
+        position: absolute;
+        bottom: #{$sep-bottom};
+        left: 0;
+        width: #{$sep-width};
+        height: #{$sep-height};
+        background-color: var(--lumina-editor-separator-color);
+        pointer-events: none;
+    }
+
+    &.has-text-align-center::before {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    &.has-text-align-right::before {
+        left: auto;
+        right: 0;
+    }
+
+    @at-root .has-background #{&}::before,
+    &.has-background::before {
+        background-color: color-mix(in srgb, var(--lumina-editor-separator-color) 85%, currentColor) !important;
+        background-image: none !important;
+    }
+
+    &:is(h1, h2, h3, h4, h5, h6).has-background {
+        padding-bottom: calc(var(--wp--preset--spacing--40) + #{$sep-top} + #{$sep-height} + #{$sep-bottom});
+    }
+
+    &:is(.is-layout-flex, [class*="is-layout-flex"]) {
+        padding-bottom: calc(#{$sep-height} + #{$sep-top-flex});
+
+        &::before {
+            bottom: 0;
+            width: #{$sep-width} !important;
+            height: #{$sep-height} !important;
+            background-image: none !important;
+        }
+    }
+}
