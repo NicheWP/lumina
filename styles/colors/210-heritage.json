@@ -15,9 +15,12 @@
 					"separator": 	"var(--wp--preset--color--secondary)"
 				},
 				"linkFilter": {
-					"primary-alt": "saturate(0.55) brightness(2.05)",
-					"secondary-alt": "saturate(0.35) brightness(2.65)",
-					"tertiary-alt": "saturate(0.65) brightness(1.95)"
+					"primary-alt": "saturate(0.35) brightness(2.85)",
+					"secondary-alt": "saturate(0.35) brightness(3.05)",
+					"tertiary-alt": "saturate(0.45) brightness(3.05)"
+				},
+				"link": {
+					"hoverOpacity": "0.85"
 				},
 				"opacity": {
 					"tintColor": 	"var(--wp--preset--color--secondary)"
@@ -26,31 +29,31 @@
 		},	
 		"color": {
 			"palette": [			
-				{ "slug": "primary", "color": "hsl(0, 18%, 34%)", "name": "Primary (Patina Crimson 34%)" },
+				{ "slug": "primary", "color": "hsl(0, 18%, 40%)", "name": "Primary (Patina Crimson 40%)" },
 				{ "slug": "secondary", "color": "hsl(38, 38%, 38%)", "name": "Secondary (Aged Brass 38%)" },
-				{ "slug": "tertiary", "color": "hsl(208, 22%, 30%)", "name": "Tertiary (Midnight Blue 30%)" },
+				{ "slug": "tertiary", "color": "hsl(208, 22%, 39%)", "name": "Tertiary (Midnight Blue 39%)" },
 
 				{ "slug": "primary-subtle", "color": "hsl(14, 22%, 92%)", "name": "Primary Subtle (Warm Terracotta Linen 92%)" },
 				{ "slug": "secondary-subtle", "color": "hsl(38, 20%, 91%)", "name": "Secondary Subtle (Whisper Brass 91%)" },
 				{ "slug": "tertiary-subtle", "color": "hsl(208, 20%, 91%)", "name": "Tertiary Subtle (Whisper Midnight Slate 91%)" },
 
-				{ "slug": "primary-alt", "color": "hsl(0, 18%, 24%)", "name": "Primary Alt (Shadow Crimson 24%)" },
+				{ "slug": "primary-alt", "color": "hsl(0, 18%, 35%)", "name": "Primary Alt (Shadow Crimson 35%)" },
 				{ "slug": "secondary-alt", "color": "hsl(38, 40%, 30%)", "name": "Secondary Alt (Burnished Brass 30%)" },
-				{ "slug": "tertiary-alt", "color": "hsl(208, 24%, 20%)", "name": "Tertiary Alt (Abyssal Midnight 20%)" },
+				{ "slug": "tertiary-alt", "color": "hsl(208, 24%, 34%)", "name": "Tertiary Alt (Abyssal Midnight 34%)" },
 
-				{ "slug": "primary-dark", "color": "hsl(0, 22%, 22%)", "name": "Primary Dark (Patina Crimson Deep 22%)" },
-				{ "slug": "primary-dark-alt", "color": "hsl(0, 24%, 14%)", "name": "Primary Dark Alt (Patina Crimson Abyssal 14%)" },
+				{ "slug": "primary-dark", "color": "hsl(0, 22%, 31%)", "name": "Primary Dark (Patina Crimson Deep 31%)" },
+				{ "slug": "primary-dark-alt", "color": "hsl(0, 24%, 23%)", "name": "Primary Dark Alt (Patina Crimson Abyssal 23%)" },
 
-				{ "slug": "dark", "color": "hsl(38, 30%, 22%)", "name": "Dark (Secondary Aged Brass 22%)" },
-				{ "slug": "dark-alt", "color": "hsl(38, 32%, 14%)", "name": "Dark Alt (Abyssal Brass Deep 14%)" },
+				{ "slug": "dark", "color": "hsl(38, 30%, 26%)", "name": "Dark (Secondary Aged Brass 26%)" },
+				{ "slug": "dark-alt", "color": "hsl(38, 32%, 20%)", "name": "Dark Alt (Abyssal Brass Deep 20%)" },
 
-				{ "slug": "tertiary-dark", "color": "hsl(208, 21%, 22%)", "name": "Dark Accent (Midnight 22%)" },
-				{ "slug": "tertiary-dark-alt", "color": "hsl(209, 24%, 16%)", "name": "Dark Accent Alt (Abyssal Midnight Deep 16%)" },			
+				{ "slug": "tertiary-dark", "color": "hsl(208, 21%, 29%)", "name": "Dark Accent (Midnight 29%)" },
+				{ "slug": "tertiary-dark-alt", "color": "hsl(209, 24%, 22%)", "name": "Dark Accent Alt (Abyssal Midnight Deep 22%)" },
 
-				{ "slug": "highlight", "color": "hsl(0, 32%, 78%)", "name": "Highlight (Patina Rose Links)" },
+				{ "slug": "highlight", "color": "hsl(0, 32%, 85%)", "name": "Highlight (Patina Rose Links)" },
 				{ "slug": "highlight-alt", "color": "hsl(0, 26%, 36%)", "name": "Highlight Alt (Muted Patina Crimson Links)" },
 
-				{ "slug": "highlight-accent", "color": "hsl(206, 80%, 72%)", "name": "Highlight Accent (Luminescent Sky Glow Links)" },
+				{ "slug": "highlight-accent", "color": "hsl(206, 80%, 83%)", "name": "Highlight Accent (Luminescent Sky Glow Links)" },
 				{ "slug": "highlight-accent-alt", "color": "hsl(206, 65%, 34.5%)", "name": "Highlight Accent Alt (Deep Sky Links)" },
 
 				{ "slug": "neutral", "color": "hsl(40, 18%, 94%)", "name": "Neutral (Warm Sand 94%)" },
@@ -70,13 +73,13 @@
 				{ "slug": "contrast", "color": "hsl(15, 18%, 11%)", "name": "Contrast (Mahogany Infused Carbon)" }
 			],
 			"duotone": [
-				{ "colors": ["hsl(0, 18%, 34%)", "hsl(40, 25%, 96%)"], "slug": "primary", "name": "Primary (Patina Crimson)" },
-				{ "colors": ["hsl(0, 18%, 24%)", "hsl(40, 25%, 96%)"], "slug": "primary-alt", "name": "Primary Alt (Shadow Crimson)" },
+				{ "colors": ["hsl(0, 18%, 40%)", "hsl(40, 25%, 96%)"], "slug": "primary", "name": "Primary (Patina Crimson)" },
+				{ "colors": ["hsl(0, 18%, 35%)", "hsl(40, 25%, 96%)"], "slug": "primary-alt", "name": "Primary Alt (Shadow Crimson)" },
 				{ "colors": ["hsl(38, 38%, 38%)", "hsl(40, 25%, 96%)"], "slug": "secondary", "name": "Secondary (Aged Brass)" },
 				{ "colors": ["hsl(38, 40%, 30%)", "hsl(40, 25%, 96%)"], "slug": "secondary-alt", "name": "Secondary Alt (Burnished Brass)" },
-				{ "colors": ["hsl(208, 22%, 30%)", "hsl(40, 25%, 96%)"], "slug": "tertiary", "name": "Tertiary (Midnight Blue)" },
-				{ "colors": ["hsl(208, 24%, 20%)", "hsl(40, 25%, 96%)"], "slug": "tertiary-alt", "name": "Tertiary Alt (Abyssal Midnight)" },
-				{ "colors": ["hsl(0, 18%, 24%)", "hsl(38, 38%, 40%)"], "slug": "midnight", "name": "Crimson & Brass" },
+				{ "colors": ["hsl(208, 22%, 39%)", "hsl(40, 25%, 96%)"], "slug": "tertiary", "name": "Tertiary (Midnight Blue)" },
+				{ "colors": ["hsl(208, 24%, 34%)", "hsl(40, 25%, 96%)"], "slug": "tertiary-alt", "name": "Tertiary Alt (Abyssal Midnight)" },
+				{ "colors": ["hsl(0, 18%, 35%)", "hsl(38, 38%, 40%)"], "slug": "midnight", "name": "Crimson & Brass" },
 				{ "colors": ["hsl(0, 0%, 0%)", "hsl(0, 0%, 100%)"], "slug": "grayscale", "name": "Grayscale" },
 				{ "colors": ["hsl(0, 0%, 11%)", "hsl(45, 8%, 71%)"], "slug": "dark-grayscale", "name": "Dark Grayscale" }
 			]		

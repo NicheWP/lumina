@@ -25,7 +25,7 @@
 					"tertiary-alt": "saturate(0.25) brightness(2.50)"
 				},
 				"link": {
-					"hoverOpacity": "0.75"
+					"hoverOpacity": "0.85"
 				},
 				"heading": {
 					"text": 		"var(--wp--preset--color--contrast)",
@@ -51,19 +51,19 @@
 				{ "slug": "secondary-alt", "color": "hsl(206, 26%, 34%)", "name": "Secondary Alt (Storm Navy 34%)" },
 				{ "slug": "tertiary-alt", "color": "hsl(34, 34%, 32%)", "name": "Tertiary Alt (Burnished Ochre 32%)" },
 
-				{ "slug": "primary-dark", "color": "hsl(18, 38%, 22%)", "name": "Primary Dark (Coastal Terracotta Deep 22%)" },
-				{ "slug": "primary-dark-alt", "color": "hsl(18, 40%, 14%)", "name": "Primary Dark Alt (Coastal Terracotta Abyssal 14%)" },
+				{ "slug": "primary-dark", "color": "hsl(18, 38%, 28%)", "name": "Primary Dark (Coastal Terracotta Deep 28%)" },
+				{ "slug": "primary-dark-alt", "color": "hsl(18, 40%, 21%)", "name": "Primary Dark Alt (Coastal Terracotta Abyssal 21%)" },
 
-				{ "slug": "dark", "color": "hsl(208, 21%, 22%)", "name": "Dark (Midnight Blue 22%)" },
-				{ "slug": "dark-alt", "color": "hsl(209, 24%, 16%)", "name": "Dark Alt (Midnight Blue 16%)" },				
+				{ "slug": "dark", "color": "hsl(208, 21%, 28%)", "name": "Dark (Midnight Blue 28%)" },
+				{ "slug": "dark-alt", "color": "hsl(209, 24%, 21%)", "name": "Dark Alt (Midnight Blue 21%)" },
 
-				{ "slug": "tertiary-dark", "color": "hsl(34, 34%, 22%)", "name": "Dark Accent (Antique Gold Deep 22%)" },
-				{ "slug": "tertiary-dark-alt", "color": "hsl(34, 34%, 14%)", "name": "Dark Accent Alt (Antique Gold Abyssal 14%)" },
+				{ "slug": "tertiary-dark", "color": "hsl(34, 34%, 26%)", "name": "Dark Accent (Antique Gold Deep 26%)" },
+				{ "slug": "tertiary-dark-alt", "color": "hsl(34, 34%, 20%)", "name": "Dark Accent Alt (Antique Gold Abyssal 20%)" },
 
-				{ "slug": "highlight", "color": "hsl(206, 75%, 68%)", "name": "Highlight Links (Luminescent Sky)" },
+				{ "slug": "highlight", "color": "hsl(206, 75%, 82%)", "name": "Highlight Links (Luminescent Sky)" },
 				{ "slug": "highlight-alt", "color": "hsl(206, 65%, 34%)", "name": "Highlight Links Alt (Deep Sky Links)" },
 
-				{ "slug": "highlight-accent", "color": "hsl(18, 75%, 72%)", "name": "Highlight Accent (Luminescent Terracotta Links)" },
+				{ "slug": "highlight-accent", "color": "hsl(18, 75%, 83%)", "name": "Highlight Accent (Luminescent Terracotta Links)" },
 				{ "slug": "highlight-accent-alt", "color": "hsl(18, 65%, 36%)", "name": "Highlight Accent Alt (Deep Terracotta Links)" },
 
 				{ "slug": "neutral", "color": "hsl(40, 18%, 94%)", "name": "Neutral (Warm Sand 94%)" },
@@ -88,7 +88,7 @@
 				{ "colors": ["hsl(206, 26%, 34%)", "hsl(32, 20%, 97%)"], "slug": "secondary-alt", "name": "Secondary Alt (Storm Navy)" },
 				{ "colors": ["hsl(34, 32%, 40%)", "hsl(32, 20%, 97%)"], "slug": "tertiary", "name": "Tertiary (Antique Gold)" },
 				{ "colors": ["hsl(34, 34%, 32%)", "hsl(32, 20%, 97%)"], "slug": "tertiary-alt", "name": "Tertiary Alt (Burnished Ochre)" },
-				{ "colors": ["hsl(209, 24%, 16%)", "hsl(206, 24%, 44%)"], "slug": "midnight", "name": "Midnight (SaaS Dark Mode)" },
+				{ "colors": ["hsl(209, 24%, 21%)", "hsl(206, 24%, 44%)"], "slug": "midnight", "name": "Midnight (SaaS Dark Mode)" },
 				{ "colors": ["hsl(0, 0%, 0%)", "hsl(0, 0%, 100%)"], "slug": "grayscale", "name": "Grayscale" },
 				{ "colors": ["hsl(0, 0%, 11%)", "hsl(32, 6%, 71%)"], "slug": "dark-grayscale", "name": "Dark Grayscale (Muted Carbon)" }
 			]
