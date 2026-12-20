@@ -79,8 +79,9 @@ foreach ( array(
 	check( isset( $styles[ "theme-{$base_mode}-mode" ] ), "Missing mode CSS for {$mode_setting}" );
 	check( isset( $styles['theme-named-colors'] ) === $named, "Wrong named CSS for {$mode_setting}" );
 	$classes = NicheWP\add_body_classes( array() );
-	check( in_array( "theme-{$base_mode}-mode", $classes, true ), "Wrong body class for {$mode_setting}" );
-	check( in_array( 'theme-very-light-mode', $classes, true ) === ( 'very-light' === $expected_mode ), "Wrong very-light class for {$mode_setting}" );
+	foreach ( array( 'light', 'very-light', 'dark' ) as $mode ) {
+		check( in_array( "theme-{$mode}-mode", $classes, true ) === ( $mode === $expected_mode ), "Wrong {$mode} body class for {$mode_setting}" );
+	}
 	if ( $named ) {
 		check( array( 'theme-styles' ) === $styles['theme-named-colors']['deps'], 'Named CSS dependency is missing' );
 		check( ! empty( $styles['theme-named-colors']['version'] ), 'Named CSS version is missing' );

@@ -49,14 +49,14 @@ $color-registry: (
     // ==========================================================================
 
 	// --- MAIN SEMANTIC COLORS ---
-    ( color: 'primary',          	text: 'light',  	link: 'inherit',
-        heading: 'inherit'
+    ( color: 'primary',          	text: 'light',  	link-light: 'inherit',
+        heading: 'inherit', link-dark: 'inherit'
     ),
-    ( color: 'secondary',        	text: 'light',  	link: 'inherit',
-        heading: 'inherit', footer-dark: 'hover-highlight'
+    ( color: 'secondary',        	text: 'light',  	link-light: 'inherit',
+        heading: 'inherit', footer-dark: 'hover-highlight', link-dark: 'inherit'
     ),
-    ( color: 'tertiary',         	text: 'light',  	link: 'inherit',
-        heading: 'inherit', footer-dark: 'hover-highlight'
+    ( color: 'tertiary',         	text: 'light',  	link-light: 'inherit',
+        heading: 'inherit', footer-dark: 'hover-highlight', link-dark: 'inherit'
     ),
 
     // --- MAIN ALT SEMANTIC COLORS ---
@@ -93,7 +93,7 @@ $color-registry: (
 
     // --- CORE CANVAS CONTRASTS ---
     ( color: 'base',                 text: 'contrast', heading: 'inherit' ),
-	( color: 'contrast',          	text: 'light-dark', link-light: 'highlight', 
+	( color: 'contrast',          	text: 'light-dark', link-light: 'highlight', link-very-light: 'highlight',
 			heading: 'inherit',		link-dark: 'highlight-alt' ),
 
     // --- NEUTRAL COLORS ---
@@ -141,7 +141,7 @@ $color-registry: (
     ),
 
     ( color: 'very-dark-gray',		text: 'light-dark',		heading-dark: 'dark',
-		link-light: 'highlight', 	link-dark: 'inherit',	footer: 'hover-highlight-alt'
+		link-light: 'highlight', 	link-dark: 'inherit',	link-very-light: 'highlight', footer: 'hover-highlight-alt'
 	),
     // ( color: 'very-dark-gray',		text: 'light-dark',		heading-dark: 'dark',
 	// 	link-light: 'lighten', 	link-dark: 'inherit',	footer: 'hover-highlight-alt'
@@ -150,15 +150,15 @@ $color-registry: (
     // --- DARK COLORS ---
     ( color: 'dark',			text: 'light',	link: 'highlight', heading: 'inherit', link-very-light: 'inherit' ),
     ( color: 'dark-alt',		text: 'light',	link: 'highlight', heading: 'inherit',
-    		footer: 'hover-highlight', link-very-light: 'inherit' ),
+			footer: 'hover-highlight', link-very-light: 'filter: saturate(0.45) brightness(2.55)' ),
 
     ( color: 'primary-dark',        text: 'light', 		link: 'highlight', heading: 'inherit',
             footer: 'hover-highlight', link-very-light: 'inherit' ),
     ( color: 'primary-dark-alt',    text: 'light', 		link: 'highlight', heading: 'inherit',
-    		footer: 'hover-highlight', link-very-light: 'inherit' ),
+			footer: 'hover-highlight', link-very-light: 'filter: saturate(0.20) brightness(2.70)' ),
     ( color: 'tertiary-dark',       text: 'light', 		link: 'highlight', heading: 'inherit', link-very-light: 'inherit' ),
     ( color: 'tertiary-dark-alt',   text: 'light', 		link: 'highlight', heading: 'inherit',
-    		footer: 'hover-highlight', link-very-light: 'inherit' ),
+			footer: 'hover-highlight', link-very-light: 'filter: saturate(0.15) brightness(2.75)' ),
         
     // --- VERY DARK COLORS ---
     ( color: 'not-quite-black',	text: 'light',	link: 'highlight', heading: 'inherit' ),
@@ -194,7 +194,7 @@ $color-registry: (
     ( color: 'dark-blue',         text: 'light',  	    link: 'inherit',    type: 'named' ),
 
     ( color: 'midnight-blue',     text: 'light',  	    link: 'inherit',    type: 'named' ),
-    ( color: 'dark-midnight-blue',text: 'light',  	    link: 'highlight', type: 'named' ),
+    ( color: 'dark-midnight-blue',text: 'light',  	    link: 'highlight',  type: 'named' ),
 
     // --- PURPLE NAMED COLORS ---
     ( color: 'very-light-purple', text: 'dark',         link: 'inherit',    type: 'named' ),

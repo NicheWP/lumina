@@ -18,8 +18,7 @@
 	// WordPress controls is-dark-theme using canvas luminance, not Lumina's mode.
 	function updateClasses() {
 		const classes = [
-			mode === 'dark' ? 'theme-dark-mode' : 'theme-light-mode',
-			mode === 'very-light' ? 'theme-very-light-mode' : null,
+			`theme-${ mode }-mode`,
 			scheme,
 			background,
 		].filter( Boolean );

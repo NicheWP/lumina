@@ -65,7 +65,7 @@ h1, h2, h3, h4, h5, h6) {
   color: var(--wp--preset--color--almost-black);
 }
 
-:where(:root) :where(body.theme-dark-mode) .has-very-dark-gray-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+:where(:root) :where(body.theme-dark-mode) :is(.has-primary-background-color, [style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :where(body.theme-dark-mode) :is(.has-secondary-background-color, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :where(body.theme-dark-mode) :is(.has-tertiary-background-color, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :where(body.theme-dark-mode) .has-very-dark-gray-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   color: inherit;
 }
 
@@ -86,11 +86,11 @@ h1, h2, h3, h4, h5, h6) {
   color: var(--wp--preset--color--highlight-alt);
 }
 
-:where(:root) :where(body.theme-dark-mode) .wp-block-post-content .has-very-dark-gray-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+:where(:root) :where(body.theme-dark-mode) .wp-block-post-content :is(.has-primary-background-color, [style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :where(body.theme-dark-mode) .wp-block-post-content :is(.has-secondary-background-color, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :where(body.theme-dark-mode) .wp-block-post-content :is(.has-tertiary-background-color, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :where(body.theme-dark-mode) .wp-block-post-content .has-very-dark-gray-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   text-decoration-line: underline;
 }
 
-:where(:root) :where(body.theme-dark-mode) .has-very-dark-gray-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+:where(:root) :where(body.theme-dark-mode) :is(.has-primary-background-color, [style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background):is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :where(body.theme-dark-mode) :is(.has-secondary-background-color, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background):is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :where(body.theme-dark-mode) :is(.has-tertiary-background-color, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background):is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :where(body.theme-dark-mode) .has-very-dark-gray-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   text-decoration-style: var(--wp--custom--link--special-style, dotted);
   text-decoration-line: underline;
 }

@@ -7,7 +7,7 @@
  * 
  * Directly queries global styles background color and custom theme settings to apply:
  *   1. Canvas Luminance:   is-dark-background | is-light-background (opt-in)
- *   2. Theme Engine Mode:  theme-dark-mode | theme-light-mode, plus theme-very-light-mode
+ *   2. Theme Engine Mode:  theme-dark-mode | theme-light-mode | theme-very-light-mode
  *   3. Color Scheme Variant: color-scheme-{$slug}
  * 
  * Transient keys are dynamically scoped per active theme/child-theme slug.
@@ -185,12 +185,7 @@ if ( ! function_exists( __NAMESPACE__ . '\add_body_classes' ) ) :
 			$classes[] = $theme_meta['bg_class'];
 		}
 		if ( ! empty( $theme_meta['mode_class'] ) ) {
-			$classes[] = 'dark' === $theme_meta['mode_class']
-				? 'theme-dark-mode'
-				: 'theme-light-mode';
-			if ( 'very-light' === $theme_meta['mode_class'] ) {
-				$classes[] = 'theme-very-light-mode';
-			}
+			$classes[] = 'theme-' . $theme_meta['mode_class'] . '-mode';
 		}
 		if ( ! empty( $theme_meta['scheme_class'] ) ) {
 			$classes[] = $theme_meta['scheme_class'];

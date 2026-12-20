@@ -76,20 +76,20 @@
 				);
 			}
 		}
+	}
 
 	/* ==========================================================================
 	   61 EDITOR VERY LIGHT COLOR STYLES: Set very light colors in the Editor
 	========================================================================== */
-		:where(body).theme-very-light-mode {
+	:where(body).theme-very-light-mode {
 
-			@each $entry in logic.color-entries() {
-				$color: map.get($entry, color);
-				$link: map.get($entry, link-very-light);
+		@each $entry in logic.color-entries() {
+			$color: map.get($entry, color);
+			$link: map.get($entry, link-very-light);
 
-				@if $link {
+			@if $link {
 
-					@include logic.apply-link-action($color: $color, $link: $link, $editor-styles: true);
-				}
+				@include logic.apply-link-action($color: $color, $link: $link, $editor-styles: true);
 			}
 		}
 	}

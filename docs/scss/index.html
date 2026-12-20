@@ -19,14 +19,14 @@
     // ==========================================================================
 
 	// --- MAIN SEMANTIC COLORS ---
-    ( color: &#39;primary&#39;,          	text: &#39;light&#39;,  	link: &#39;inherit&#39;,
-        heading: &#39;inherit&#39;
+    ( color: &#39;primary&#39;,          	text: &#39;light&#39;,  	link-light: &#39;inherit&#39;,
+        heading: &#39;inherit&#39;, link-dark: &#39;inherit&#39;
     ),
-    ( color: &#39;secondary&#39;,        	text: &#39;light&#39;,  	link: &#39;inherit&#39;,
-        heading: &#39;inherit&#39;, footer-dark: &#39;hover-highlight&#39;
+    ( color: &#39;secondary&#39;,        	text: &#39;light&#39;,  	link-light: &#39;inherit&#39;,
+        heading: &#39;inherit&#39;, footer-dark: &#39;hover-highlight&#39;, link-dark: &#39;inherit&#39;
     ),
-    ( color: &#39;tertiary&#39;,         	text: &#39;light&#39;,  	link: &#39;inherit&#39;,
-        heading: &#39;inherit&#39;, footer-dark: &#39;hover-highlight&#39;
+    ( color: &#39;tertiary&#39;,         	text: &#39;light&#39;,  	link-light: &#39;inherit&#39;,
+        heading: &#39;inherit&#39;, footer-dark: &#39;hover-highlight&#39;, link-dark: &#39;inherit&#39;
     ),
 
     // --- MAIN ALT SEMANTIC COLORS ---
@@ -63,7 +63,7 @@
 
     // --- CORE CANVAS CONTRASTS ---
     ( color: &#39;base&#39;,                 text: &#39;contrast&#39;, heading: &#39;inherit&#39; ),
-	( color: &#39;contrast&#39;,          	text: &#39;light-dark&#39;, link-light: &#39;highlight&#39;, 
+	( color: &#39;contrast&#39;,          	text: &#39;light-dark&#39;, link-light: &#39;highlight&#39;, link-very-light: &#39;highlight&#39;,
 			heading: &#39;inherit&#39;,		link-dark: &#39;highlight-alt&#39; ),
 
     // --- NEUTRAL COLORS ---
@@ -111,7 +111,7 @@
     ),
 
     ( color: &#39;very-dark-gray&#39;,		text: &#39;light-dark&#39;,		heading-dark: &#39;dark&#39;,
-		link-light: &#39;highlight&#39;, 	link-dark: &#39;inherit&#39;,	footer: &#39;hover-highlight-alt&#39;
+		link-light: &#39;highlight&#39;, 	link-dark: &#39;inherit&#39;,	link-very-light: &#39;highlight&#39;, footer: &#39;hover-highlight-alt&#39;
 	),
     // ( color: &#39;very-dark-gray&#39;,		text: &#39;light-dark&#39;,		heading-dark: &#39;dark&#39;,
 	// 	link-light: &#39;lighten&#39;, 	link-dark: &#39;inherit&#39;,	footer: &#39;hover-highlight-alt&#39;
@@ -120,15 +120,15 @@
     // --- DARK COLORS ---
     ( color: &#39;dark&#39;,			text: &#39;light&#39;,	link: &#39;highlight&#39;, heading: &#39;inherit&#39;, link-very-light: &#39;inherit&#39; ),
     ( color: &#39;dark-alt&#39;,		text: &#39;light&#39;,	link: &#39;highlight&#39;, heading: &#39;inherit&#39;,
-    		footer: &#39;hover-highlight&#39;, link-very-light: &#39;inherit&#39; ),
+			footer: &#39;hover-highlight&#39;, link-very-light: &#39;filter: saturate(0.45) brightness(2.55)&#39; ),
 
     ( color: &#39;primary-dark&#39;,        text: &#39;light&#39;, 		link: &#39;highlight&#39;, heading: &#39;inherit&#39;,
             footer: &#39;hover-highlight&#39;, link-very-light: &#39;inherit&#39; ),
     ( color: &#39;primary-dark-alt&#39;,    text: &#39;light&#39;, 		link: &#39;highlight&#39;, heading: &#39;inherit&#39;,
-    		footer: &#39;hover-highlight&#39;, link-very-light: &#39;inherit&#39; ),
+			footer: &#39;hover-highlight&#39;, link-very-light: &#39;filter: saturate(0.20) brightness(2.70)&#39; ),
     ( color: &#39;tertiary-dark&#39;,       text: &#39;light&#39;, 		link: &#39;highlight&#39;, heading: &#39;inherit&#39;, link-very-light: &#39;inherit&#39; ),
     ( color: &#39;tertiary-dark-alt&#39;,   text: &#39;light&#39;, 		link: &#39;highlight&#39;, heading: &#39;inherit&#39;,
-    		footer: &#39;hover-highlight&#39;, link-very-light: &#39;inherit&#39; ),
+			footer: &#39;hover-highlight&#39;, link-very-light: &#39;filter: saturate(0.15) brightness(2.75)&#39; ),
         
     // --- VERY DARK COLORS ---
     ( color: &#39;not-quite-black&#39;,	text: &#39;light&#39;,	link: &#39;highlight&#39;, heading: &#39;inherit&#39; ),
@@ -164,7 +164,7 @@
     ( color: &#39;dark-blue&#39;,         text: &#39;light&#39;,  	    link: &#39;inherit&#39;,    type: &#39;named&#39; ),
 
     ( color: &#39;midnight-blue&#39;,     text: &#39;light&#39;,  	    link: &#39;inherit&#39;,    type: &#39;named&#39; ),
-    ( color: &#39;dark-midnight-blue&#39;,text: &#39;light&#39;,  	    link: &#39;highlight&#39;, type: &#39;named&#39; ),
+    ( color: &#39;dark-midnight-blue&#39;,text: &#39;light&#39;,  	    link: &#39;highlight&#39;,  type: &#39;named&#39; ),
 
     // --- PURPLE NAMED COLORS ---
     ( color: &#39;very-light-purple&#39;, text: &#39;dark&#39;,         link: &#39;inherit&#39;,    type: &#39;named&#39; ),
@@ -481,11 +481,11 @@
 		$heading:   map.get($config, heading);
 		$link:   	map.get($config, link);
 		
-		// Always need to add :where(:root) in the global space to override parent theme
+		// Always need to add :where(:root) in the global space to override core WordPress
 		$root: true; 
 
 		// Only apply static global contrast settings here. Dynamic adaptive 
-		// colors (&#39;dark-light&#39;, &#39;light-dark&#39;) are handled by Pass 2 &amp; Pass 3.
+		// colors (&#39;dark-light&#39;, &#39;light-dark&#39;) are handled by Pass 3 &amp; Pass 4.
 		@if $text == &#39;light&#39; {
 
 			@include logic.apply-contrast-color($color, &#39;light&#39;, $root);
@@ -556,17 +556,17 @@
 	   	  color schemes.
 	========================================================================== */
 
-	:where(:root) :where(body.theme-light-mode) {
+	@each $entry in logic.color-entries() {
+		$config: 		map.merge(logic.$color-defaults, $entry);
+		$color:  		map.get($config, color);
+		$text:   		map.get($config, text);
+		$heading-light: map.get($config, heading-light);
+		$link-light: 	map.get($config, link-light);
+		$footer: 		map.get($config, footer);
 
-		@each $entry in logic.color-entries() {
-			$config: 		map.merge(logic.$color-defaults, $entry);
-			$color:  		map.get($config, color);
-			$text:   		map.get($config, text);    
-			$heading-light: map.get($config, heading-light);    
-			$link-light: 	map.get($config, link-light);    
-			$footer: 		map.get($config, footer);
+		$selectors: logic.build-selector-list($color);
 
-			$selectors: logic.build-selector-list($color);
+		:where(:root) :where(body:not(.theme-dark-mode)) {
 	
 			@if $text == &#39;dark-light&#39; {
 
@@ -583,21 +583,21 @@
 				@include logic.apply-heading-action($color, $heading-light);
 			}
 			
-			@if $link-light {
-
-				@include logic.apply-link-action(
-					$color: $color, 
-					$link: $link-light, 
-					$remove-underline: true,
-					$root: false
-				);
-			}
-	
 			@if $footer {
 
 				@include logic.apply-footer-action($selectors, $footer);
 			}
+		}
 
+		@if $link-light {
+			:where(:root) :where(body.theme-light-mode) {
+				@include logic.apply-link-action(
+					$color: $color,
+					$link: $link-light,
+					$remove-underline: true,
+					$root: false
+				);
+			}
 		}
 	}
 
@@ -778,20 +778,20 @@
 				);
 			}
 		}
+	}
 
 	/* ==========================================================================
 	   61 EDITOR VERY LIGHT COLOR STYLES: Set very light colors in the Editor
 	========================================================================== */
-		:where(body).theme-very-light-mode {
+	:where(body).theme-very-light-mode {
 
-			@each $entry in logic.color-entries() {
-				$color: map.get($entry, color);
-				$link: map.get($entry, link-very-light);
+		@each $entry in logic.color-entries() {
+			$color: map.get($entry, color);
+			$link: map.get($entry, link-very-light);
 
-				@if $link {
+			@if $link {
 
-					@include logic.apply-link-action($color: $color, $link: $link, $editor-styles: true);
-				}
+				@include logic.apply-link-action($color: $color, $link: $link, $editor-styles: true);
 			}
 		}
 	}

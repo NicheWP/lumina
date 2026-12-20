@@ -19,15 +19,15 @@ Source: `theme.json`
 | Primary Alt (Burnished Ochre 32%) | primary-alt | hsl(34, 34%, 32%) |
 | Secondary Alt (Storm Navy 34%) | secondary-alt | hsl(206, 26%, 34%) |
 | Tertiary Alt (Deep Alpine Sage 32%) | tertiary-alt | hsl(154, 26%, 32%) |
-| Primary Dark (Antique Gold Deep 22%) | primary-dark | hsl(34, 34%, 22%) |
-| Primary Dark Alt (Antique Gold Abyssal 14%) | primary-dark-alt | hsl(34, 34%, 14%) |
-| Dark (Midnight Blue 22%) | dark | hsl(208, 21%, 22%) |
-| Dark Alt (Midnight Blue Deep 16%) | dark-alt | hsl(209, 24%, 16%) |
-| Tertiary Dark (Deep Alpine Sage 22%) | tertiary-dark | hsl(154, 24%, 22%) |
-| Tertiary Dark Alt (Abyssal Sage 14%) | tertiary-dark-alt | hsl(154, 26%, 14%) |
+| Primary Dark (Antique Gold Deep 26%) | primary-dark | hsl(34, 34%, 26%) |
+| Primary Dark Alt (Antique Gold Abyssal 20%) | primary-dark-alt | hsl(34, 34%, 20%) |
+| Dark (Midnight Blue 28%) | dark | hsl(208, 21%, 28%) |
+| Dark Alt (Midnight Blue Deep 21%) | dark-alt | hsl(209, 24%, 21%) |
+| Tertiary Dark (Deep Alpine Sage 26%) | tertiary-dark | hsl(154, 24%, 26%) |
+| Tertiary Dark Alt (Abyssal Sage 20%) | tertiary-dark-alt | hsl(154, 26%, 20%) |
 | Highlight (Electric Sage Links) | highlight | hsl(154, 65%, 68%) |
 | Highlight Alt (Vivid Pine Links) | highlight-alt | hsl(150, 88%, 21.5%) |
-| Highlight Accent (Luminescent Sky Links) | highlight-accent | hsl(206, 75%, 68%) |
+| Highlight Accent (Luminescent Sky Links) | highlight-accent | hsl(206, 75%, 90%) |
 | Highlight Alt (Deep Sky Links) | highlight-accent-alt | hsl(206, 65%, 35.5%) |
 | Neutral (Warm Sand 94%) | neutral | hsl(40, 18%, 94%) |
 | Neutral Alt (Sand 88%) | neutral-alt | hsl(40, 15%, 88%) |
@@ -59,15 +59,15 @@ Source: `styles/colors/110-elements.json`
 | Primary Alt (Deep Alpine Sage 32%) | primary-alt | hsl(154, 26%, 32%) |
 | Secondary Alt (Storm Navy 34%) | secondary-alt | hsl(206, 26%, 34%) |
 | Tertiary Alt (Burnished Ochre 32%) | tertiary-alt | hsl(34, 34%, 32%) |
-| Primary Dark (Crisp Sage Deep 22%) | primary-dark | hsl(154, 26%, 22%) |
-| Primary Dark Alt (Crisp Sage Abyssal 14%) | primary-dark-alt | hsl(154, 28%, 14%) |
-| Dark (Midnight Blue 22%) | dark | hsl(208, 21%, 22%) |
-| Dark Alt (Midnight Blue 16%) | dark-alt | hsl(209, 24%, 16%) |
-| Dark Accent (Antique Gold Deep 22%) | tertiary-dark | hsl(34, 34%, 22%) |
-| Dark Accent Alt (Antique Gold Abyssal 14%) | tertiary-dark-alt | hsl(34, 34%, 14%) |
+| Primary Dark (Crisp Sage Deep 26%) | primary-dark | hsl(154, 24%, 26%) |
+| Primary Dark Alt (Crisp Sage Abyssal 20%) | primary-dark-alt | hsl(154, 26%, 20%) |
+| Dark (Midnight Blue 28%) | dark | hsl(208, 21%, 28%) |
+| Dark Alt (Midnight Blue 21%) | dark-alt | hsl(209, 24%, 21%) |
+| Dark Accent (Antique Gold Deep 26%) | tertiary-dark | hsl(34, 34%, 26%) |
+| Dark Accent Alt (Antique Gold Abyssal 20%) | tertiary-dark-alt | hsl(34, 34%, 20%) |
 | Highlight (Electric Sage Links) | highlight | hsl(154, 65%, 68%) |
 | Highlight Alt (Vivid Pine Links) | highlight-alt | hsl(150, 88%, 21.5%) |
-| Highlight Accent (Luminescent Ochre Links) | highlight-accent | hsl(34, 80%, 72%) |
+| Highlight Accent (Luminescent Ochre Links) | highlight-accent | hsl(34, 80%, 87%) |
 | Highlight Accent Alt (Deep Ochre Links) | highlight-accent-alt | hsl(34, 75%, 29%) |
 | Neutral (Warm Sand 94%) | neutral | hsl(40, 18%, 94%) |
 | Neutral Alt (Sand 88%) | neutral-alt | hsl(40, 15%, 88%) |
@@ -102,15 +102,15 @@ Source: `styles/colors/120-horizon.json`
 | Primary Alt (Deep Coastal Terracotta 32%) | primary-alt | hsl(18, 40%, 32%) |
 | Secondary Alt (Storm Navy 34%) | secondary-alt | hsl(206, 26%, 34%) |
 | Tertiary Alt (Burnished Ochre 32%) | tertiary-alt | hsl(34, 34%, 32%) |
-| Primary Dark (Coastal Terracotta Deep 22%) | primary-dark | hsl(18, 38%, 22%) |
-| Primary Dark Alt (Coastal Terracotta Abyssal 14%) | primary-dark-alt | hsl(18, 40%, 14%) |
-| Dark (Midnight Blue 22%) | dark | hsl(208, 21%, 22%) |
-| Dark Alt (Midnight Blue 16%) | dark-alt | hsl(209, 24%, 16%) |
-| Dark Accent (Antique Gold Deep 22%) | tertiary-dark | hsl(34, 34%, 22%) |
-| Dark Accent Alt (Antique Gold Abyssal 14%) | tertiary-dark-alt | hsl(34, 34%, 14%) |
-| Highlight Links (Luminescent Sky) | highlight | hsl(206, 75%, 68%) |
+| Primary Dark (Coastal Terracotta Deep 28%) | primary-dark | hsl(18, 38%, 28%) |
+| Primary Dark Alt (Coastal Terracotta Abyssal 21%) | primary-dark-alt | hsl(18, 40%, 21%) |
+| Dark (Midnight Blue 28%) | dark | hsl(208, 21%, 28%) |
+| Dark Alt (Midnight Blue 21%) | dark-alt | hsl(209, 24%, 21%) |
+| Dark Accent (Antique Gold Deep 26%) | tertiary-dark | hsl(34, 34%, 26%) |
+| Dark Accent Alt (Antique Gold Abyssal 20%) | tertiary-dark-alt | hsl(34, 34%, 20%) |
+| Highlight Links (Luminescent Sky) | highlight | hsl(206, 75%, 82%) |
 | Highlight Links Alt (Deep Sky Links) | highlight-alt | hsl(206, 65%, 34%) |
-| Highlight Accent (Luminescent Terracotta Links) | highlight-accent | hsl(18, 75%, 72%) |
+| Highlight Accent (Luminescent Terracotta Links) | highlight-accent | hsl(18, 75%, 83%) |
 | Highlight Accent Alt (Deep Terracotta Links) | highlight-accent-alt | hsl(18, 65%, 36%) |
 | Neutral (Warm Sand 94%) | neutral | hsl(40, 18%, 94%) |
 | Neutral Alt (Sand 88%) | neutral-alt | hsl(40, 15%, 88%) |
@@ -133,24 +133,24 @@ Source: `styles/colors/210-heritage.json`
 
 | name | slug | color |
 | --- | --- | --- |
-| Primary (Patina Crimson 34%) | primary | hsl(0, 18%, 34%) |
+| Primary (Patina Crimson 40%) | primary | hsl(0, 18%, 40%) |
 | Secondary (Aged Brass 38%) | secondary | hsl(38, 38%, 38%) |
-| Tertiary (Midnight Blue 30%) | tertiary | hsl(208, 22%, 30%) |
+| Tertiary (Midnight Blue 39%) | tertiary | hsl(208, 22%, 39%) |
 | Primary Subtle (Warm Terracotta Linen 92%) | primary-subtle | hsl(14, 22%, 92%) |
 | Secondary Subtle (Whisper Brass 91%) | secondary-subtle | hsl(38, 20%, 91%) |
 | Tertiary Subtle (Whisper Midnight Slate 91%) | tertiary-subtle | hsl(208, 20%, 91%) |
-| Primary Alt (Shadow Crimson 24%) | primary-alt | hsl(0, 18%, 24%) |
+| Primary Alt (Shadow Crimson 35%) | primary-alt | hsl(0, 18%, 35%) |
 | Secondary Alt (Burnished Brass 30%) | secondary-alt | hsl(38, 40%, 30%) |
-| Tertiary Alt (Abyssal Midnight 20%) | tertiary-alt | hsl(208, 24%, 20%) |
-| Primary Dark (Patina Crimson Deep 22%) | primary-dark | hsl(0, 22%, 22%) |
-| Primary Dark Alt (Patina Crimson Abyssal 14%) | primary-dark-alt | hsl(0, 24%, 14%) |
-| Dark (Secondary Aged Brass 22%) | dark | hsl(38, 30%, 22%) |
-| Dark Alt (Abyssal Brass Deep 14%) | dark-alt | hsl(38, 32%, 14%) |
-| Dark Accent (Midnight 22%) | tertiary-dark | hsl(208, 21%, 22%) |
-| Dark Accent Alt (Abyssal Midnight Deep 16%) | tertiary-dark-alt | hsl(209, 24%, 16%) |
-| Highlight (Patina Rose Links) | highlight | hsl(0, 32%, 78%) |
+| Tertiary Alt (Abyssal Midnight 34%) | tertiary-alt | hsl(208, 24%, 34%) |
+| Primary Dark (Patina Crimson Deep 31%) | primary-dark | hsl(0, 22%, 31%) |
+| Primary Dark Alt (Patina Crimson Abyssal 23%) | primary-dark-alt | hsl(0, 24%, 23%) |
+| Dark (Secondary Aged Brass 26%) | dark | hsl(38, 30%, 26%) |
+| Dark Alt (Abyssal Brass Deep 20%) | dark-alt | hsl(38, 32%, 20%) |
+| Dark Accent (Midnight 29%) | tertiary-dark | hsl(208, 21%, 29%) |
+| Dark Accent Alt (Abyssal Midnight Deep 22%) | tertiary-dark-alt | hsl(209, 24%, 22%) |
+| Highlight (Patina Rose Links) | highlight | hsl(0, 32%, 85%) |
 | Highlight Alt (Muted Patina Crimson Links) | highlight-alt | hsl(0, 26%, 36%) |
-| Highlight Accent (Luminescent Sky Glow Links) | highlight-accent | hsl(206, 80%, 72%) |
+| Highlight Accent (Luminescent Sky Glow Links) | highlight-accent | hsl(206, 80%, 83%) |
 | Highlight Accent Alt (Deep Sky Links) | highlight-accent-alt | hsl(206, 65%, 34.5%) |
 | Neutral (Warm Sand 94%) | neutral | hsl(40, 18%, 94%) |
 | Neutral Alt (Sand 88%) | neutral-alt | hsl(40, 15%, 88%) |
@@ -422,15 +422,15 @@ Source: `styles/colors/910-default-all.json`
 | Primary Alt (Burnished Ochre 32%) | primary-alt | hsl(34, 34%, 32%) |
 | Secondary Alt (Storm Navy 34%) | secondary-alt | hsl(206, 26%, 34%) |
 | Tertiary Alt (Deep Alpine Sage 32%) | tertiary-alt | hsl(154, 26%, 32%) |
-| Primary Dark (Antique Gold Deep 22%) | primary-dark | hsl(34, 34%, 22%) |
-| Primary Dark Alt (Antique Gold Abyssal 14%) | primary-dark-alt | hsl(34, 34%, 14%) |
-| Dark (Midnight Blue 22%) | dark | hsl(208, 21%, 22%) |
-| Dark Alt (Midnight Blue Deep 16%) | dark-alt | hsl(209, 24%, 16%) |
-| Tertiary Dark (Deep Alpine Sage 22%) | tertiary-dark | hsl(154, 24%, 22%) |
-| Tertiary Dark Alt (Abyssal Sage 14%) | tertiary-dark-alt | hsl(154, 26%, 14%) |
+| Primary Dark (Antique Gold Deep 26%) | primary-dark | hsl(34, 34%, 26%) |
+| Primary Dark Alt (Antique Gold Abyssal 20%) | primary-dark-alt | hsl(34, 34%, 20%) |
+| Dark (Midnight Blue 28%) | dark | hsl(208, 21%, 28%) |
+| Dark Alt (Midnight Blue Deep 21%) | dark-alt | hsl(209, 24%, 21%) |
+| Tertiary Dark (Deep Alpine Sage 26%) | tertiary-dark | hsl(154, 24%, 26%) |
+| Tertiary Dark Alt (Abyssal Sage 20%) | tertiary-dark-alt | hsl(154, 26%, 20%) |
 | Highlight (Electric Sage for Dark BG) | highlight | hsl(154, 65%, 68%) |
 | Highlight Alt (Vivid Pine Links) | highlight-alt | hsl(150, 88%, 21.5%) |
-| Highlight (Luminescent Sky Links) | highlight-accent | hsl(206, 75%, 68%) |
+| Highlight (Luminescent Sky Links) | highlight-accent | hsl(206, 75%, 90%) |
 | Highlight Alt (Deep Sky Links) | highlight-accent-alt | hsl(206, 65%, 35.5%) |
 | Neutral (Warm Sand 94%) | neutral | hsl(40, 18%, 94%) |
 | Neutral Alt (Sand 88%) | neutral-alt | hsl(40, 15%, 88%) |
@@ -447,7 +447,7 @@ Source: `styles/colors/910-default-all.json`
 | Primary Subtle Alt (Parchment 83%) | primary-subtle-alt | hsl(34, 16%, 83%) |
 | Secondary Subtle Alt (Sky 83%) | secondary-subtle-alt | hsl(206, 18%, 83%) |
 | Tertiary Subtle Alt (Sage 83%) | tertiary-subtle-alt | hsl(154, 16%, 83%) |
-| Highlight Secondary (Luminescent Sky Links) | highlight-accent-2 | hsl(206, 80%, 72%) |
+| Highlight Secondary (Luminescent Sky Links) | highlight-accent-2 | hsl(206, 80%, 92%) |
 | Highlight Secondary Alt (Deep Sky Links) | highlight-accent-2-alt | hsl(206, 65%, 36%) |
 | Deep Green (Forest Sage 20%) | deep-green | hsl(170, 45%, 20%) |
 | Deep Green Alt (Rich Green 15%) | deep-green-alt | hsl(170, 50%, 15%) |

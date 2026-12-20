@@ -18,7 +18,7 @@ function setThemeStyles( style, mode, scheme, background ) {
 	}`;
 }
 
-function createCanvas( trackBackground = false ) {
+function createCanvas( trackBackground = false, initialMode = 'light' ) {
 	const iframe = document.createElement( 'iframe' );
 	document.body.appendChild( iframe );
 	const canvas = iframe.contentWindow;
@@ -26,13 +26,13 @@ function createCanvas( trackBackground = false ) {
 	canvas.document.head.appendChild( style );
 	canvas.document.body.className = 'block-editor-iframe__body editor-styles-wrapper';
 	canvas.luminaEditorBodyClasses = [
-		'theme-light-mode',
+		`theme-${ initialMode }-mode`,
 		'color-scheme-elements',
 	];
 	if ( trackBackground ) {
 		canvas.luminaEditorBodyClasses.push( 'is-light-background' );
 	}
-	setThemeStyles( style, 'light', 'elements', 'rgb(249, 247, 246)' );
+	setThemeStyles( style, initialMode, 'elements', 'rgb(249, 247, 246)' );
 	canvas.eval( script );
 	return { iframe, canvas, style };
 }
@@ -90,7 +90,7 @@ test( 'uses the base mode when previewing named color schemes', async () => {
 
 	setThemeStyles( style, 'very-light_named', 'named-light', 'rgb(249, 247, 246)' );
 	await waitForStyles();
-	expect( classes.contains( 'theme-light-mode' ) ).toBe( true );
+	expect( classes.contains( 'theme-light-mode' ) ).toBe( false );
 	expect( classes.contains( 'theme-dark-mode' ) ).toBe( false );
 	expect( classes.contains( 'theme-very-light-mode' ) ).toBe( true );
 
@@ -98,6 +98,15 @@ test( 'uses the base mode when previewing named color schemes', async () => {
 	await waitForStyles();
 	expect( classes.contains( 'theme-light-mode' ) ).toBe( true );
 	expect( classes.contains( 'theme-very-light-mode' ) ).toBe( false );
+} );
+
+test( 'initializes the editor in very-light mode without a light-mode class', async () => {
+	const { canvas } = createCanvas( false, 'very-light' );
+	await waitForStyles();
+	const classes = canvas.document.body.classList;
+	expect( classes.contains( 'theme-very-light-mode' ) ).toBe( true );
+	expect( classes.contains( 'theme-light-mode' ) ).toBe( false );
+	expect( classes.contains( 'theme-dark-mode' ) ).toBe( false );
 } );
 
 test( 'preserves WordPress dark-theme class and handles canvas body replacement', async () => {

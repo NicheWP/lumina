@@ -26,17 +26,17 @@
 	   	  color schemes.
 	========================================================================== */
 
-	:where(:root) :where(body.theme-light-mode) {
+	@each $entry in logic.color-entries() {
+		$config: 		map.merge(logic.$color-defaults, $entry);
+		$color:  		map.get($config, color);
+		$text:   		map.get($config, text);
+		$heading-light: map.get($config, heading-light);
+		$link-light: 	map.get($config, link-light);
+		$footer: 		map.get($config, footer);
 
-		@each $entry in logic.color-entries() {
-			$config: 		map.merge(logic.$color-defaults, $entry);
-			$color:  		map.get($config, color);
-			$text:   		map.get($config, text);    
-			$heading-light: map.get($config, heading-light);    
-			$link-light: 	map.get($config, link-light);    
-			$footer: 		map.get($config, footer);
+		$selectors: logic.build-selector-list($color);
 
-			$selectors: logic.build-selector-list($color);
+		:where(:root) :where(body:not(.theme-dark-mode)) {
 	
 			@if $text == 'dark-light' {
 
@@ -53,21 +53,21 @@
 				@include logic.apply-heading-action($color, $heading-light);
 			}
 			
-			@if $link-light {
-
-				@include logic.apply-link-action(
-					$color: $color, 
-					$link: $link-light, 
-					$remove-underline: true,
-					$root: false
-				);
-			}
-	
 			@if $footer {
 
 				@include logic.apply-footer-action($selectors, $footer);
 			}
+		}
 
+		@if $link-light {
+			:where(:root) :where(body.theme-light-mode) {
+				@include logic.apply-link-action(
+					$color: $color,
+					$link: $link-light,
+					$remove-underline: true,
+					$root: false
+				);
+			}
 		}
 	}
 
