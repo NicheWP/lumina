@@ -593,56 +593,54 @@
 	   	  color schemes.
 	========================================================================== */
 
-	// :where(:root) :where(body.theme-dark-mode) {
-	// :root :where(body.theme-dark-mode) {
 	
-		@each $entry in logic.color-entries() {
-			$config:       		map.merge(logic.$color-defaults, $entry);
-			$color:        		map.get($config, color);
-			$text:   			map.get($config, text);    
-			$link-dark:    		map.get($config, link-dark);
-			$heading-dark: 		map.get($config, heading-dark);
-			$footer-dark: 		map.get($config, footer-dark);
+	@each $entry in logic.color-entries() {
+		$config:       		map.merge(logic.$color-defaults, $entry);
+		$color:        		map.get($config, color);
+		$text:   			map.get($config, text);    
+		$link-dark:    		map.get($config, link-dark);
+		$heading-dark: 		map.get($config, heading-dark);
+		$footer-dark: 		map.get($config, footer-dark);
 
-			$selectors: logic.build-selector-list($color);
+		$selectors: logic.build-selector-list($color);
 
-			:root :where(body.theme-dark-mode) {
+		// Always need to add :root to contrast color to override core WordPress
+		:root :where(body.theme-dark-mode) {
 
-				@if $text == &#39;dark-light&#39; {
+			@if $text == &#39;dark-light&#39; {
 
-					@include logic.apply-contrast-color($color, &#39;light&#39;);
-									
-				} @else if $text == &#39;light-dark&#39; {
+				@include logic.apply-contrast-color($color, &#39;light&#39;);
+								
+			} @else if $text == &#39;light-dark&#39; {
 
-					@include logic.apply-contrast-color($color, &#39;dark&#39;);
-					// @include logic.apply-heading-action($color, &#39;dark&#39;);							
-				}        
+				@include logic.apply-contrast-color($color, &#39;dark&#39;);
+			}        
+		}
+
+		:where(body.theme-dark-mode) {
+
+			@if $heading-dark {
+
+				@include logic.apply-heading-action($color, $heading-dark);
 			}
+	
+			@if $link-dark {
 
-			:where(body.theme-dark-mode) {
-
-				@if $heading-dark {
-
-					@include logic.apply-heading-action($color, $heading-dark);
-				}
-		
-				@if $link-dark {
-
-					@include logic.apply-link-action(
-						$color: $color, 
-						$link: $link-dark, 
-						$remove-underline: true,
-						$root: false
-					);
-				}
+				@include logic.apply-link-action(
+					$color: $color, 
+					$link: $link-dark, 
+					$remove-underline: true,
+					$root: false
+				);
+			}
+			
+			@if $footer-dark {
 				
-				@if $footer-dark {
-					
-					@include logic.apply-footer-action($selectors, $footer-dark);
-				}
+				@include logic.apply-footer-action($selectors, $footer-dark);
 			}
 		}
-	 }" data-collapsed="@mixin apply-colors-dark-mode() { ... }"><code>@mixin apply-colors-dark-mode() { ... }</code></pre></div><h3 class="item__sub-heading">Description</h3><div class="item__description"><p>Pass 4 of 6-Pass Colors Engine: Applies text, heading, link, and footer action overrides for dark-mode theme contexts.</p></div><h3 class="item__sub-heading">Parameters</h3><p>None.</p><h3 class="item__sub-heading">Output</h3><div class="item__description"><p>Generates dark-mode scoped contrast, heading action, link color, and footer-dark action rules</p></div><h3 class="item__sub-heading">Requires</h3><ul class="list-unstyled"><li class="item__description item__description--inline"><span class="item__cross-type">[function]</span> <a href="#colors logic-function-color-entries"><code>color-entries</code></a></li><li class="item__description item__description--inline"><span class="item__cross-type">[function]</span> <a href="#colors logic-function-build-selector-list"><code>build-selector-list</code></a></li><li class="item__description item__description--inline"><span class="item__cross-type">[variable]</span> <a href="#colors configuration-variable-color-defaults"><code>color-defaults</code></a></li></ul></section><section class="main__item container item" id="colors modules-mixin-apply-colors-named"><h3 class="item__heading"><a class="item__name" href="#colors modules-mixin-apply-colors-named">apply-colors-named</a></h3><div class="item__code-wrapper"><pre class="item__code item__code--togglable language-scss" data-current-state="collapsed" data-expanded="@mixin apply-colors-named() { 
+	}
+ }" data-collapsed="@mixin apply-colors-dark-mode() { ... }"><code>@mixin apply-colors-dark-mode() { ... }</code></pre></div><h3 class="item__sub-heading">Description</h3><div class="item__description"><p>Pass 4 of 6-Pass Colors Engine: Applies text, heading, link, and footer action overrides for dark-mode theme contexts.</p></div><h3 class="item__sub-heading">Parameters</h3><p>None.</p><h3 class="item__sub-heading">Output</h3><div class="item__description"><p>Generates dark-mode scoped contrast, heading action, link color, and footer-dark action rules</p></div><h3 class="item__sub-heading">Requires</h3><ul class="list-unstyled"><li class="item__description item__description--inline"><span class="item__cross-type">[function]</span> <a href="#colors logic-function-color-entries"><code>color-entries</code></a></li><li class="item__description item__description--inline"><span class="item__cross-type">[function]</span> <a href="#colors logic-function-build-selector-list"><code>build-selector-list</code></a></li><li class="item__description item__description--inline"><span class="item__cross-type">[variable]</span> <a href="#colors configuration-variable-color-defaults"><code>color-defaults</code></a></li></ul></section><section class="main__item container item" id="colors modules-mixin-apply-colors-named"><h3 class="item__heading"><a class="item__name" href="#colors modules-mixin-apply-colors-named">apply-colors-named</a></h3><div class="item__code-wrapper"><pre class="item__code item__code--togglable language-scss" data-current-state="collapsed" data-expanded="@mixin apply-colors-named() { 
 
 	/* ==========================================================================
 	   50 NAMED COLORS: Apply text, heading, and link colors for named
