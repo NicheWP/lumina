@@ -26,14 +26,6 @@
 	   10 GLOBAL COLORS: Set colors regardless of light or dark mode
 	========================================================================== */
 
-	// Handle defaults for our custom block styles that add background color	
-// 	.is-style-rounded-border,
-// 	.is-style-rounded-corners,
-// 	.is-style-thick-rounded-border {
-// // 		background-color: var(--wp--preset--color--neutral);
-// 		color: var(--wp--preset--color--contrast);
-// 	}
-
 	// Loop through the colors and output CSS
 	@each $entry in logic.color-entries() {
 		$config: 	map.merge(logic.$color-defaults, $entry);
@@ -42,42 +34,33 @@
 		$heading:   map.get($config, heading);
 		$link:   	map.get($config, link);
 		
-		// Always need to add :where(:root) in the global space to override core WordPress
+		// Always need to add :root to contrast color to override core WordPress
 		$root: true; 
+		// $root: false;
 
 		// Only apply static global contrast settings here. Dynamic adaptive 
 		// colors ('dark-light', 'light-dark') are handled by Pass 3 & Pass 4.
-		@if $text == 'light' {
-
-			@include logic.apply-contrast-color($color, 'light', $root);
-            
-		} @else if $text == 'dark' {
-
-			@include logic.apply-contrast-color($color, 'dark', $root);
-
-		} @else if $text == 'no-fallback' or $text == 'base' or $text == 'contrast' {
+		@if $text != 'light-dark' and $text != 'dark-light' {
 
 			@include logic.apply-contrast-color($color, $text, $root);
 		}
 
-		// Handle heading override in the global space
+		// Handle heading override in the global space. :root not needed.
 		@if $heading {
 
 			@include logic.apply-heading-action(
 				$color: $color, 
 				$heading: $heading, 
-				$root: $root
 			);
 		}
 		
-		// If link color, then apply it in the global space
+		// If link color, then apply it in the global space. :root not needed.
 		@if $link {
 
 			@include logic.apply-link-action(
 				$color: $color, 
 				$link: $link, 
 				// $remove-underline: true,
-				$root: $root
 			);
 		}
 	}

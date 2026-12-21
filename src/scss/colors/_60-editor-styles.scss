@@ -17,7 +17,7 @@
 ///		Gutenberg block editor styles.
 ///
 /// @group Colors Modules
-/// @output Generates editor-scoped resting and interaction link overrides
+/// @output Generates editor-scoped interaction and site-title link overrides
 ///		across registered color entries
 @mixin build-editor-color-overrides() {
 
@@ -33,17 +33,9 @@
 		$link-light: map.get($map, link-light);
 		$link-dark: 	map.get($map, link-dark);
 
-		// Neutralize Gutenberg global interaction styles where we are overriding
-		// the link color. This is only needed in the Editor due to WordPress 
-		// using very high specificity on this. 
+		// Override later Gutenberg global interaction styles where link colors differ.
 		@if $link {
 			
-			// @if $link == 'highlight' {
-			// 	#{logic.build-selector-list($color)} .wp-block-site-title :where(a:not(#{logic.$excluded-links})) {
-			// 		color: var(--wp--preset--color--highlight);
-			// 	}
-			// }
-
 			@include logic.apply-link-action(
 				$color: $color, 
 				$link: $link, 
@@ -73,6 +65,39 @@
 					$color: $color,
 					$link: $link-dark,
 					$editor-styles: true
+				);
+			}
+		}
+
+		// Keep mode scopes disjoint so they need no extra specificity.
+		$site-title-modes: (light: $link-light, dark: $link-dark);
+		@if map.get($map, type) != 'named' {
+			$site-title-modes: map.merge($site-title-modes, (very-light: map.get($map, link-very-light)));
+		}
+		$site-title-global: 'body';
+
+		@each $mode, $mode-link in $site-title-modes {
+			@if $mode-link {
+				$site-title-global: '#{$site-title-global}:not(.theme-#{$mode}-mode)';
+
+				:where(body.theme-#{$mode}-mode) {
+					@include logic.apply-link-action(
+						$color: $color,
+						$link: $mode-link,
+						$editor-styles: true,
+						$editor-site-title: true
+					);
+				}
+			}
+		}
+
+		@if $link {
+			:where(#{$site-title-global}) {
+				@include logic.apply-link-action(
+					$color: $color,
+					$link: $link,
+					$editor-styles: true,
+					$editor-site-title: true
 				);
 			}
 		}

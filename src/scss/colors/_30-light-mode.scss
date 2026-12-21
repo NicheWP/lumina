@@ -10,7 +10,7 @@
 //*-----------------------------------------------------------------------------
 
 //*-----------------------------------------------------------------------------
-// # PASS 3: LIGHT THEME CONTEXT
+// # PASS 3: LIGHT AND VERY-LIGHT THEME CONTEXT
 // # Text, headings, and links default to dark in light mode
 // -----------------------------------------------------------------------------*/
 /// Pass 3 of 6-Pass Colors Engine: Applies text, heading, link, and footer 
@@ -36,7 +36,8 @@
 
 		$selectors: logic.build-selector-list($color);
 
-		:where(:root) :where(body:not(.theme-dark-mode)) {
+		// Always need to add :root to contrast color to override core WordPress
+		:root :where(body:not(.theme-dark-mode)) {
 	
 			@if $text == 'dark-light' {
 
@@ -45,27 +46,36 @@
 			} @else if $text == 'light-dark' {
 
 				@include logic.apply-contrast-color($color, 'light');
-				@include logic.apply-heading-action($color, 'light');
 			}
-			
+		}
+
+		// Heading and footer overrides apply to light-mode and very-light-mode.
+		// :root not needed.
+		:where(body:not(.theme-dark-mode)) {
+
 			@if $heading-light {
 
 				@include logic.apply-heading-action($color, $heading-light);
 			}
 			
+			// TO-DO: Change this to $footer-light
 			@if $footer {
 
 				@include logic.apply-footer-action($selectors, $footer);
 			}
 		}
 
+		// Link overrides apply *separately* to light-mode and very-light-mode.
+		// :root not needed.
 		@if $link-light {
-			:where(:root) :where(body.theme-light-mode) {
+
+			:where(body.theme-light-mode) {
+
 				@include logic.apply-link-action(
 					$color: $color,
 					$link: $link-light,
-					$remove-underline: true,
-					$root: false
+					// $remove-underline: true,
+					// $root: false
 				);
 			}
 		}
@@ -76,7 +86,11 @@
 	   	  very-light mode color schemes.
 	========================================================================== */
 
-	:where(:root) :where(body.theme-very-light-mode) {
+	// Link overrides apply *separately* to light-mode and very-light-mode.
+	// :root not needed.
+	// :where(:root) :where(body.theme-very-light-mode) {
+	// :root :where(body.theme-very-light-mode) {
+	:where(body.theme-very-light-mode) {
 
 		@each $entry in logic.color-entries() {
 			$color: map.get($entry, color);
@@ -84,7 +98,10 @@
 
 			@if $very-light-link {
 
-				@include logic.apply-link-action($color: $color, $link: $very-light-link);
+				@include logic.apply-link-action(
+					$color: $color, 
+					$link: $very-light-link
+				);
 			}
 		}
 	}

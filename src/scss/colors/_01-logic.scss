@@ -212,7 +212,7 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 	$root-prefix: "";
 
 	@if $root {
-		$root-prefix: ":where(:root) ";
+		$root-prefix: ":root ";
 	}
 
 	#{$root-prefix}#{$clean-selectors} {
@@ -258,10 +258,11 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 ) {
 
 	$clean-selectors: build-selector-list($color);
+
 	$root-prefix: "";
 
 	@if $root {
-		$root-prefix: ":where(:root)";
+		$root-prefix: ":root";
 	}
 
 	#{$root-prefix} #{$clean-selectors} {
@@ -302,6 +303,17 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 	}
 }
 
+/// Underlines eligible text links within a post-content selector.
+///
+/// @group Colors Logic
+/// @param {String} $selectors - Scoped post-content selector
+@mixin underline-post-content-links($selectors) {
+	#{$selectors} :where(a:not(#{$excluded-links})) {
+
+		@extend %engine-link-underline;
+	}
+}
+
 /// Applies link colors, hover logic, and underlines within container color scopes.
 ///
 /// @group Colors Logic
@@ -310,13 +322,15 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 /// @param {Boolean} $remove-underline [null] - Remove link underlines on front-end
 /// @param {Boolean} $root [null] - Prepend `:where(:root)` scoping
 /// @param {Boolean} $editor-styles [false] - Output Gutenberg editor link rules
+/// @param {Boolean} $editor-site-title [false] - Restrict editor rules to resting site-title links
 /// @output Generates scoped link ink rules and underlines
 @mixin apply-link-action(
 	$color,			
 	$link,          
 	$remove-underline: null,
 	$root: null,            
-	$editor-styles: false   
+	$editor-styles: false,
+	$editor-site-title: false
 ) {
 
 	$clean-selectors: build-selector-list($color);
@@ -324,14 +338,20 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 	$root-prefix: "";
 
 	@if $root and not $editor-styles {
-		$root-prefix: ":where(:root) ";
+		$root-prefix: ":root ";
 	}
 
 	$target-selector: "#{$root-prefix}#{$clean-selectors} :where(a:not(#{$excluded-links}))";
 
 	@if $editor-styles {
 		$editor-link: "#{$clean-selectors} a:where(:not(#{$excluded-links}))";
-		$target-selector: "#{$editor-link}, #{$editor-link}:is(:hover, :focus-visible)";
+
+		@if $editor-site-title {
+			$target-selector: ":is(#{$clean-selectors} :where(.wp-block-site-title), #{$clean-selectors}:where(.wp-block-site-title)) a:where(:not(#{$excluded-links}))";
+		} @else {
+			// $target-selector: "#{$editor-link}, #{$editor-link}:is(:hover, :focus-visible)";
+			$target-selector: "#{$editor-link}:is(:hover, :focus-visible)";
+		}
 	}
 
 	$underline-mode: null;
@@ -363,18 +383,6 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 			@extend %engine-link-highlight-alt;
 			// $underline-mode: 'remove';
 
-		// } @else if $link == 'lighten' {
-
-		// 	@extend %engine-link-highlight-alt;
-		// 	@extend %engine-link-lighten;
-		// 	$underline-mode: 'remove';
-
-		// } @else if $link == 'darken' {
-
-		// 	@extend %engine-link-highlight;
-		// 	@extend %engine-link-darken;
-		// 	$underline-mode: 'remove';
-
 		} @else if $link != null and string.index($link, 'filter:') == 1 {
 			$slug: list.nth($color, 1);
 			$fallback: string.slice($link, 8);
@@ -388,10 +396,8 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 	@if not $editor-styles {
 
 		@if $underline-mode == 'add' {
-			#{$root-prefix}.wp-block-post-content #{$clean-selectors} :where(a:not(#{$excluded-links})) {
 
-				@extend %engine-link-underline;
-			}
+			@include underline-post-content-links("#{$root-prefix}.wp-block-post-content #{$clean-selectors}");
 
 			#{$root-prefix}#{$clean-selectors}:is(.site-footer, .footer-info) p :where(a:not(#{$excluded-links})) {
 

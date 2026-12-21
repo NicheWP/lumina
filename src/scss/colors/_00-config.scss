@@ -70,31 +70,15 @@ $color-registry: (
         heading: 'inherit', footer-dark: 'hover-highlight'  
     ),
 
-	// --- MAIN ALT SEMANTIC COLORS ---
-    // ( color: 'primary-alt',      	text: 'light',  	link: 'lighten',
-    //     heading: 'inherit'
-    // ),
-    // ( color: 'secondary-alt',    	text: 'light',  	link: 'lighten',
-    //     heading: 'inherit', footer-dark: 'hover-highlight'
-    // ),
-    // ( color: 'tertiary-alt',     	text: 'light',  	link: 'lighten',
-    // 		heading: 'inherit',		footer-dark: 'hover-highlight'  
-    // ),
-
     // --- SUBTLE SEMANTIC COLORS ---
     ( color: 'primary-subtle',		text: 'dark-light', heading: 'accent' ),							
     ( color: 'secondary-subtle',    text: 'dark-light', heading: 'accent' ),						
     ( color: 'tertiary-subtle',     text: 'dark-light', heading: 'accent' ),
     
-    // --- SUBTLE ALT SEMANTIC COLORS ---
-    // ( color: 'primary-subtle-alt',   text: 'dark-light', heading: 'accent' ),
-    // ( color: 'secondary-subtle-alt', text: 'dark-light', heading: 'accent' ),
-    // ( color: 'tertiary-subtle-alt',  text: 'dark-light', heading: 'accent' ),
-
     // --- CORE CANVAS CONTRASTS ---
     ( color: 'base',                 text: 'contrast', heading: 'inherit' ),
 	( color: 'contrast',          	text: 'light-dark', link-light: 'highlight', link-very-light: 'highlight',
-			heading: 'inherit',		link-dark: 'highlight-alt' ),
+		heading: 'inherit',		link-dark: 'highlight-alt' ),
 
     // --- NEUTRAL COLORS ---
     ( color: 'neutral',             text: 'dark-light', heading: 'accent',
@@ -107,11 +91,9 @@ $color-registry: (
     // --- HIGHLIGHT COLORS ---
     ( color: 'highlight',            text: 'dark', link: 'dark', heading-dark: 'dark' ),
     ( color: 'highlight-accent',     text: 'dark', link: 'dark', heading-dark: 'dark' ),
-    ( color: 'highlight-accent-2',   text: 'dark', link: 'dark', heading-dark: 'dark' ),
 
     ( color: 'highlight-alt',        text: 'light', link: 'light', heading: 'inherit' ),
     ( color: 'highlight-accent-alt', text: 'light', link: 'light', heading: 'inherit' ),
-    ( color: 'highlight-accent-2-alt', text: 'light', link: 'light', heading: 'inherit' ),
         
     // --- WHITE & GRAY COLORS ---
     ( color: 'white',      			text: 'dark', 		heading-dark: 'inherit',
@@ -123,42 +105,32 @@ $color-registry: (
     ( color: 'very-light-gray',     text: 'dark-light', footer: 'hover-highlight-alt', 
     		footer-dark: 'hover-highlight' 
     ),
-
 	( color: 'light-gray',			text: 'dark-light',	heading: 'accent',
 			footer: 'hover-highlight-alt',				footer-dark: 'hover-highlight'
 	),
-
     ( color: 'gray',      text: 'dark-light', link: 'inherit',
     		footer: 'hover-highlight-alt', footer-dark: 'hover-highlight' 
     ),
-
-    // ( color: 'dark-gray', text: 'light-dark', link-light: 'highlight', 
-    // 		link-dark: 'inherit', footer: 'hover-highlight-alt' 
-    // ),
-    
     ( color: 'dark-gray', text: 'light-dark', link: 'inherit',
-            footer: 'hover-highlight-alt' 
+            heading-light: 'light', heading-dark: 'dark', footer: 'hover-highlight-alt'
     ),
-
-    ( color: 'very-dark-gray',		text: 'light-dark',		heading-dark: 'dark',
+    ( color: 'very-dark-gray',		text: 'light-dark',		heading-light: 'light', heading-dark: 'dark',
 		link-light: 'highlight', 	link-dark: 'inherit',	link-very-light: 'highlight', footer: 'hover-highlight-alt'
 	),
-    // ( color: 'very-dark-gray',		text: 'light-dark',		heading-dark: 'dark',
-	// 	link-light: 'lighten', 	link-dark: 'inherit',	footer: 'hover-highlight-alt'
-	// ),
-    
+
     // --- DARK COLORS ---
     ( color: 'dark',			text: 'light',	link: 'highlight', heading: 'inherit', link-very-light: 'inherit' ),
     ( color: 'dark-alt',		text: 'light',	link: 'highlight', heading: 'inherit',
-			footer: 'hover-highlight', link-very-light: 'filter: saturate(0.45) brightness(2.55)' ),
+		footer: 'hover-highlight', link-very-light: 'filter: saturate(0.45) brightness(2.55)' ),
 
     ( color: 'primary-dark',        text: 'light', 		link: 'highlight', heading: 'inherit',
             footer: 'hover-highlight', link-very-light: 'inherit' ),
     ( color: 'primary-dark-alt',    text: 'light', 		link: 'highlight', heading: 'inherit',
-			footer: 'hover-highlight', link-very-light: 'filter: saturate(0.20) brightness(2.70)' ),
+		footer: 'hover-highlight', link-very-light: 'filter: saturate(0.20) brightness(2.70)' ),
+
     ( color: 'tertiary-dark',       text: 'light', 		link: 'highlight', heading: 'inherit', link-very-light: 'inherit' ),
     ( color: 'tertiary-dark-alt',   text: 'light', 		link: 'highlight', heading: 'inherit',
-			footer: 'hover-highlight', link-very-light: 'filter: saturate(0.15) brightness(2.75)' ),
+		footer: 'hover-highlight', link-very-light: 'filter: saturate(0.15) brightness(2.75)' ),
         
     // --- VERY DARK COLORS ---
     ( color: 'not-quite-black',	text: 'light',	link: 'highlight', heading: 'inherit' ),
@@ -208,10 +180,14 @@ $color-registry: (
     ( color: 'red',               text: 'light',  	    link: 'inherit',    type: 'named' ),
     ( color: 'dark-red',          text: 'light',  	    link: 'inherit',    type: 'named' ),
 
+    // --- ADDITIONAL HIGHLIGHT COLORS ---
+    ( color: 'highlight-accent-2',   text: 'dark', link: 'dark', heading-dark: 'dark', type: 'named' ),
+    ( color: 'highlight-accent-2-alt', text: 'light', link: 'light', heading: 'inherit', type: 'named' ),
+
 );
 
-/// Map of solid color slugs to their equivalent preset gradient slugs.
-/// Each gradient inherits its semantic or named type from the color registry.
+/// Map of semantic color slugs to their equivalent preset gradient slugs.
+/// Named gradients use the shared gradient fallback.
 ///
 /// @group Colors Configuration
 /// @type Map
@@ -224,19 +200,5 @@ $gradient-surfaces: (
 	'tertiary-subtle': 'tertiary-subtle',
 	'dark': 'midnight',
 	'gray': 'gray',
-	'dark-gray': 'dark-gray',
-	'green': 'green',
-	'yellow': 'yellow',
-	'blue': 'blue',
-	'orange': 'orange',
-	'purple': 'purple',
-	'red': 'red'
+	'dark-gray': 'dark-gray'
 ) !default;
-
-// Lighten brightness filter metric applied to link hover and focus states.
-/// @ignore
-// $filter-link-lighten: var(--wp--custom--color--highlight-alt--lighten, saturate(0.35) brightness(2.75)) !default;
-
-// Darken brightness filter metric applied to link hover and focus states.
-/// @ignore
-// $filter-link-darken:  var(--wp--custom--color--highlight--darken, brightness(0.40) saturate(1.15)) !default;

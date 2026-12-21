@@ -5,9 +5,10 @@ const path = require( 'node:path' );
 const postcss = require( 'postcss' );
 const selectorParser = require( 'postcss-selector-parser' );
 const sass = require( 'sass' );
+const { chromium } = require( 'playwright' );
 
 const root = path.resolve( __dirname, '..' );
-const names = [ 'theme-styles', 'theme-named-colors', 'theme-light-mode', 'theme-dark-mode' ];
+const names = [ 'theme-styles', 'theme-named-colors', 'theme-light-mode', 'theme-dark-mode', 'theme-editor-styles' ];
 const styleSets = Object.fromEntries( [ 'source', 'ltr', 'rtl' ].map( ( format ) => [
 	format,
 	Object.fromEntries( names.map( ( name ) => [
@@ -47,16 +48,19 @@ function hasPositiveGradient( sheet, slug, form ) {
 	return found;
 }
 
+const namedGradients = [ 'green', 'yellow', 'blue', 'orange', 'purple', 'red' ];
+
 for ( const [ format, styles ] of Object.entries( styleSets ) ) {
-	test( `semantic and named gradients are separated (${ format })`, () => {
+	test( `only semantic gradients have specific color rules (${ format })`, () => {
 		for ( const form of [ 'class', 'inline' ] ) {
 			for ( const slug of [ 'primary', 'primary-subtle', 'midnight', 'gray' ] ) {
 				assert.ok( hasPositiveGradient( styles[ 'theme-styles' ], slug, form ), `${ slug } ${ form }` );
 				assert.equal( hasPositiveGradient( styles[ 'theme-named-colors' ], slug, form ), false, `${ slug } ${ form }` );
 			}
-			for ( const slug of [ 'green', 'yellow', 'blue', 'orange', 'purple', 'red' ] ) {
-				assert.equal( hasPositiveGradient( styles[ 'theme-styles' ], slug, form ), false, `${ slug } ${ form }` );
-				assert.ok( hasPositiveGradient( styles[ 'theme-named-colors' ], slug, form ), `${ slug } ${ form }` );
+			for ( const slug of namedGradients ) {
+				for ( const [ name, sheet ] of Object.entries( styles ) ) {
+					assert.equal( hasPositiveGradient( sheet, slug, form ), false, `${ name } ${ slug } ${ form }` );
+				}
 			}
 		}
 		for ( const sheet of Object.values( styles ) ) {
@@ -72,7 +76,7 @@ for ( const [ format, styles ] of Object.entries( styleSets ) ) {
 				const slug = `${ prefix }-${ hue }`;
 				let contrast;
 				named.walkRules( ( rule ) => {
-					if ( rule.selector === `:where(:root) .has-${ slug }-background-color` ) {
+					if ( rule.selector === `:root .has-${ slug }-background-color` ) {
 						rule.walkDecls( 'color', ( declaration ) => {
 							contrast = declaration.value;
 						} );
@@ -86,14 +90,194 @@ for ( const [ format, styles ] of Object.entries( styleSets ) ) {
 	test( `shared fallback excludes mapped gradients (${ format })`, () => {
 		let fallback;
 		styles[ 'theme-styles' ].walkRules( ( rule ) => {
-			if ( /\[class\*=["']?-gradient-background["']?\]:not\(/.test( rule.selector ) ) {
+			if ( rule.selector.startsWith( ':is(' ) && /\[class\*=["']?-gradient-background["']?\]\):not\(:where\(/.test( rule.selector )
+				&& rule.nodes.some( ( node ) => node.type === 'decl' && node.prop === 'color' && node.value === 'var(--wp--preset--color--off-white)' ) ) {
 				fallback = rule.selector;
 			}
 		} );
 		assert.ok( fallback );
-		for ( const slug of [ 'primary', 'midnight', 'green', 'blue' ] ) {
+		for ( const slug of [ 'primary', 'midnight' ] ) {
 			assert.match( fallback, new RegExp( `\\.has-${ slug }-gradient-background` ) );
 			assert.ok( fallback.includes( `--wp--preset--gradient--${ slug })` ) );
 		}
+		for ( const slug of namedGradients ) {
+			assert.doesNotMatch( fallback, new RegExp( `\\.has-${ slug }-gradient-background` ) );
+			assert.ok( ! fallback.includes( `--wp--preset--gradient--${ slug })` ) );
+		}
 	} );
 }
+
+test( 'unmapped gradient button text ties core button specificity and respects text overrides', async () => {
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	try {
+		const page = await browser.newPage();
+		for ( const [ format, styles ] of Object.entries( styleSets ) ) {
+			for ( const coreFirst of [ true, false ] ) {
+				const core = ':root :where(.wp-element-button, .wp-block-button__link) { color: rgb(10, 20, 30); }';
+				const theme = styles[ 'theme-styles' ].toString();
+				await page.setContent( `
+					<style>
+						:root { --wp--preset--color--off-white: rgb(250, 250, 250); }
+						${ coreFirst ? core : '' }
+						${ theme }
+						${ coreFirst ? '' : core }
+						.has-chosen-color { color: rgb(20, 80, 140) !important; }
+					</style>
+					<a id="class" class="wp-element-button has-green-gradient-background">Class</a>
+					<a id="inline-gradient" class="wp-element-button" style="background:var(--wp--preset--gradient--green)">Inline gradient</a>
+					<a id="preset-color" class="wp-element-button has-green-gradient-background has-chosen-color">Preset color</a>
+					<a id="inline-color" class="wp-element-button has-green-gradient-background" style="color:rgb(40, 100, 160)">Inline color</a>
+				` );
+				for ( const id of [ 'class', 'inline-gradient' ] ) {
+					const color = await page.locator( `#${ id }` ).evaluate( ( element ) => getComputedStyle( element ).color );
+					assert.equal( color, coreFirst ? 'rgb(250, 250, 250)' : 'rgb(10, 20, 30)', `${ format } coreFirst=${ coreFirst } ${ id }` );
+				}
+				for ( const [ id, expected ] of [ [ 'preset-color', 'rgb(20, 80, 140)' ], [ 'inline-color', 'rgb(40, 100, 160)' ] ] ) {
+					const color = await page.locator( `#${ id }` ).evaluate( ( element ) => getComputedStyle( element ).color );
+					assert.equal( color, expected, `${ format } coreFirst=${ coreFirst } ${ id }` );
+				}
+			}
+		}
+	} finally {
+		await browser.close();
+	}
+} );
+
+test( 'named gradients use the shared fallback with and without named colors', async () => {
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	try {
+		const page = await browser.newPage();
+		for ( const [ format, styles ] of Object.entries( styleSets ) ) {
+			for ( const [ named, editor ] of [ [ false, false ], [ true, false ], [ true, true ] ] ) {
+				await page.setContent( `
+					<style>
+						:root { --wp--preset--color--off-white: rgb(250, 250, 250); }
+						${ styles[ 'theme-styles' ].toString() }
+						${ named ? styles[ 'theme-named-colors' ].toString() : '' }
+						${ editor ? styles[ 'theme-editor-styles' ].toString() : '' }
+					</style>
+					<body class="${ editor ? 'editor-styles-wrapper theme-light-mode' : '' }">
+						${ namedGradients.map( ( slug ) => `
+							<div class="has-${ slug }-gradient-background">
+								<h2 id="${ slug }-class-heading">Heading</h2><a id="${ slug }-class-link">Link</a>
+							</div>
+							<div style="background:var(--wp--preset--gradient--${ slug })">
+								<h2 id="${ slug }-inline-heading">Heading</h2><a id="${ slug }-inline-link">Link</a>
+							</div>
+						` ).join( '' ) }
+					</body>
+				` );
+				for ( const slug of namedGradients ) {
+					for ( const form of [ 'class', 'inline' ] ) {
+						for ( const element of [ 'heading', 'link' ] ) {
+							const color = await page.locator( `#${ slug }-${ form }-${ element }` )
+								.evaluate( ( node ) => getComputedStyle( node ).color );
+							assert.equal( color, 'rgb(250, 250, 250)', `${ format } named=${ named } editor=${ editor } ${ slug } ${ form } ${ element }` );
+						}
+					}
+				}
+			}
+		}
+	} finally {
+		await browser.close();
+	}
+} );
+
+test( 'unmapped gradients underline eligible links only in post content', async () => {
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	try {
+		const page = await browser.newPage();
+		for ( const [ format, styles ] of Object.entries( styleSets ) ) {
+			await page.setContent( `
+				<style>
+					:root { --wp--preset--color--off-white: rgb(250, 250, 250); }
+					:root :where(a) { text-decoration: none; }
+					${ styles[ 'theme-styles' ].toString() }
+				</style>
+				<main class="wp-block-post-content">
+					<div class="has-green-gradient-background">
+						<a id="class-link">Link</a>
+						<a id="button" class="wp-element-button">Button</a>
+						<a id="social" class="wp-block-social-link-anchor">Social</a>
+						<a id="navigation" class="wp-block-navigation-item__content">Navigation</a>
+						<a id="image"><img></a><a id="icon"><svg></svg></a>
+					</div>
+					<div style="background:var(--wp--preset--gradient--custom)">
+						<a id="inline-link">Link</a>
+					</div>
+					<div class="has-midnight-gradient-background"><a id="mapped-link">Mapped</a></div>
+				</main>
+				<div class="has-green-gradient-background"><a id="outside-link">Outside</a></div>
+				<footer class="site-footer has-green-gradient-background"><p><a id="footer-link">Footer</a></p></footer>
+			` );
+			const decorations = await page.locator( 'a' ).evaluateAll( ( links ) =>
+				Object.fromEntries( links.map( ( link ) => [ link.id, getComputedStyle( link ).textDecorationLine ] ) )
+			);
+			for ( const id of [ 'class-link', 'inline-link' ] ) {
+				assert.equal( decorations[ id ], 'underline', `${ format } ${ id }` );
+			}
+			for ( const id of [ 'button', 'social', 'navigation', 'image', 'icon', 'mapped-link', 'outside-link', 'footer-link' ] ) {
+				assert.equal( decorations[ id ], 'none', `${ format } ${ id }` );
+			}
+		}
+	} finally {
+		await browser.close();
+	}
+} );
+
+test( 'adaptive gray headings use mode colors while contrast headings inherit', async () => {
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	try {
+		const page = await browser.newPage();
+		for ( const [ format, styles ] of Object.entries( styleSets ) ) {
+			for ( const mode of [ 'light', 'very-light', 'dark' ] ) {
+				await page.setContent( `
+					<style>
+						:root {
+							--wp--preset--color--off-white: rgb(250, 250, 250);
+							--wp--preset--color--almost-black: rgb(11, 12, 13);
+							--wp--custom--color--contrast--contrast: rgb(27, 65, 123);
+						}
+						${ styles[ 'theme-styles' ].toString() }
+						${ styles[ 'theme-light-mode' ].toString() }
+						${ styles[ 'theme-dark-mode' ].toString() }
+						:root :where(h2) { color: rgb(5, 150, 30); }
+					</style>
+					<body class="theme-${ mode }-mode">
+						<div class="has-dark-gray-background-color"><h2 id="dark-gray">Heading</h2></div>
+						<div class="has-very-dark-gray-background-color"><h2 id="very-dark-gray" class="wp-block-heading">Heading</h2></div>
+						<div class="has-dark-gray-gradient-background"><h2 id="gradient">Heading</h2></div>
+						<div style="background:var(--wp--preset--gradient--dark-gray)"><h2 id="inline-gradient">Heading</h2></div>
+						<div class="has-contrast-background-color"><h2 id="contrast">Heading</h2></div>
+					</body>
+				` );
+				const colors = await page.locator( 'h2' ).evaluateAll( ( headings ) =>
+					Object.fromEntries( headings.map( ( heading ) => [ heading.id, getComputedStyle( heading ).color ] ) )
+				);
+				const expected = mode === 'dark' ? 'rgb(11, 12, 13)' : 'rgb(250, 250, 250)';
+				for ( const id of [ 'dark-gray', 'very-dark-gray', 'gradient', 'inline-gradient' ] ) {
+					assert.equal( colors[ id ], expected, `${ format } ${ mode } ${ id }` );
+				}
+				assert.equal( colors.contrast, 'rgb(27, 65, 123)', `${ format } ${ mode } contrast` );
+			}
+		}
+	} finally {
+		await browser.close();
+	}
+} );

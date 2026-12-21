@@ -27,17 +27,19 @@
 	   	  color schemes.
 	========================================================================== */
 
-	:where(:root) :where(body.theme-dark-mode) {
 	
-		@each $entry in logic.color-entries() {
-			$config:       		map.merge(logic.$color-defaults, $entry);
-			$color:        		map.get($config, color);
-			$text:   			map.get($config, text);    
-			$link-dark:    		map.get($config, link-dark);
-			$heading-dark: 		map.get($config, heading-dark);
-			$footer-dark: 		map.get($config, footer-dark);
+	@each $entry in logic.color-entries() {
+		$config:       		map.merge(logic.$color-defaults, $entry);
+		$color:        		map.get($config, color);
+		$text:   			map.get($config, text);    
+		$link-dark:    		map.get($config, link-dark);
+		$heading-dark: 		map.get($config, heading-dark);
+		$footer-dark: 		map.get($config, footer-dark);
 
-			$selectors: logic.build-selector-list($color);
+		$selectors: logic.build-selector-list($color);
+
+		// Always need to add :root to contrast color to override core WordPress
+		:root :where(body.theme-dark-mode) {
 
 			@if $text == 'dark-light' {
 
@@ -46,8 +48,10 @@
 			} @else if $text == 'light-dark' {
 
 				@include logic.apply-contrast-color($color, 'dark');
-				@include logic.apply-heading-action($color, 'dark');							
 			}        
+		}
+
+		:where(body.theme-dark-mode) {
 
 			@if $heading-dark {
 

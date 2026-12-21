@@ -1559,102 +1559,97 @@ h1, h2, h3, h4, h5, h6) {
 /* ==========================================================================
    LUMINA COLOR STYLES
 ========================================================================== */
-:where(:root) :is(.has-primary-background-color, [style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background) :is(.wp-block-heading,
+:is(.has-primary-background-color, [style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background) :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) :is(.has-secondary-background-color, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background) :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), :is(.has-secondary-background-color, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background) :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) :is(.has-tertiary-background-color, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background) :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), :is(.has-tertiary-background-color, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background) :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-primary-alt-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-primary-alt-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-secondary-alt-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-secondary-alt-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-tertiary-alt-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-tertiary-alt-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-base-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-base-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-contrast-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-contrast-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-highlight-alt-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-highlight-alt-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-highlight-accent-alt-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-highlight-accent-alt-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-highlight-accent-2-alt-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), :is(.has-dark-background-color, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background) :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) :is(.has-dark-background-color, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background) :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-dark-alt-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-dark-alt-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-primary-dark-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-primary-dark-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-primary-dark-alt-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-primary-dark-alt-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-tertiary-dark-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-tertiary-dark-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-tertiary-dark-alt-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-tertiary-dark-alt-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-not-quite-black-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-not-quite-black-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-almost-black-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-almost-black-background-color :is(.wp-block-heading,
-.wp-block-post-title,
-.wp-block-query-title,
-.wp-block-site-title,
-.wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-black-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-black-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
@@ -1663,32 +1658,32 @@ h1, h2, h3, h4, h5, h6) {
   color: inherit;
 }
 
-:where(:root) :is(.has-primary-subtle-background-color, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background) :is(.wp-block-heading,
+:is(.has-primary-subtle-background-color, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background) :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) :is(.has-secondary-subtle-background-color, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background) :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), :is(.has-secondary-subtle-background-color, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background) :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) :is(.has-tertiary-subtle-background-color, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background) :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), :is(.has-tertiary-subtle-background-color, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background) :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-neutral-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-neutral-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-neutral-alt-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-neutral-alt-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
 .wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(:root) .has-light-gray-background-color :is(.wp-block-heading,
+h1, h2, h3, h4, h5, h6), .has-light-gray-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,
@@ -1697,31 +1692,31 @@ h1, h2, h3, h4, h5, h6) {
   color: var(--wp--custom--color--heading--text, var(--wp--preset--color--dark));
 }
 
-:where(:root) :is(.has-gray-background-color, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :is(.has-dark-gray-background-color, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+:is(.has-gray-background-color, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :is(.has-dark-gray-background-color, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   color: inherit;
 }
 
-:where(:root) .has-highlight-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-highlight-accent-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-highlight-accent-2-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+.has-highlight-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-highlight-accent-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   color: var(--wp--preset--color--almost-black);
 }
 
-:where(:root) .has-highlight-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-highlight-accent-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-highlight-accent-2-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+.has-highlight-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-highlight-accent-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   color: var(--wp--preset--color--off-white);
 }
 
-:where(:root) :is(.has-dark-background-color, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-dark-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-primary-dark-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-primary-dark-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-tertiary-dark-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-tertiary-dark-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-not-quite-black-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-almost-black-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-black-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+:is(.has-dark-background-color, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-dark-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-primary-dark-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-primary-dark-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-tertiary-dark-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-tertiary-dark-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-not-quite-black-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-almost-black-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-black-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   color: var(--wp--preset--color--highlight);
 }
 
-:where(:root) .has-primary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-secondary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-tertiary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+.has-primary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-secondary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-tertiary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   color: var(--wp--preset--color--highlight-alt);
 }
 
-:where(:root) .wp-block-post-content .has-highlight-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .wp-block-post-content .has-highlight-accent-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .wp-block-post-content .has-highlight-accent-2-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .wp-block-post-content .has-highlight-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .wp-block-post-content .has-highlight-accent-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .wp-block-post-content .has-highlight-accent-2-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .wp-block-post-content :is(.has-gray-background-color, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .wp-block-post-content :is(.has-dark-gray-background-color, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+.wp-block-post-content .has-highlight-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .wp-block-post-content .has-highlight-accent-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .wp-block-post-content .has-highlight-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .wp-block-post-content .has-highlight-accent-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .wp-block-post-content :is(.has-gray-background-color, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .wp-block-post-content :is(.has-dark-gray-background-color, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .wp-block-post-content :is([style*="--wp--preset--gradient--"], [class*=-gradient-background]):not(:where([style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background)) :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   text-decoration-line: underline;
 }
 
-:where(:root) .has-highlight-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-highlight-accent-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-highlight-accent-2-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-highlight-alt-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-highlight-accent-alt-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) .has-highlight-accent-2-alt-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :is(.has-gray-background-color, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background):is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :where(:root) :is(.has-dark-gray-background-color, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background):is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+.has-highlight-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-highlight-accent-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-highlight-alt-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), .has-highlight-accent-alt-background-color:is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :is(.has-gray-background-color, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background):is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))), :is(.has-dark-gray-background-color, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background):is(.site-footer, .footer-info) p :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   text-decoration-style: var(--wp--custom--link--special-style, dotted);
   text-decoration-line: underline;
 }
@@ -1729,127 +1724,116 @@ h1, h2, h3, h4, h5, h6) {
 /* ==========================================================================
    10 GLOBAL COLORS: Set colors regardless of light or dark mode
 ========================================================================== */
-:where(:root) :is(.has-primary-background-color, [style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background) {
+:root :is(.has-primary-background-color, [style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background) {
   color: var(--wp--custom--color--contrast--primary, var(--wp--preset--color--off-white));
 }
 
-:where(:root) :is(.has-secondary-background-color, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background) {
+:root :is(.has-secondary-background-color, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background) {
   color: var(--wp--custom--color--contrast--secondary, var(--wp--preset--color--off-white));
 }
 
-:where(:root) :is(.has-tertiary-background-color, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background) {
+:root :is(.has-tertiary-background-color, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background) {
   color: var(--wp--custom--color--contrast--tertiary, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-primary-alt-background-color {
+:root .has-primary-alt-background-color {
   color: var(--wp--custom--color--contrast--primary-alt, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-primary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+.has-primary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   filter: var(--wp--custom--color--link-filter--primary-alt,  saturate(0.20) brightness(2.70));
 }
 
-:where(:root) .has-secondary-alt-background-color {
+:root .has-secondary-alt-background-color {
   color: var(--wp--custom--color--contrast--secondary-alt, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-secondary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+.has-secondary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   filter: var(--wp--custom--color--link-filter--secondary-alt,  saturate(0.45) brightness(2.55));
 }
 
-:where(:root) .has-tertiary-alt-background-color {
+:root .has-tertiary-alt-background-color {
   color: var(--wp--custom--color--contrast--tertiary-alt, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-tertiary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
+.has-tertiary-alt-background-color :where(a:not(.wp-element-button, .wp-block-social-link-anchor, .wp-block-navigation-item__content, :has(img), :has(svg))) {
   filter: var(--wp--custom--color--link-filter--tertiary-alt,  saturate(0.15) brightness(2.75));
 }
 
-:where(:root) .has-base-background-color {
+:root .has-base-background-color {
   color: var(--wp--custom--color--contrast--base, var(--wp--preset--color--contrast));
 }
 
-:where(:root) .has-highlight-background-color {
+:root .has-highlight-background-color {
   color: var(--wp--custom--color--contrast--highlight, var(--wp--preset--color--almost-black));
 }
 
-:where(:root) .has-highlight-accent-background-color {
+:root .has-highlight-accent-background-color {
   color: var(--wp--custom--color--contrast--highlight-accent, var(--wp--preset--color--almost-black));
 }
 
-:where(:root) .has-highlight-accent-2-background-color {
-  color: var(--wp--custom--color--contrast--highlight-accent-2, var(--wp--preset--color--almost-black));
-}
-
-:where(:root) .has-highlight-alt-background-color {
+:root .has-highlight-alt-background-color {
   color: var(--wp--custom--color--contrast--highlight-alt, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-highlight-accent-alt-background-color {
+:root .has-highlight-accent-alt-background-color {
   color: var(--wp--custom--color--contrast--highlight-accent-alt, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-highlight-accent-2-alt-background-color {
-  color: var(--wp--custom--color--contrast--highlight-accent-2-alt, var(--wp--preset--color--off-white));
-}
-
-:where(:root) .has-white-background-color {
+:root .has-white-background-color {
   color: var(--wp--custom--color--contrast--white, var(--wp--preset--color--almost-black));
 }
 
-:where(:root) .has-off-white-background-color {
+:root .has-off-white-background-color {
   color: var(--wp--custom--color--contrast--off-white, var(--wp--preset--color--almost-black));
 }
 
-:where(:root) :is(.has-dark-background-color, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background) {
+:root :is(.has-dark-background-color, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background) {
   color: var(--wp--custom--color--contrast--dark, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-dark-alt-background-color {
+:root .has-dark-alt-background-color {
   color: var(--wp--custom--color--contrast--dark-alt, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-primary-dark-background-color {
+:root .has-primary-dark-background-color {
   color: var(--wp--custom--color--contrast--primary-dark, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-primary-dark-alt-background-color {
+:root .has-primary-dark-alt-background-color {
   color: var(--wp--custom--color--contrast--primary-dark-alt, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-tertiary-dark-background-color {
+:root .has-tertiary-dark-background-color {
   color: var(--wp--custom--color--contrast--tertiary-dark, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-tertiary-dark-alt-background-color {
+:root .has-tertiary-dark-alt-background-color {
   color: var(--wp--custom--color--contrast--tertiary-dark-alt, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-not-quite-black-background-color {
+:root .has-not-quite-black-background-color {
   color: var(--wp--custom--color--contrast--not-quite-black, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-almost-black-background-color {
+:root .has-almost-black-background-color {
   color: var(--wp--custom--color--contrast--almost-black, var(--wp--preset--color--off-white));
 }
 
-:where(:root) .has-black-background-color {
+:root .has-black-background-color {
   color: var(--wp--custom--color--contrast--black, var(--wp--preset--color--off-white));
 }
 
 /* ==========================================================================
    20 GRADIENT COLORS: Set colors on gradient backgrounds
 ========================================================================== */
-:root :where([style*="--wp--preset--gradient--"]:not([style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background, [style*="--wp--preset--gradient--green)"], .has-green-gradient-background, [style*="--wp--preset--gradient--yellow)"], .has-yellow-gradient-background, [style*="--wp--preset--gradient--blue)"], .has-blue-gradient-background, [style*="--wp--preset--gradient--orange)"], .has-orange-gradient-background, [style*="--wp--preset--gradient--purple)"], .has-purple-gradient-background, [style*="--wp--preset--gradient--red)"], .has-red-gradient-background),
-[class*=-gradient-background]:not([style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background, [style*="--wp--preset--gradient--green)"], .has-green-gradient-background, [style*="--wp--preset--gradient--yellow)"], .has-yellow-gradient-background, [style*="--wp--preset--gradient--blue)"], .has-blue-gradient-background, [style*="--wp--preset--gradient--orange)"], .has-orange-gradient-background, [style*="--wp--preset--gradient--purple)"], .has-purple-gradient-background, [style*="--wp--preset--gradient--red)"], .has-red-gradient-background)) {
+:is([style*="--wp--preset--gradient--"], [class*=-gradient-background]):not(:where([style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background)) {
   color: var(--wp--preset--color--off-white);
 }
-:root :where([style*="--wp--preset--gradient--"]:not([style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background, [style*="--wp--preset--gradient--green)"], .has-green-gradient-background, [style*="--wp--preset--gradient--yellow)"], .has-yellow-gradient-background, [style*="--wp--preset--gradient--blue)"], .has-blue-gradient-background, [style*="--wp--preset--gradient--orange)"], .has-orange-gradient-background, [style*="--wp--preset--gradient--purple)"], .has-purple-gradient-background, [style*="--wp--preset--gradient--red)"], .has-red-gradient-background),
-[class*=-gradient-background]:not([style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background, [style*="--wp--preset--gradient--green)"], .has-green-gradient-background, [style*="--wp--preset--gradient--yellow)"], .has-yellow-gradient-background, [style*="--wp--preset--gradient--blue)"], .has-blue-gradient-background, [style*="--wp--preset--gradient--orange)"], .has-orange-gradient-background, [style*="--wp--preset--gradient--purple)"], .has-purple-gradient-background, [style*="--wp--preset--gradient--red)"], .has-red-gradient-background)) :where(a:not(.wp-element-button)) {
+:is([style*="--wp--preset--gradient--"], [class*=-gradient-background]):not(:where([style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background)) :where(a:not(.wp-element-button)) {
   color: inherit;
 }
-:root :where([style*="--wp--preset--gradient--"]:not([style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background, [style*="--wp--preset--gradient--green)"], .has-green-gradient-background, [style*="--wp--preset--gradient--yellow)"], .has-yellow-gradient-background, [style*="--wp--preset--gradient--blue)"], .has-blue-gradient-background, [style*="--wp--preset--gradient--orange)"], .has-orange-gradient-background, [style*="--wp--preset--gradient--purple)"], .has-purple-gradient-background, [style*="--wp--preset--gradient--red)"], .has-red-gradient-background),
-[class*=-gradient-background]:not([style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background, [style*="--wp--preset--gradient--green)"], .has-green-gradient-background, [style*="--wp--preset--gradient--yellow)"], .has-yellow-gradient-background, [style*="--wp--preset--gradient--blue)"], .has-blue-gradient-background, [style*="--wp--preset--gradient--orange)"], .has-orange-gradient-background, [style*="--wp--preset--gradient--purple)"], .has-purple-gradient-background, [style*="--wp--preset--gradient--red)"], .has-red-gradient-background)) :where(:is(.wp-block-heading,
+:is([style*="--wp--preset--gradient--"], [class*=-gradient-background]):not(:where([style*="--wp--preset--gradient--primary)"], .has-primary-gradient-background, [style*="--wp--preset--gradient--secondary)"], .has-secondary-gradient-background, [style*="--wp--preset--gradient--tertiary)"], .has-tertiary-gradient-background, [style*="--wp--preset--gradient--primary-subtle)"], .has-primary-subtle-gradient-background, [style*="--wp--preset--gradient--secondary-subtle)"], .has-secondary-subtle-gradient-background, [style*="--wp--preset--gradient--tertiary-subtle)"], .has-tertiary-subtle-gradient-background, [style*="--wp--preset--gradient--midnight)"], .has-midnight-gradient-background, [style*="--wp--preset--gradient--gray)"], .has-gray-gradient-background, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background)) :where(:is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,

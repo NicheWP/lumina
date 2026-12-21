@@ -20,18 +20,16 @@
 /// @output Generates fallback text, link, and heading colors for unmapped preset gradients
 @mixin apply-colors-gradients {
 
-	// Exclude every mapped gradient from the shared fallback, regardless of
-	// which stylesheet supplies its color-specific rules.
+	// Mapped gradients receive their corresponding semantic color rules.
 	$mapped-gradients: logic.build-gradient-selector-list(map.values(logic.$gradient-surfaces));
+	$fallback-selectors: ':is([style*="--wp--preset--gradient--"], ' +
+		'[class*="-gradient-background"]):not(:where(#{$mapped-gradients}))';
 
 	/* ==========================================================================
 	   20 GRADIENT COLORS: Set colors on gradient backgrounds
 	========================================================================== */
 
-	:root :where(
-			[style*="--wp--preset--gradient--"]:not(#{$mapped-gradients}), 
-			[class*="-gradient-background"]:not(#{$mapped-gradients})
-	) {
+	#{$fallback-selectors} {
 		color: var(--wp--preset--color--off-white);
 
 		:where(a:not(.wp-element-button)) {
@@ -47,4 +45,6 @@
 			color: inherit;
 		}
 	}
+
+	@include logic.underline-post-content-links(".wp-block-post-content #{$fallback-selectors}");
 }
