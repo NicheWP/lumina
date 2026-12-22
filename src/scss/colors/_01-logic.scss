@@ -134,16 +134,16 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 /// Applies lightening filter to links on dark background surfaces.
 /// @group Colors Logic
 /// @access private
-// %engine-link-lighten {
-//     filter: config.$filter-link-lighten;
-// }
+%engine-link-lighten {
+    filter: config.$filter-link-lighten;
+}
 
 /// Applies darkening filter to links on light background surfaces.
 /// @group Colors Logic
 /// @access private
-// %engine-link-darken {
-//     filter: config.$filter-link-darken;
-// }
+%engine-link-darken {
+    filter: config.$filter-link-darken;
+}
 	
 /// Sets link color to dark text (`almost-black`).
 /// @group Colors Logic
@@ -376,18 +376,23 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 		} @else if $link == 'highlight' {
 
 			@extend %engine-link-highlight;
-			// $underline-mode: 'remove';
 
 		} @else if $link == 'highlight-alt' {
 
 			@extend %engine-link-highlight-alt;
-			// $underline-mode: 'remove';
+
+		} @else if $link == 'lighten' {
+
+			@extend %engine-link-lighten;
+
+		} @else if $link == 'darken' {
+
+			@extend %engine-link-darken;
 
 		} @else if $link != null and string.index($link, 'filter:') == 1 {
 			$slug: list.nth($color, 1);
 			$fallback: string.slice($link, 8);
 
-			@extend %engine-link-highlight-alt;
 			filter: var(--wp--custom--color--link-filter--#{$slug},#{$fallback});
 			$underline-mode: 'remove';
 		}

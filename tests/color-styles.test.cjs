@@ -50,6 +50,53 @@ function hasPositiveGradient( sheet, slug, form ) {
 
 const namedGradients = [ 'green', 'yellow', 'blue', 'orange', 'purple', 'red' ];
 
+test( 'link actions distinguish fixed highlight colors from filters', async () => {
+	const css = sass.compileString( `
+		@use 'colors/01-logic' as logic;
+		@include logic.apply-link-action('demo-highlight', 'highlight');
+		@include logic.apply-link-action('demo-highlight-alt', 'highlight-alt');
+		@include logic.apply-link-action('demo-lighten', 'lighten');
+		@include logic.apply-link-action('demo-darken', 'darken');
+	`, { loadPaths: [ path.join( root, 'src/scss' ), path.join( root, 'node_modules' ) ] } ).css;
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	try {
+		const page = await browser.newPage();
+		await page.setContent( `
+			<style>
+				:root {
+					--wp--preset--color--highlight: rgb(220, 230, 240);
+					--wp--preset--color--highlight-alt: rgb(40, 50, 60);
+					--wp--custom--color--link-filter--default-lighten: brightness(1.6);
+					--wp--custom--color--link-filter--default-darken: brightness(0.5);
+				}
+				a { color: rgb(100, 110, 120); }
+				${ css }
+			</style>
+			${ [ 'highlight', 'highlight-alt', 'lighten', 'darken' ].map( ( action ) =>
+				`<div class="has-demo-${ action }-background-color"><a id="${ action }" href="#">Link</a></div>`
+			).join( '' ) }
+		` );
+		for ( const [ action, color, filter ] of [
+			[ 'highlight', 'rgb(220, 230, 240)', 'none' ],
+			[ 'highlight-alt', 'rgb(40, 50, 60)', 'none' ],
+			[ 'lighten', 'rgb(100, 110, 120)', 'brightness(1.6)' ],
+			[ 'darken', 'rgb(100, 110, 120)', 'brightness(0.5)' ],
+		] ) {
+			const actual = await page.locator( `#${ action }` ).evaluate( ( link ) => {
+				const style = getComputedStyle( link );
+				return { color: style.color, filter: style.filter };
+			} );
+			assert.deepEqual( actual, { color, filter }, action );
+		}
+	} finally {
+		await browser.close();
+	}
+} );
+
 for ( const [ format, styles ] of Object.entries( styleSets ) ) {
 	test( `only semantic gradients have specific color rules (${ format })`, () => {
 		for ( const form of [ 'class', 'inline' ] ) {

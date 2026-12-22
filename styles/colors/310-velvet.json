@@ -18,9 +18,10 @@
 					"hoverOpacity": "0.7" 
 				},
 				"linkFilter": {
-					"primary-alt": "saturate(0.25) brightness(2.45)",
-					"secondary-alt": "saturate(0.30) brightness(2.35)",
-					"tertiary-alt": "saturate(0.35) brightness(2.30)"
+					"defaultLighten": "contrast(0.3) brightness(1.68) saturate(1.6)",
+					"primary-alt": "contrast(0.2) brightness(1.88) saturate(1.2)",
+					"secondary-alt": "contrast(0.2) brightness(1.8) saturate(1.4)",
+					"tertiary-alt": "contrast(0.2) brightness(1.78) saturate(1.6)"
 				}						
 			}
 		},

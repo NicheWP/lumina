@@ -63,7 +63,6 @@
 				@include logic.apply-link-action(
 					$color: $color, 
 					$link: $link-dark, 
-					$remove-underline: true,
 					$root: false
 				);
 			}

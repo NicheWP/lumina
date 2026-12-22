@@ -2,6 +2,8 @@ const { test } = require( 'node:test' );
 const assert = require( 'node:assert/strict' );
 const fs = require( 'node:fs' );
 const path = require( 'node:path' );
+const sass = require( 'sass' );
+const { chromium } = require( 'playwright' );
 
 const heritage = JSON.parse( fs.readFileSync( path.join( __dirname, '../styles/colors/210-heritage.json' ), 'utf8' ) );
 const colors = Object.fromEntries( heritage.settings.color.palette.map( ( color ) => [ color.slug, color.color ] ) );
@@ -89,7 +91,6 @@ test( 'Heritage revised core colors retain readable text and links', () => {
 
 test( 'Accent links retain contrast on dark and light surfaces at rest', () => {
 	const root = path.join( __dirname, '..' );
-	const theme = JSON.parse( fs.readFileSync( path.join( root, 'theme.json' ), 'utf8' ) );
 	const files = [
 		'theme.json',
 		'styles/colors/910-default-all.json',
@@ -108,7 +109,6 @@ test( 'Accent links retain contrast on dark and light surfaces at rest', () => {
 	for ( const file of files ) {
 		const scheme = JSON.parse( fs.readFileSync( path.join( root, file ), 'utf8' ) );
 		const palette = Object.fromEntries( scheme.settings.color.palette.map( ( color ) => [ color.slug, color.color ] ) );
-		const opacity = Number( scheme.settings.custom.color.link?.hoverOpacity ?? theme.settings.custom.color.link.hoverOpacity );
 		const accentPairs = [ [ 'highlight-accent', 'highlight-accent-alt' ] ];
 		if ( palette[ 'highlight-accent-2' ] ) {
 			accentPairs.push( [ 'highlight-accent-2', 'highlight-accent-2-alt' ] );
@@ -119,22 +119,253 @@ test( 'Accent links retain contrast on dark and light surfaces at rest', () => {
 				const foreground = rgb( palette[ ink ] );
 				for ( const surface of surfaces ) {
 					const background = rgb( palette[ surface ] );
-					const hovered = foreground.map( ( value, i ) => value * opacity + background[ i ] * ( 1 - opacity ) );
 					assert.ok( contrast( foreground, background ) >= 4.5, `${ file }: ${ ink } on ${ surface }` );
-					if ( ink === light ) {
-						assert.ok( contrast( hovered, background ) >= 4.5, `${ file }: ${ ink } on ${ surface } (hover)` );
-					}
 				}
 			}
 			for ( const [ ink, surface ] of [ [ 'almost-black', light ], [ 'off-white', dark ] ] ) {
 				const foreground = rgb( palette[ ink ] );
 				const background = rgb( palette[ surface ] );
-				const hovered = foreground.map( ( value, i ) => value * opacity + background[ i ] * ( 1 - opacity ) );
 				assert.ok( contrast( foreground, background ) >= 4.5, `${ file }: ${ ink } on ${ surface }` );
-				if ( surface === light ) {
-					assert.ok( contrast( hovered, background ) >= 4.5, `${ file }: ${ ink } on ${ surface } (hover)` );
+			}
+		}
+	}
+} );
+
+test( 'Lightening filters keep main and accent links colorful and readable', async () => {
+	const root = path.join( __dirname, '..' );
+	const theme = JSON.parse( fs.readFileSync( path.join( root, 'theme.json' ), 'utf8' ) );
+	const basePalette = Object.fromEntries( theme.settings.color.palette.map( ( color ) => [ color.slug, color.color ] ) );
+	const elements = JSON.parse( fs.readFileSync( path.join( root, 'styles/colors/110-elements.json' ), 'utf8' ) );
+	const elementsFilter = elements.settings.custom.color.linkFilter.defaultLighten;
+	const css = sass.compile( path.join( root, 'src/scss/theme-light-mode.scss' ), {
+		loadPaths: [ path.join( root, 'node_modules' ) ],
+	} ).css;
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+
+	try {
+		const page = await browser.newPage();
+		for ( const file of [
+			'theme.json', 'styles/colors/910-default-all.json',
+			'styles/colors/110-elements.json', 'styles/colors/120-horizon.json',
+			'styles/colors/210-heritage.json', 'styles/colors/230-ember.json',
+			'styles/colors/310-velvet.json', 'styles/colors/320-dusk.json',
+			'styles/colors/510-light.json',
+		] ) {
+			const scheme = JSON.parse( fs.readFileSync( path.join( root, file ), 'utf8' ) );
+			const palette = {
+				...basePalette,
+				black: '#000',
+				...Object.fromEntries( scheme.settings.color.palette.map( ( color ) => [ color.slug, color.color ] ) ),
+			};
+			if ( file === 'styles/colors/510-light.json' ) {
+				assert.equal( palette[ 'highlight-alt' ], basePalette[ 'highlight-alt' ], `${ file }: match the main palette` );
+			}
+			const mode = scheme.settings.custom.color.theme.mode.replace( /[_-]named$/, '' );
+			const surfaces = mode === 'very-light'
+				? [ 'contrast', 'very-dark-gray', 'not-quite-black', 'almost-black', 'black' ]
+				: [
+					'contrast', 'very-dark-gray', 'dark', 'dark-alt',
+					'primary-dark', 'primary-dark-alt', 'tertiary-dark', 'tertiary-dark-alt',
+					'not-quite-black', 'almost-black', 'black',
+				];
+			const variables = Object.entries( palette ).map( ( [ slug, color ] ) =>
+				`--wp--preset--color--${ slug }: ${ color };`
+			).join( '' );
+			const filter = scheme.settings.custom.color.linkFilter?.defaultLighten
+				?? theme.settings.custom.color.linkFilter.defaultLighten;
+			const expectedFilter = await page.evaluate( ( value ) => {
+				const element = document.createElement( 'a' );
+				element.style.filter = value;
+				return element.style.filter;
+			}, filter );
+			if ( [ 'theme.json', 'styles/colors/910-default-all.json', 'styles/colors/510-light.json' ].includes( file ) ) {
+				assert.equal( filter, elementsFilter, `${ file }: use the Elements filter` );
+			}
+			const inks = [ 'highlight-alt', 'highlight-accent-alt' ];
+			if ( file === 'styles/colors/910-default-all.json' ) {
+				inks.push( 'highlight-accent-2-alt', 'highlight-accent', 'highlight-accent-2' );
+			}
+			const markup = surfaces.flatMap( ( surface ) => inks.map( ( ink ) =>
+				`<div class="has-${ surface }-background-color" style="background-color:var(--wp--preset--color--${ surface })">
+					<a href="#" data-surface="${ surface }" data-ink="${ ink }" style="color:var(--wp--preset--color--${ ink })">Link</a>
+				</div>`
+			) ).join( '' );
+			await page.setContent( `
+				<style>:root { ${ variables } --wp--custom--color--link-filter--default-lighten: ${ filter }; } ${ css }</style>
+				<body class="theme-${ mode }-mode">${ markup }</body>
+			` );
+
+			const samples = await page.locator( 'a' ).evaluateAll( ( links ) => {
+				const canvas = document.createElement( 'canvas' );
+				canvas.width = canvas.height = 1;
+				const context = canvas.getContext( '2d', { willReadFrequently: true } );
+				const paint = ( color, filterValue = 'none' ) => {
+					context.clearRect( 0, 0, 1, 1 );
+					context.filter = filterValue;
+					context.fillStyle = color;
+					context.fillRect( 0, 0, 1, 1 );
+					return Array.from( context.getImageData( 0, 0, 1, 1 ).data ).slice( 0, 3 ).map( ( value ) => value / 255 );
+				};
+				return links.map( ( link ) => {
+					const style = getComputedStyle( link );
+					return {
+						surface: link.dataset.surface,
+						ink: link.dataset.ink,
+						filter: style.filter,
+						foreground: paint( style.color, style.filter ),
+						background: paint( getComputedStyle( link.parentElement ).backgroundColor ),
+					};
+				} );
+			} );
+			for ( const sample of samples ) {
+				const label = `${ file }: ${ sample.ink } on ${ sample.surface }`;
+				assert.equal( sample.filter, expectedFilter, `${ label }: scheme filter must apply` );
+				assert.ok( contrast( sample.foreground, sample.background ) >= 4.5, `${ label }: contrast` );
+				if ( sample.ink.endsWith( '-alt' ) ) {
+					const max = Math.max( ...sample.foreground );
+					const min = Math.min( ...sample.foreground );
+					const lightness = ( max + min ) / 2;
+					const saturation = max === min ? 0 : ( max - min ) / ( 1 - Math.abs( 2 * lightness - 1 ) );
+					assert.ok( saturation >= 0.4 && lightness < 0.88, `${ label }: color is too washed out` );
 				}
 			}
 		}
+	} finally {
+		await browser.close();
+	}
+} );
+
+test( 'Adjusted alt surfaces preserve resting link contrast in each mode', async () => {
+	const root = path.join( __dirname, '..' );
+	const theme = JSON.parse( fs.readFileSync( path.join( root, 'theme.json' ), 'utf8' ) );
+	const paletteFor = ( scheme ) => Object.fromEntries( scheme.settings.color.palette.map( ( color ) => [ color.slug, color.color ] ) );
+	const basePalette = paletteFor( theme );
+	const styles = [ 'theme-light-mode', 'theme-dark-mode', 'theme-editor-styles' ].map( ( name ) =>
+		sass.compile( path.join( root, 'src/scss', `${ name }.scss` ), {
+			loadPaths: [ path.join( root, 'node_modules' ) ],
+		} ).css
+	);
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	const alts = [ 'primary-alt', 'secondary-alt', 'tertiary-alt' ];
+	const cases = [
+		[ '120-horizon', alts ],
+		[ '310-velvet', alts ],
+		[ '320-dusk', alts ],
+		[ '410-low-tide', [ ...alts, 'contrast', 'off-white', 'white' ] ],
+		[ '420-zinc', [ ...alts, 'contrast', 'off-white', 'white' ] ],
+		[ '510-light', [ ...alts, 'dark-alt', 'primary-dark-alt', 'tertiary-dark-alt' ] ],
+		[ '910-default-all', [ ...alts, 'primary-subtle-alt', 'secondary-subtle-alt', 'tertiary-subtle-alt', 'light-gray' ] ],
+	];
+
+	try {
+		const page = await browser.newPage();
+		for ( const [ name, surfaces ] of cases ) {
+			const scheme = JSON.parse( fs.readFileSync( path.join( root, 'styles/colors', `${ name }.json` ), 'utf8' ) );
+			const palette = { ...basePalette, white: 'hsl(0, 0%, 100%)', ...paletteFor( scheme ) };
+			const mode = scheme.settings.custom.color.theme.mode.replace( /[_-]named$/, '' );
+			const variables = Object.entries( palette ).map( ( [ slug, color ] ) =>
+				`--wp--preset--color--${ slug }: ${ color };`
+			);
+			const filters = { ...theme.settings.custom.color.linkFilter, ...scheme.settings.custom.color.linkFilter };
+			for ( const [ slug, filter ] of Object.entries( filters ) ) {
+				const cssSlug = slug.replace( /[A-Z]/g, ( letter ) => `-${ letter.toLowerCase() }` );
+				variables.push( `--wp--custom--color--link-filter--${ cssSlug }: ${ filter };` );
+			}
+			const inks = mode === 'dark'
+				? [ 'highlight', 'highlight-accent' ]
+				: [ 'highlight-alt', 'highlight-accent-alt' ];
+			if ( name === '910-default-all' ) {
+				inks.push( 'highlight-accent-2-alt' );
+				assert.equal( palette[ 'highlight-accent-2' ], basePalette[ 'highlight-accent' ] );
+				assert.equal( palette[ 'highlight-accent-2-alt' ], basePalette[ 'highlight-accent-alt' ] );
+				assert.equal( palette[ 'deep-green' ], undefined );
+				assert.equal( palette[ 'deep-green-alt' ], undefined );
+			}
+			if ( name === '120-horizon' ) {
+				for ( const slug of [ 'primary-subtle-alt', 'secondary-subtle-alt', 'tertiary-subtle-alt' ] ) {
+					assert.equal( palette[ slug ], undefined );
+				}
+			}
+			const markup = surfaces.flatMap( ( surface ) => {
+				const surfaceInks = name === '910-default-all' && alts.includes( surface )
+					? [ ...inks, 'highlight-accent', 'highlight-accent-2' ]
+					: inks;
+				return surfaceInks.map( ( ink ) =>
+					`<div class="has-${ surface }-background-color" style="background-color:var(--wp--preset--color--${ surface })">
+						<a href="#" data-surface="${ surface }" data-ink="${ ink }" style="color:var(--wp--preset--color--${ ink })">Link</a>
+						<div class="wp-block-site-title"><a href="#" data-surface="${ surface }" data-ink="${ ink }" style="color:var(--wp--preset--color--${ ink })">Title</a></div>
+					</div>`
+				);
+			} ).join( '' );
+
+			for ( const editor of [ false, true ] ) {
+				await page.setContent( `
+					<style>:root { ${ variables.join( '' ) } } a { text-decoration-line: underline; } ${ styles[ 0 ] } ${ styles[ 1 ] } ${ editor ? styles[ 2 ] : '' }</style>
+					<body class="theme-${ mode }-mode"><div class="wp-block-post-content">${ markup }</div></body>
+				` );
+				const samples = await page.locator( 'a' ).evaluateAll( ( links ) => {
+					const canvas = document.createElement( 'canvas' );
+					canvas.width = canvas.height = 1;
+					const context = canvas.getContext( '2d', { willReadFrequently: true } );
+					const paint = ( color, filter = 'none' ) => {
+						context.clearRect( 0, 0, 1, 1 );
+						context.filter = filter;
+						context.fillStyle = color;
+						context.fillRect( 0, 0, 1, 1 );
+						return Array.from( context.getImageData( 0, 0, 1, 1 ).data ).slice( 0, 3 ).map( ( value ) => value / 255 );
+					};
+					return links.map( ( link ) => {
+						const style = getComputedStyle( link );
+						const background = link.closest( '[class*="-background-color"]' );
+						return {
+							surface: link.dataset.surface,
+							ink: link.dataset.ink,
+							filter: style.filter,
+							decoration: style.textDecorationLine,
+							foreground: paint( style.color, style.filter ),
+							background: paint( getComputedStyle( background ).backgroundColor ),
+						};
+					} );
+				} );
+				for ( const sample of samples ) {
+					const label = `${ name }${ editor ? ' editor' : '' }: ${ sample.ink } on ${ sample.surface }`;
+					assert.ok( contrast( sample.foreground, sample.background ) >= 4.5, `${ label }: contrast` );
+					if ( mode === 'dark' ) {
+						assert.ok( sample.decoration.includes( 'underline' ), `${ label }: preserve underline` );
+					}
+					if ( name === '410-low-tide' && [ 'primary-alt', 'secondary-alt' ].includes( sample.surface ) ) {
+						assert.notEqual( sample.filter, 'none', `${ label }: dark-mode filter must apply` );
+					}
+					if ( ( name === '420-zinc' && alts.includes( sample.surface ) )
+						|| ( name === '410-low-tide' && sample.surface === 'tertiary-alt' ) ) {
+						assert.equal( sample.filter, 'none', `${ label }: retain unfiltered behavior` );
+					}
+				}
+			}
+		}
+		for ( const filter of [ null, 'brightness(0.53) saturate(1.15)' ] ) {
+			const variable = filter ? `--wp--custom--color--link-filter--default-darken: ${ filter };` : '';
+			await page.setContent( `
+				<style>:root { ${ variable } } ${ styles[ 1 ] }</style>
+				<body class="theme-dark-mode"><div class="has-off-white-background-color"><a href="#">Link</a></div></body>
+			` );
+			const expected = await page.evaluate( ( value ) => {
+				const element = document.createElement( 'a' );
+				element.style.filter = value;
+				return element.style.filter;
+			}, filter ?? 'brightness(0.40) saturate(1.25)' );
+			assert.equal( await page.locator( 'a' ).evaluate( ( link ) => getComputedStyle( link ).filter ), expected,
+				`${ filter ? 'Custom' : 'Fallback' } default darkening filter` );
+		}
+	} finally {
+		await browser.close();
 	}
 } );

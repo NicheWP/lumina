@@ -97,10 +97,10 @@
 				{ "slug": "tertiary-dark", "color": "hsl(154, 24%, 26%)", "name": "Tertiary Dark (Deep Alpine Sage 26%)" },
 				{ "slug": "tertiary-dark-alt", "color": "hsl(154, 26%, 20%)", "name": "Tertiary Dark Alt (Abyssal Sage 20%)" },
 
-				{ "slug": "highlight", "color": "hsl(154, 65%, 68%)", "name": "Highlight (Electric Sage for Dark BG)" },
+				{ "slug": "highlight", "color": "hsl(154, 70%, 60%)", "name": "Highlight (Electric Sage Links)" },
 				{ "slug": "highlight-alt", "color": "hsl(150, 88%, 21.5%)", "name": "Highlight Alt (Vivid Pine Links)" },
 
-				{ "slug": "highlight-accent", "color": "hsl(206, 75%, 90%)", "name": "Highlight (Luminescent Sky Links)" },
+				{ "slug": "highlight-accent", "color": "hsl(206, 80%, 78%)", "name": "Highlight Accent (Luminescent Sky Links)" },
 				{ "slug": "highlight-accent-alt", "color": "hsl(206, 65%, 35.5%)", "name": "Highlight Alt (Deep Sky Links)" },
 
 				{ "slug": "neutral", "color": "hsl(40, 18%, 94%)", "name": "Neutral (Warm Sand 94%)" },
@@ -118,15 +118,12 @@
 				{ "slug": "base", "color": "hsl(32, 20%, 97%)", "name": "Base (Almond White)" },
 				{ "slug": "contrast", "color": "hsl(214, 12%, 11%)", "name": "Contrast (Midnight Indigo)" },
 
-				{ "slug": "primary-subtle-alt", "color": "hsl(34, 16%, 83%)", "name": "Primary Subtle Alt (Parchment 83%)" },
-				{ "slug": "secondary-subtle-alt", "color": "hsl(206, 18%, 83%)", "name": "Secondary Subtle Alt (Sky 83%)" },
-				{ "slug": "tertiary-subtle-alt", "color": "hsl(154, 16%, 83%)", "name": "Tertiary Subtle Alt (Sage 83%)" },
+				{ "slug": "primary-subtle-alt", "color": "hsl(34, 16%, 85%)", "name": "Primary Subtle Alt (Parchment 85%)" },
+				{ "slug": "secondary-subtle-alt", "color": "hsl(206, 18%, 85%)", "name": "Secondary Subtle Alt (Sky 85%)" },
+				{ "slug": "tertiary-subtle-alt", "color": "hsl(154, 16%, 85%)", "name": "Tertiary Subtle Alt (Sage 85%)" },
 
-				{ "slug": "highlight-accent-2", "color": "hsl(206, 80%, 92%)", "name": "Highlight Secondary (Luminescent Sky Links)" },
-				{ "slug": "highlight-accent-2-alt", "color": "hsl(206, 65%, 36%)", "name": "Highlight Secondary Alt (Deep Sky Links)" },
-
-				{ "slug": "deep-green", "color": "hsl(170, 45%, 20%)", "name": "Deep Green (Forest Sage 20%)"},
-				{ "slug": "deep-green-alt", "color": "hsl(170, 50%, 15%)", "name": "Deep Green Alt (Rich Green 15%)"},
+				{ "slug": "highlight-accent-2", "color": "hsl(206, 80%, 78%)", "name": "Highlight Secondary (Luminescent Sky Links)" },
+				{ "slug": "highlight-accent-2-alt", "color": "hsl(206, 65%, 35.5%)", "name": "Highlight Secondary Alt (Deep Sky Links)" },
 
 				{ "slug": "white", "color": "hsl(0, 0%, 100%)", "name": "White" },
 				{ "slug": "black", "color": "hsl(0, 0%, 0%)", "name": "Black" },

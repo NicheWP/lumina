@@ -23,9 +23,10 @@
 					"highlight": 	"var(--wp--preset--color--highlight)"
 				},	
 				"linkFilter": {
-					"primary-alt": "saturate(0.65) brightness(1.90)",
-					"secondary-alt": "saturate(0.75) brightness(1.60)",
-					"tertiary-alt": "saturate(0.80) brightness(1.45)"
+					"defaultLighten": "saturate(0.35) brightness(2.75)",
+					"primary-alt": "none",
+					"secondary-alt": "none",
+					"tertiary-alt": "none"
 				},
 				"opacity": {
 					"tintColor": 	"var(--wp--preset--color--highlight-accent)"

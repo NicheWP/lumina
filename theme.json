@@ -24,6 +24,8 @@
 					"text": 		"var(--wp--preset--color--off-white)"
 				},
 				"linkFilter": {
+					"defaultLighten": "contrast(0.5) brightness(1.8) saturate(1.6)",
+					"defaultDarken": "brightness(0.40) saturate(1.25)",
 					"primary-alt": "saturate(0.20) brightness(2.70)",
 					"secondary-alt": "saturate(0.45) brightness(2.55)",
 					"tertiary-alt": "saturate(0.15) brightness(2.75)"
@@ -442,10 +444,10 @@
 				{ "slug": "tertiary-dark", "color": "hsl(154, 24%, 26%)", "name": "Tertiary Dark (Deep Alpine Sage 26%)" },
 				{ "slug": "tertiary-dark-alt", "color": "hsl(154, 26%, 20%)", "name": "Tertiary Dark Alt (Abyssal Sage 20%)" },
 
-				{ "slug": "highlight", "color": "hsl(154, 65%, 68%)", "name": "Highlight (Electric Sage Links)" },
+				{ "slug": "highlight", "color": "hsl(154, 70%, 60%)", "name": "Highlight (Electric Sage Links)" },
 				{ "slug": "highlight-alt", "color": "hsl(150, 88%, 21.5%)", "name": "Highlight Alt (Vivid Pine Links)" },
 
-				{ "slug": "highlight-accent", "color": "hsl(206, 75%, 90%)", "name": "Highlight Accent (Luminescent Sky Links)" },
+				{ "slug": "highlight-accent", "color": "hsl(206, 80%, 78%)", "name": "Highlight Accent (Luminescent Sky Links)" },
 				{ "slug": "highlight-accent-alt", "color": "hsl(206, 65%, 35.5%)", "name": "Highlight Alt (Deep Sky Links)" },
 
 				{ "slug": "neutral", "color": "hsl(40, 18%, 94%)", "name": "Neutral (Warm Sand 94%)" },

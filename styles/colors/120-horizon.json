@@ -20,7 +20,8 @@
 					"highlight":    "var(--wp--preset--color--highlight-alt)"
 				},
 				"linkFilter": {
-					"primary-alt": "saturate(0.45) brightness(2.30)",
+					"defaultLighten": "contrast(0.4) brightness(1.7) saturate(1.4)",
+					"primary-alt": "contrast(0.4) brightness(1.9) saturate(0.8)",
 					"secondary-alt": "saturate(0.30) brightness(2.45)",
 					"tertiary-alt": "saturate(0.25) brightness(2.50)"
 				},
@@ -42,10 +43,6 @@
 				{ "slug": "primary-subtle", "color": "hsl(18, 28%, 91%)", "name": "Primary Subtle (Whisper Clay 91%)" },
 				{ "slug": "secondary-subtle", "color": "hsl(206, 24%, 91%)", "name": "Secondary Subtle (Whisper Sky 91%)" },
 				{ "slug": "tertiary-subtle", "color": "hsl(34, 22%, 91%)", "name": "Tertiary Subtle (Whisper Parchment 91%)" },
-
-				{ "slug": "primary-subtle-alt", "color": "hsl(18, 22%, 84%)", "name": "Primary Subtle Alt (Clay Hairline 84%)" },
-				{ "slug": "secondary-subtle-alt", "color": "hsl(206, 18%, 83%)", "name": "Secondary Subtle Alt (Sky 83%)" },
-				{ "slug": "tertiary-subtle-alt", "color": "hsl(34, 20%, 84%)", "name": "Tertiary Subtle Alt (Parchment Border 84%)" },
 
 				{ "slug": "primary-alt", "color": "hsl(18, 40%, 32%)", "name": "Primary Alt (Deep Coastal Terracotta 32%)" },
 				{ "slug": "secondary-alt", "color": "hsl(206, 26%, 34%)", "name": "Secondary Alt (Storm Navy 34%)" },

@@ -15,6 +15,7 @@
 					"separator": 	"var(--wp--preset--color--secondary)"
 				},
 				"linkFilter": {
+					"defaultLighten": "contrast(0.4) brightness(1.76) saturate(1.4)",
 					"primary-alt": "saturate(0.35) brightness(2.85)",
 					"secondary-alt": "saturate(0.35) brightness(3.05)",
 					"tertiary-alt": "saturate(0.45) brightness(3.05)"

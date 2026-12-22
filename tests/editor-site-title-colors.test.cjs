@@ -45,6 +45,8 @@ for ( const [ name, css ] of Object.entries( styles ) ) {
 					--wp--preset--color--highlight-alt: rgb(0, 80, 40);
 					--wp--preset--color--off-white: rgb(250, 250, 250);
 					--wp--custom--color--contrast--primary: rgb(30, 40, 50);
+					--wp--custom--color--link-filter--default-lighten: brightness(1.6);
+					--wp--custom--color--link-filter--default-darken: brightness(0.5);
 				}
 				${ css[ 'theme-styles' ] }
 				${ css[ 'theme-light-mode' ] }
@@ -86,6 +88,7 @@ for ( const [ name, css ] of Object.entries( styles ) ) {
 			</body>
 				` );
 				const color = ( id ) => page.locator( `#${ id }` ).evaluate( ( el ) => getComputedStyle( el ).color );
+				const filter = ( id ) => page.locator( `#${ id }` ).evaluate( ( el ) => getComputedStyle( el ).filter );
 				for ( const id of [ 'light', 'image', 'svg' ] ) {
 					assert.equal( await color( id ), 'rgb(0, 80, 40)', `${ mode } ${ id } resting` );
 				}
@@ -93,22 +96,28 @@ for ( const [ name, css ] of Object.entries( styles ) ) {
 				assert.equal( await color( 'primary-custom' ), 'rgb(200, 0, 0)', `${ mode } primary custom resting` );
 				assert.equal( await color( 'named' ), 'rgb(250, 250, 250)', `${ mode } named resting` );
 				assert.equal( await color( 'other-block' ), 'rgb(0, 80, 40)', `${ mode } other block resting` );
-				const expectedDark = mode === 'very-light' ? 'rgb(250, 250, 250)' : 'rgb(250, 240, 0)';
+				const expectedDark = mode === 'very-light' ? 'rgb(250, 250, 250)' : 'rgb(0, 80, 40)';
 				for ( const id of [ 'dark', 'self', 'gradient', 'inline-gradient' ] ) {
 					assert.equal( await color( id ), expectedDark, `${ mode } ${ id } resting` );
+					assert.equal( await filter( id ), mode === 'light' ? 'brightness(1.6)' : 'none', `${ mode } ${ id } resting filter` );
 				}
-				assert.equal( await color( 'alternate' ), mode === 'very-light' ? 'rgb(0, 80, 40)' : expectedDark, `${ mode } alternate resting` );
+				assert.equal( await color( 'alternate' ), 'rgb(0, 80, 40)', `${ mode } alternate resting` );
+				assert.equal( await filter( 'alternate' ), mode === 'light' ? 'brightness(1.6)'
+					: mode === 'very-light' ? 'saturate(0.2) brightness(2.7)' : 'none', `${ mode } alternate resting filter` );
 				assert.equal( await color( 'primary' ), mode === 'very-light' ? 'rgb(0, 80, 40)' : 'rgb(30, 40, 50)', `${ mode } primary resting` );
 				assert.equal( await color( 'other' ), expectedDark, `${ mode } ordinary resting` );
+				assert.equal( await filter( 'light' ), mode === 'dark' ? 'brightness(0.5)' : 'none', `${ mode } light resting filter` );
+				assert.equal( await filter( 'custom' ), mode === 'light' ? 'brightness(1.6)' : 'none', `${ mode } custom resting filter` );
 				for ( const id of [ 'dark', 'alternate', 'gradient', 'inline-gradient', 'other' ] ) {
 					await page.locator( `#${ id }` ).hover();
-					const expected = mode === 'very-light' && id === 'alternate' ? 'rgb(0, 80, 40)' : expectedDark;
+					const expected = id === 'alternate' ? 'rgb(0, 80, 40)' : expectedDark;
 					assert.equal( await color( id ), expected, `${ mode } ${ id } hover` );
 				}
 				const filtered = page.locator( '#filtered' );
 				await filtered.hover();
-				assert.equal( await color( 'filtered' ), mode === 'very-light' ? 'rgb(0, 80, 40)' : expectedDark, `${ mode } filtered hover color` );
-				assert.equal( await filtered.evaluate( ( el ) => getComputedStyle( el ).filter ), mode === 'very-light' ? 'saturate(0.45) brightness(2.55)' : 'none', `${ mode } filtered hover filter` );
+				assert.equal( await color( 'filtered' ), 'rgb(0, 80, 40)', `${ mode } filtered hover color` );
+				assert.equal( await filter( 'filtered' ), mode === 'light' ? 'brightness(1.6)'
+					: mode === 'very-light' ? 'saturate(0.45) brightness(2.55)' : 'none', `${ mode } filtered hover filter` );
 				await page.keyboard.press( 'Tab' );
 				await page.locator( '#dark' ).focus();
 				assert.equal( await page.locator( '#dark' ).evaluate( ( el ) => el.matches( ':focus-visible' ) ), true, `${ mode } focus-visible` );

@@ -13,6 +13,7 @@
 				"border": 			"color-mix(in srgb, currentColor 8%, transparent)",
 				"outline": 			"color-mix(in srgb, currentColor 12%, transparent)",
 				"linkFilter": {
+					"defaultLighten": "contrast(0.5) brightness(1.8) saturate(1.6)",
 					"primary-alt": 	"brightness(0.92)",
 					"secondary-alt": "none",
 					"tertiary-alt": "none"
@@ -62,10 +63,10 @@
 				{ "slug": "tertiary-dark-alt", "color": "hsl(154, 26%, 32%)", "name": "Tertiary Dark Alt (Deep Alpine Sage 32%)" },
 
 				{ "slug": "highlight", "color": "hsl(154, 78%, 94%)", "name": "Highlight (Electric Sage Links)" },
-				{ "slug": "highlight-alt", "color": "hsl(150, 88%, 22%)", "name": "Highlight Alt (Vivid Pine Links)" },
+				{ "slug": "highlight-alt", "color": "hsl(150, 88%, 21.5%)", "name": "Highlight Alt (Vivid Pine Links)" },
 
 				{ "slug": "highlight-accent", "color": "hsl(206, 80%, 91%)", "name": "Highlight (Luminescent Sky Links)" },
-				{ "slug": "highlight-accent-alt", "color": "hsl(206, 65%, 34%)", "name": "Highlight Alt (Deep Sky Links Links)" },
+				{ "slug": "highlight-accent-alt", "color": "hsl(206, 65%, 32.5%)", "name": "Highlight Alt (Deep Sky Links Links)" },
 
 				{ "slug": "neutral", "color": "hsl(40, 18%, 96%)", "name": "Neutral (Warm Sand 96%)" },
 				{ "slug": "neutral-alt", "color": "hsl(40, 15%, 90%)", "name": "Neutral Alt (Sand 90%)" },

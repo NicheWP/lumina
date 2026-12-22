@@ -25,9 +25,9 @@ Source: `theme.json`
 | Dark Alt (Midnight Blue Deep 21%) | dark-alt | hsl(209, 24%, 21%) |
 | Tertiary Dark (Deep Alpine Sage 26%) | tertiary-dark | hsl(154, 24%, 26%) |
 | Tertiary Dark Alt (Abyssal Sage 20%) | tertiary-dark-alt | hsl(154, 26%, 20%) |
-| Highlight (Electric Sage Links) | highlight | hsl(154, 65%, 68%) |
+| Highlight (Electric Sage Links) | highlight | hsl(154, 70%, 60%) |
 | Highlight Alt (Vivid Pine Links) | highlight-alt | hsl(150, 88%, 21.5%) |
-| Highlight Accent (Luminescent Sky Links) | highlight-accent | hsl(206, 75%, 90%) |
+| Highlight Accent (Luminescent Sky Links) | highlight-accent | hsl(206, 80%, 78%) |
 | Highlight Alt (Deep Sky Links) | highlight-accent-alt | hsl(206, 65%, 35.5%) |
 | Neutral (Warm Sand 94%) | neutral | hsl(40, 18%, 94%) |
 | Neutral Alt (Sand 88%) | neutral-alt | hsl(40, 15%, 88%) |
@@ -96,9 +96,6 @@ Source: `styles/colors/120-horizon.json`
 | Primary Subtle (Whisper Clay 91%) | primary-subtle | hsl(18, 28%, 91%) |
 | Secondary Subtle (Whisper Sky 91%) | secondary-subtle | hsl(206, 24%, 91%) |
 | Tertiary Subtle (Whisper Parchment 91%) | tertiary-subtle | hsl(34, 22%, 91%) |
-| Primary Subtle Alt (Clay Hairline 84%) | primary-subtle-alt | hsl(18, 22%, 84%) |
-| Secondary Subtle Alt (Sky 83%) | secondary-subtle-alt | hsl(206, 18%, 83%) |
-| Tertiary Subtle Alt (Parchment Border 84%) | tertiary-subtle-alt | hsl(34, 20%, 84%) |
 | Primary Alt (Deep Coastal Terracotta 32%) | primary-alt | hsl(18, 40%, 32%) |
 | Secondary Alt (Storm Navy 34%) | secondary-alt | hsl(206, 26%, 34%) |
 | Tertiary Alt (Burnished Ochre 32%) | tertiary-alt | hsl(34, 34%, 32%) |
@@ -389,9 +386,9 @@ Source: `styles/colors/510-light.json`
 | Tertiary Dark (Crisp Pine Green 38%) | tertiary-dark | hsl(154, 24%, 38%) |
 | Tertiary Dark Alt (Deep Alpine Sage 32%) | tertiary-dark-alt | hsl(154, 26%, 32%) |
 | Highlight (Electric Sage Links) | highlight | hsl(154, 78%, 94%) |
-| Highlight Alt (Vivid Pine Links) | highlight-alt | hsl(150, 88%, 22%) |
+| Highlight Alt (Vivid Pine Links) | highlight-alt | hsl(150, 88%, 21.5%) |
 | Highlight (Luminescent Sky Links) | highlight-accent | hsl(206, 80%, 91%) |
-| Highlight Alt (Deep Sky Links Links) | highlight-accent-alt | hsl(206, 65%, 34%) |
+| Highlight Alt (Deep Sky Links Links) | highlight-accent-alt | hsl(206, 65%, 32.5%) |
 | Neutral (Warm Sand 96%) | neutral | hsl(40, 18%, 96%) |
 | Neutral Alt (Sand 90%) | neutral-alt | hsl(40, 15%, 90%) |
 | Off White (Desert Alabaster 98%) | off-white | hsl(40, 20%, 98%) |
@@ -428,9 +425,9 @@ Source: `styles/colors/910-default-all.json`
 | Dark Alt (Midnight Blue Deep 21%) | dark-alt | hsl(209, 24%, 21%) |
 | Tertiary Dark (Deep Alpine Sage 26%) | tertiary-dark | hsl(154, 24%, 26%) |
 | Tertiary Dark Alt (Abyssal Sage 20%) | tertiary-dark-alt | hsl(154, 26%, 20%) |
-| Highlight (Electric Sage for Dark BG) | highlight | hsl(154, 65%, 68%) |
+| Highlight (Electric Sage Links) | highlight | hsl(154, 70%, 60%) |
 | Highlight Alt (Vivid Pine Links) | highlight-alt | hsl(150, 88%, 21.5%) |
-| Highlight (Luminescent Sky Links) | highlight-accent | hsl(206, 75%, 90%) |
+| Highlight Accent (Luminescent Sky Links) | highlight-accent | hsl(206, 80%, 78%) |
 | Highlight Alt (Deep Sky Links) | highlight-accent-alt | hsl(206, 65%, 35.5%) |
 | Neutral (Warm Sand 94%) | neutral | hsl(40, 18%, 94%) |
 | Neutral Alt (Sand 88%) | neutral-alt | hsl(40, 15%, 88%) |
@@ -444,13 +441,11 @@ Source: `styles/colors/910-default-all.json`
 | Not Quite Black (Rich Tinted Carbon) | not-quite-black | hsl(209, 15%, 11%) |
 | Base (Almond White) | base | hsl(32, 20%, 97%) |
 | Contrast (Midnight Indigo) | contrast | hsl(214, 12%, 11%) |
-| Primary Subtle Alt (Parchment 83%) | primary-subtle-alt | hsl(34, 16%, 83%) |
-| Secondary Subtle Alt (Sky 83%) | secondary-subtle-alt | hsl(206, 18%, 83%) |
-| Tertiary Subtle Alt (Sage 83%) | tertiary-subtle-alt | hsl(154, 16%, 83%) |
-| Highlight Secondary (Luminescent Sky Links) | highlight-accent-2 | hsl(206, 80%, 92%) |
-| Highlight Secondary Alt (Deep Sky Links) | highlight-accent-2-alt | hsl(206, 65%, 36%) |
-| Deep Green (Forest Sage 20%) | deep-green | hsl(170, 45%, 20%) |
-| Deep Green Alt (Rich Green 15%) | deep-green-alt | hsl(170, 50%, 15%) |
+| Primary Subtle Alt (Parchment 85%) | primary-subtle-alt | hsl(34, 16%, 85%) |
+| Secondary Subtle Alt (Sky 85%) | secondary-subtle-alt | hsl(206, 18%, 85%) |
+| Tertiary Subtle Alt (Sage 85%) | tertiary-subtle-alt | hsl(154, 16%, 85%) |
+| Highlight Secondary (Luminescent Sky Links) | highlight-accent-2 | hsl(206, 80%, 78%) |
+| Highlight Secondary Alt (Deep Sky Links) | highlight-accent-2-alt | hsl(206, 65%, 35.5%) |
 | White | white | hsl(0, 0%, 100%) |
 | Black | black | hsl(0, 0%, 0%) |
 | Very Light Green (Moss Subtle 91%) | very-light-green | hsl(154, 20%, 91%) |

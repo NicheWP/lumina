@@ -11,6 +11,7 @@
 					"mode": 		"light"
 				},
 				"linkFilter": {
+					"defaultLighten": "contrast(0.5) brightness(1.8) saturate(1.6)",
 					"primary-alt": "saturate(0.15) brightness(2.75)",
 					"secondary-alt": "saturate(0.45) brightness(2.55)",
 					"tertiary-alt": "saturate(0.20) brightness(2.70)"
