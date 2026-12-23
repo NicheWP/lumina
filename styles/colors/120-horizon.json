@@ -28,9 +28,9 @@
 				"link": {
 					"hoverOpacity": "0.85"
 				},
+				"accent": 			"var(--wp--preset--color--tertiary)",
 				"heading": {
-					"text": 		"var(--wp--preset--color--contrast)",
-					"separator": 	"var(--wp--preset--color--tertiary)"
+					"text": 		"var(--wp--preset--color--contrast)"
 				}
 			}
 		},

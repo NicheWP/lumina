@@ -284,6 +284,62 @@ test( 'unmapped gradients underline eligible links only in post content', async 
 	}
 } );
 
+test( 'base keeps the heading color while highlight and gray headings inherit surface text', async () => {
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	try {
+		const page = await browser.newPage();
+		for ( const [ format, styles ] of Object.entries( styleSets ) ) {
+			for ( const mode of [ 'light', 'very-light', 'dark' ] ) {
+				await page.setContent( `
+					<style>
+						:root {
+							--wp--preset--color--almost-black: rgb(11, 12, 13);
+							--wp--custom--color--contrast--highlight: rgb(21, 22, 23);
+							--wp--custom--color--contrast--highlight-accent: rgb(31, 32, 33);
+							--wp--custom--color--contrast--highlight-accent-2: rgb(51, 52, 53);
+							--wp--custom--color--contrast--highlight-accent-2-alt: rgb(61, 62, 63);
+							--wp--custom--color--contrast--gray: rgb(41, 42, 43);
+							--wp--custom--color--contrast--base: rgb(71, 72, 73);
+						}
+						${ styles[ 'theme-styles' ].toString() }
+						${ styles[ 'theme-light-mode' ].toString() }
+						${ styles[ 'theme-dark-mode' ].toString() }
+						${ styles[ 'theme-named-colors' ].toString() }
+						h2 { color: rgb(5, 150, 30); }
+					</style>
+					<body class="theme-${ mode }-mode">
+						<div class="has-background has-base-background-color"><h2 class="wp-block-heading" id="base">Heading</h2></div>
+						<div class="has-background has-highlight-background-color"><h2 class="wp-block-heading" id="highlight">Heading</h2></div>
+						<div class="has-background has-highlight-accent-background-color"><h2 class="wp-block-heading" id="highlight-accent">Heading</h2></div>
+						<div class="has-background has-highlight-accent-2-background-color"><h2 class="wp-block-heading" id="highlight-accent-2">Heading</h2></div>
+						<div class="has-background has-highlight-accent-2-alt-background-color"><h2 class="wp-block-heading" id="highlight-accent-2-alt">Heading</h2></div>
+						<div class="has-background has-gray-background-color"><h2 class="wp-block-heading" id="gray">Heading</h2></div>
+						<div class="has-background has-gray-gradient-background"><h2 class="wp-block-heading" id="gray-gradient">Heading</h2></div>
+					</body>
+				` );
+				for ( const [ id, expected ] of [
+					[ 'base', 'rgb(5, 150, 30)' ],
+					[ 'highlight', 'rgb(21, 22, 23)' ],
+					[ 'highlight-accent', 'rgb(31, 32, 33)' ],
+					[ 'highlight-accent-2', 'rgb(51, 52, 53)' ],
+					[ 'highlight-accent-2-alt', 'rgb(61, 62, 63)' ],
+					[ 'gray', 'rgb(41, 42, 43)' ],
+					[ 'gray-gradient', 'rgb(41, 42, 43)' ],
+				] ) {
+					const actual = await page.locator( `#${ id }` ).evaluate( ( heading ) => getComputedStyle( heading ).color );
+					assert.equal( actual, expected, `${ format } ${ mode } ${ id }` );
+				}
+			}
+		}
+	} finally {
+		await browser.close();
+	}
+} );
+
 test( 'adaptive gray headings use mode colors while contrast headings inherit', async () => {
 	const options = { headless: true };
 	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {

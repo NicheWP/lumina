@@ -99,15 +99,15 @@
 }
 
 .block-editor-block-list__block.is-style-separator {
-  --lumina-editor-separator-color: var(--wp--custom--color--heading--separator, var(--wp--preset--color--tertiary));
+  --lumina-editor-separator-color: var(--wp--custom--color--accent, var(--wp--preset--color--primary));
 }
 
 .block-editor-block-list__block.is-style-separator-2 {
-  --lumina-editor-separator-color: var(--wp--custom--color--heading--separator2, var(--wp--preset--color--secondary));
+  --lumina-editor-separator-color: var(--wp--custom--color--accent-2, var(--wp--preset--color--secondary));
 }
 
 .block-editor-block-list__block.is-style-separator-3 {
-  --lumina-editor-separator-color: var(--wp--custom--color--heading--separator3, var(--wp--preset--color--neutral));
+  --lumina-editor-separator-color: var(--wp--custom--color--accent-3, var(--wp--preset--color--neutral));
 }
 
 .block-editor-block-list__block:is(.is-style-separator, .is-style-separator-2, .is-style-separator-3) {

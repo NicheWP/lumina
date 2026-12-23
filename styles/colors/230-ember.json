@@ -14,9 +14,9 @@
 					"background": 	"var(--wp--preset--color--primary)",
 					"text": 		"var(--wp--preset--color--off-white)"
 				},
+				"accent": 			"var(--wp--preset--color--secondary)",
 				"heading": { 
-					"text": 		"var(--wp--preset--color--dark-alt)", 
-					"separator": 	"var(--wp--preset--color--secondary)"
+					"text": 		"var(--wp--preset--color--dark-alt)"
 				},
 				"linkFilter": {
 					"defaultLighten": "contrast(0.3) brightness(1.84) saturate(1)",

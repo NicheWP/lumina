@@ -33,9 +33,11 @@
 				"link": {
 					"hoverOpacity": "0.75"
 				},
+				"accent": 			"var(--wp--preset--color--primary)",
+				"accent-2": 		"var(--wp--preset--color--secondary)",
+				"accent-3": 		"var(--wp--preset--color--neutral)",
 				"heading": {
-					"text": 		"var(--wp--preset--color--dark)",
-					"separator": 	"var(--wp--preset--color--primary)"
+					"text": 		"var(--wp--preset--color--dark)"
 				},
 				"shadow": {
 					"natural": 		"1px 4px 8px rgba(42, 50, 61, 0.14), 1px 2px 3px rgba(42, 50, 61, 0.08)",
@@ -448,7 +450,7 @@
 				{ "slug": "highlight-alt", "color": "hsl(150, 88%, 21.5%)", "name": "Highlight Alt (Vivid Pine Links)" },
 
 				{ "slug": "highlight-accent", "color": "hsl(206, 80%, 78%)", "name": "Highlight Accent (Luminescent Sky Links)" },
-				{ "slug": "highlight-accent-alt", "color": "hsl(206, 65%, 35.5%)", "name": "Highlight Alt (Deep Sky Links)" },
+				{ "slug": "highlight-accent-alt", "color": "hsl(206, 65%, 35.5%)", "name": "Highlight Accent Alt (Deep Sky Links)" },
 
 				{ "slug": "neutral", "color": "hsl(40, 18%, 94%)", "name": "Neutral (Warm Sand 94%)" },
 				{ "slug": "neutral-alt", "color": "hsl(40, 15%, 88%)", "name": "Neutral Alt (Sand 88%)" },

@@ -31,7 +31,9 @@ test( 'editor selection does not take over separators or lose its outline', asyn
 			assert.match( editorCss, /--lumina-editor-separator-color/ );
 			await page.setContent( `
 				<style>
-					:root { --wp--custom--color--heading--separator: rgb(120, 85, 40);
+					:root { --wp--custom--color--accent: rgb(120, 85, 40);
+						--wp--custom--color--accent-2: rgb(10, 70, 130);
+						--wp--custom--color--accent-3: rgb(30, 80, 60);
 						--wp--preset--color--secondary: rgb(0, 100, 150);
 						--wp--preset--color--neutral: rgb(40, 100, 50);
 						--wp--preset--spacing--20: 8px; --wp--preset--spacing--30: 16px;
@@ -46,6 +48,8 @@ test( 'editor selection does not take over separators or lose its outline', asyn
 					}
 				</style>
 				<h2 id="front" class="is-style-separator">Frontend</h2>
+				<h2 id="front-2" class="is-style-separator-2">Frontend 2</h2>
+				<h2 id="front-3" class="is-style-separator-3">Frontend 3</h2>
 				<div class="editor-styles-wrapper block-editor-block-list__layout">
 					<h2 id="editor" class="block-editor-block-list__block is-style-separator">Heading</h2>
 					<h2 id="center" class="block-editor-block-list__block is-style-separator-2 has-text-align-center">Centered</h2>
@@ -61,6 +65,8 @@ test( 'editor selection does not take over separators or lose its outline', asyn
 				}, part
 			);
 			assert.equal( ( await pseudo( 'front', '::after' ) ).background, 'rgb(120, 85, 40)' );
+			assert.equal( ( await pseudo( 'front-2', '::after' ) ).background, 'rgb(10, 70, 130)' );
+			assert.equal( ( await pseudo( 'front-3', '::after' ) ).background, 'rgb(30, 80, 60)' );
 			assert.equal( ( await pseudo( 'editor', '::after' ) ).content, 'none' );
 			const initial = await pseudo( 'editor', '::before' );
 			assert.equal( initial.position, 'absolute' );
@@ -84,10 +90,88 @@ test( 'editor selection does not take over separators or lose its outline', asyn
 				}
 				await page.locator( '#editor' ).evaluate( ( el, name ) => el.classList.remove( name ), state );
 			}
-			assert.equal( ( await pseudo( 'center', '::before' ) ).background, 'rgb(0, 100, 150)' );
+			assert.equal( ( await pseudo( 'center', '::before' ) ).background, 'rgb(10, 70, 130)' );
 			assert.equal( await page.locator( '#background' ).evaluate( ( el ) => getComputedStyle( el ).paddingBottom ), '51px' );
-			assert.equal( ( await pseudo( 'flex', '::before' ) ).background, 'rgb(40, 100, 50)' );
+			assert.equal( ( await pseudo( 'flex', '::before' ) ).background, 'rgb(30, 80, 60)' );
 			assert.equal( ( await pseudo( 'flex', '::before' ) ).bottom, '0px' );
+		}
+	} finally {
+		await browser.close();
+	}
+} );
+
+test( 'accent colors preserve scheme separators in the frontend and editor', async () => {
+	const theme = JSON.parse( fs.readFileSync( path.join( root, 'theme.json' ), 'utf8' ) );
+	const schemes = [
+		[ null, 'primary' ],
+		[ '110-elements.json', 'tertiary' ],
+		[ '120-horizon.json', 'tertiary' ],
+		[ '210-heritage.json', 'secondary' ],
+		[ '230-ember.json', 'secondary' ],
+		[ '310-velvet.json', 'tertiary' ],
+		[ '320-dusk.json', 'tertiary' ],
+		[ '410-low-tide.json', 'primary' ],
+		[ '420-zinc.json', 'primary' ],
+		[ '510-light.json', 'tertiary-dark' ],
+		[ '910-default-all.json', 'primary' ],
+	];
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	try {
+		const page = await browser.newPage();
+		for ( const format of [ 'source', 'ltr', 'rtl' ] ) {
+			const [ mainCss, editorCss ] = names.map( ( name ) => format === 'source'
+				? sources[ name ]
+				: fs.readFileSync( path.join( root, `assets/css/${ name }${ format === 'rtl' ? '-rtl' : '' }.css` ), 'utf8' )
+			);
+			for ( const [ file, first ] of schemes ) {
+				const variation = file
+					? JSON.parse( fs.readFileSync( path.join( root, 'styles/colors', file ), 'utf8' ) )
+					: {};
+				const palette = new Map( [
+					...theme.settings.color.palette,
+					...( variation.settings?.color?.palette || [] ),
+				].map( ( color ) => [ color.slug, color.color ] ) );
+				const custom = {
+					...theme.settings.custom.color,
+					...variation.settings?.custom?.color,
+				};
+				const slugs = [ first, 'secondary', 'neutral' ];
+				const properties = [ 'accent', 'accent-2', 'accent-3' ];
+				const presets = [ ...palette ].map( ( [ slug, value ] ) =>
+					`--wp--preset--color--${ slug }: ${ value };`
+				).join( '\n' );
+				const accents = properties.map( ( property ) =>
+					`--wp--custom--color--${ property }: ${ custom[ property ] };`
+				).join( '\n' );
+				for ( const mode of [ 'configured', 'fallback' ] ) {
+					if ( mode === 'fallback' && file ) {
+						continue;
+					}
+					await page.setContent( `
+						<style>:root { ${ presets } ${ mode === 'configured' ? accents : '' } }
+							${ mainCss } ${ editorCss }
+						</style>
+						${ slugs.map( ( slug, index ) => `
+							<span id="expected-${ index }" style="color: var(--wp--preset--color--${ slug })">Expected</span>
+							<h2 id="front-${ index }" class="is-style-separator${ index ? `-${ index + 1 }` : '' }">Front</h2>
+							<h2 id="editor-${ index }" class="block-editor-block-list__block is-style-separator${ index ? `-${ index + 1 }` : '' }">Editor</h2>
+						` ).join( '' ) }
+					` );
+					for ( let index = 0; index < slugs.length; index++ ) {
+						const expected = await page.locator( `#expected-${ index }` ).evaluate( ( el ) => getComputedStyle( el ).color );
+						for ( const [ target, pseudo ] of [ [ 'front', '::after' ], [ 'editor', '::before' ] ] ) {
+							const actual = await page.locator( `#${ target }-${ index }` ).evaluate(
+								( el, part ) => getComputedStyle( el, part ).backgroundColor, pseudo
+							);
+							assert.equal( actual, expected, `${ format } ${ file || 'Main' } ${ mode } ${ target } ${ index + 1 }` );
+						}
+					}
+				}
+			}
 		}
 	} finally {
 		await browser.close();

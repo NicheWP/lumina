@@ -31,17 +31,7 @@ h1, h2, h3, h4, h5, h6) {
   color: inherit;
 }
 
-:where(body.theme-dark-mode) .has-highlight-background-color :is(.wp-block-heading,
-.wp-block-post-title,
-.wp-block-query-title,
-.wp-block-site-title,
-.wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(body.theme-dark-mode) .has-highlight-accent-background-color :is(.wp-block-heading,
-.wp-block-post-title,
-.wp-block-query-title,
-.wp-block-site-title,
-.wp-block-site-tagline,
-h1, h2, h3, h4, h5, h6), :where(body.theme-dark-mode) :is(.has-dark-gray-background-color, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background) :is(.wp-block-heading,
+:where(body.theme-dark-mode) :is(.has-dark-gray-background-color, [style*="--wp--preset--gradient--dark-gray)"], .has-dark-gray-gradient-background) :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,

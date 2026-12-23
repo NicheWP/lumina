@@ -12,9 +12,9 @@
 				},
 				"border": 			"color-mix(in srgb, currentColor 10%, transparent)",
 				"divider": 			"color-mix(in srgb, currentColor 12%, transparent)",				
+				"accent": 			"var(--wp--preset--color--primary)",
 				"heading": {
-					"text": 		"var(--wp--preset--color--off-white)",
-					"separator": 	"var(--wp--preset--color--primary)"
+					"text": 		"var(--wp--preset--color--off-white)"
 				},
 				"button": {
 					"background": 	"var(--wp--preset--color--primary)"

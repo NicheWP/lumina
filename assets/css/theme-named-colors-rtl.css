@@ -17,7 +17,12 @@
    LUMINA THEME: NAMED COLORS CSS styles
    v1.0.0 Beta
    ========================================================================== */
-.has-highlight-accent-2-alt-background-color :is(.wp-block-heading,
+.has-highlight-accent-2-background-color :is(.wp-block-heading,
+.wp-block-post-title,
+.wp-block-query-title,
+.wp-block-site-title,
+.wp-block-site-tagline,
+h1, h2, h3, h4, h5, h6), .has-highlight-accent-2-alt-background-color :is(.wp-block-heading,
 .wp-block-post-title,
 .wp-block-query-title,
 .wp-block-site-title,

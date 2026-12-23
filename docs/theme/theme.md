@@ -28,7 +28,7 @@ Source: `theme.json`
 | Highlight (Electric Sage Links) | highlight | hsl(154, 70%, 60%) |
 | Highlight Alt (Vivid Pine Links) | highlight-alt | hsl(150, 88%, 21.5%) |
 | Highlight Accent (Luminescent Sky Links) | highlight-accent | hsl(206, 80%, 78%) |
-| Highlight Alt (Deep Sky Links) | highlight-accent-alt | hsl(206, 65%, 35.5%) |
+| Highlight Accent Alt (Deep Sky Links) | highlight-accent-alt | hsl(206, 65%, 35.5%) |
 | Neutral (Warm Sand 94%) | neutral | hsl(40, 18%, 94%) |
 | Neutral Alt (Sand 88%) | neutral-alt | hsl(40, 15%, 88%) |
 | Off White (Desert Alabaster 97.5%) | off-white | hsl(40, 20%, 97.5%) |
@@ -387,8 +387,8 @@ Source: `styles/colors/510-light.json`
 | Tertiary Dark Alt (Deep Alpine Sage 32%) | tertiary-dark-alt | hsl(154, 26%, 32%) |
 | Highlight (Electric Sage Links) | highlight | hsl(154, 78%, 94%) |
 | Highlight Alt (Vivid Pine Links) | highlight-alt | hsl(150, 88%, 21.5%) |
-| Highlight (Luminescent Sky Links) | highlight-accent | hsl(206, 80%, 91%) |
-| Highlight Alt (Deep Sky Links Links) | highlight-accent-alt | hsl(206, 65%, 32.5%) |
+| Highlight Accent (Luminescent Sky Links) | highlight-accent | hsl(206, 80%, 91%) |
+| Highlight Accent Alt (Deep Sky Links) | highlight-accent-alt | hsl(206, 65%, 32.5%) |
 | Neutral (Warm Sand 96%) | neutral | hsl(40, 18%, 96%) |
 | Neutral Alt (Sand 90%) | neutral-alt | hsl(40, 15%, 90%) |
 | Off White (Desert Alabaster 98%) | off-white | hsl(40, 20%, 98%) |
@@ -428,7 +428,7 @@ Source: `styles/colors/910-default-all.json`
 | Highlight (Electric Sage Links) | highlight | hsl(154, 70%, 60%) |
 | Highlight Alt (Vivid Pine Links) | highlight-alt | hsl(150, 88%, 21.5%) |
 | Highlight Accent (Luminescent Sky Links) | highlight-accent | hsl(206, 80%, 78%) |
-| Highlight Alt (Deep Sky Links) | highlight-accent-alt | hsl(206, 65%, 35.5%) |
+| Highlight Accent Alt (Deep Sky Links) | highlight-accent-alt | hsl(206, 65%, 35.5%) |
 | Neutral (Warm Sand 94%) | neutral | hsl(40, 18%, 94%) |
 | Neutral Alt (Sand 88%) | neutral-alt | hsl(40, 15%, 88%) |
 | Off White (Desert Alabaster 97.5%) | off-white | hsl(40, 20%, 97.5%) |

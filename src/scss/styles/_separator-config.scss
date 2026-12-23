@@ -1,17 +1,17 @@
 /// Primary separator line color.
 /// @group Heading Styles
 /// @type String
-$sep-color: var(--wp--custom--color--heading--separator, var(--wp--preset--color--tertiary));
+$sep-color: var(--wp--custom--color--accent, var(--wp--preset--color--primary));
 
 /// Secondary separator line color.
 /// @group Heading Styles
 /// @type String
-$sep-color-2: var(--wp--custom--color--heading--separator2, var(--wp--preset--color--secondary));
+$sep-color-2: var(--wp--custom--color--accent-2, var(--wp--preset--color--secondary));
 
 /// Tertiary / neutral separator line color.
 /// @group Heading Styles
 /// @type String
-$sep-color-3: var(--wp--custom--color--heading--separator3, var(--wp--preset--color--neutral));
+$sep-color-3: var(--wp--custom--color--accent-3, var(--wp--preset--color--neutral));
 
 /// Map binding heading separator class variations to color variables.
 /// @group Heading Styles

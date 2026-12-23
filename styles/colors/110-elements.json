@@ -16,9 +16,9 @@
 					"secondary-alt": "saturate(0.45) brightness(2.55)",
 					"tertiary-alt": "saturate(0.20) brightness(2.70)"
 				},
+				"accent": 			"var(--wp--preset--color--tertiary)",
 				"heading": {
-					"text": 		"var(--wp--preset--color--dark)",
-					"separator": 	"var(--wp--preset--color--tertiary)"
+					"text": 		"var(--wp--preset--color--dark)"
 				}
 			}
 		},	

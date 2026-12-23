@@ -10,9 +10,9 @@
 					"mode": 		"light",
 					"scheme": 		"heritage"
 				},
+				"accent": 			"var(--wp--preset--color--secondary)",
 				"heading": {
-					"text": 		"var(--wp--preset--color--contrast)",
-					"separator": 	"var(--wp--preset--color--secondary)"
+					"text": 		"var(--wp--preset--color--contrast)"
 				},
 				"linkFilter": {
 					"defaultLighten": "contrast(0.4) brightness(1.76) saturate(1.4)",

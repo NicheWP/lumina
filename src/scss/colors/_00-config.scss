@@ -76,7 +76,7 @@ $color-registry: (
     ( color: 'tertiary-subtle',     text: 'dark-light', heading: 'accent' ),
     
     // --- CORE CANVAS CONTRASTS ---
-    ( color: 'base',                 text: 'contrast', heading: 'inherit' ),
+    ( color: 'base',                 text: 'contrast' ),
 	( color: 'contrast',          	text: 'light-dark', link-light: 'lighten', link-very-light: 'lighten', 
         link-dark: 'darken',  heading: 'inherit'
     ),
@@ -90,8 +90,8 @@ $color-registry: (
     ),
 
     // --- HIGHLIGHT COLORS ---
-    ( color: 'highlight',            text: 'dark', link: 'dark', heading-dark: 'dark' ),
-    ( color: 'highlight-accent',     text: 'dark', link: 'dark', heading-dark: 'dark' ),
+    ( color: 'highlight',            text: 'dark', link: 'dark', heading: 'inherit' ),
+    ( color: 'highlight-accent',     text: 'dark', link: 'dark', heading: 'inherit' ),
 
     ( color: 'highlight-alt',        text: 'light', link: 'light', heading: 'inherit' ),
     ( color: 'highlight-accent-alt', text: 'light', link: 'light', heading: 'inherit' ),
@@ -109,7 +109,7 @@ $color-registry: (
 	( color: 'light-gray',			text: 'dark-light',	heading: 'accent',
 			footer: 'hover-highlight-alt',				footer-dark: 'hover-highlight'
 	),
-    ( color: 'gray',      text: 'dark-light', link: 'inherit',
+    ( color: 'gray',      text: 'dark-light', link: 'inherit', heading: 'inherit',
     		footer: 'hover-highlight-alt', footer-dark: 'hover-highlight' 
     ),
     ( color: 'dark-gray', text: 'light-dark', link: 'inherit',
@@ -189,7 +189,7 @@ $color-registry: (
     ( color: 'dark-red',          text: 'light',  	    link: 'inherit',    type: 'named' ),
 
     // --- ADDITIONAL HIGHLIGHT COLORS ---
-    ( color: 'highlight-accent-2',   text: 'dark',      link: 'dark', heading-dark: 'dark', type: 'named' ),
+    ( color: 'highlight-accent-2',   text: 'dark',      link: 'dark', heading: 'inherit', type: 'named' ),
     ( color: 'highlight-accent-2-alt', text: 'light',   link: 'light', heading: 'inherit', type: 'named' ),
 
 );
