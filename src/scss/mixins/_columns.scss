@@ -1,4 +1,17 @@
-/* Center descendants after a Columns block fully collapses to one column. */
+/* ==========================================================================
+   COLUMNS ALIGNMENT MIXINS
+   ========================================================================== */
+
+////
+/// @group Columns Logic
+////
+
+/// Centers content when a Columns block has collapsed to one column.
+///
+/// The caller controls the stacking layout and breakpoint.
+///
+/// @group Columns Logic
+/// @output Sets row spacing and centers text, media, flex content, and navigation
 @mixin stacked {
 	row-gap: var(--wp--preset--spacing--20);
 

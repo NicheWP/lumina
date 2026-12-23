@@ -4,7 +4,9 @@
 /**
  * Breakpoints & Media Queries
  */
-/* Center descendants after a Columns block fully collapses to one column. */
+/* ==========================================================================
+   COLUMNS ALIGNMENT MIXINS
+   ========================================================================== */
 /* ==========================================================================
    LUMINA: Master Columns & Gutter Dividers Engine (columns_dividers.scss)
    ========================================================================== */

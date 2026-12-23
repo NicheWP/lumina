@@ -111,7 +111,6 @@ $link-offset: var(--wp--custom--link--offset, 0.1em);
 ///
 /// @group Heading Styles
 /// @type String
-// $link-color: currentcolor;
 $link-color: color-mix(in srgb, currentcolor var(--wp--custom--color--opacity--muted, 60%), transparent);
 
 /* --------------------------------------------------------------------------
