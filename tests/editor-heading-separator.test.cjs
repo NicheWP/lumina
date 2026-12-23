@@ -128,8 +128,9 @@ test( 'accent colors preserve scheme separators in the frontend and editor', asy
 				: fs.readFileSync( path.join( root, `assets/css/${ name }${ format === 'rtl' ? '-rtl' : '' }.css` ), 'utf8' )
 			);
 			for ( const [ file, first ] of schemes ) {
+				const directory = file === '910-default-all.json' ? 'src/json/colors' : 'styles/colors';
 				const variation = file
-					? JSON.parse( fs.readFileSync( path.join( root, 'styles/colors', file ), 'utf8' ) )
+					? JSON.parse( fs.readFileSync( path.join( root, directory, file ), 'utf8' ) )
 					: {};
 				const palette = new Map( [
 					...theme.settings.color.palette,

@@ -1,6 +1,6 @@
 # Lumina Theme Design Tokens
 
-Generated from `theme.json` and the color style variations.
+Generated from `theme.json`, color style variations, and documentation-only references.
 
 ## Lumina Theme - Sun, Water, and Flora: Golden Sun, Ocean Blue, and Lush Sage Green
 
@@ -404,7 +404,9 @@ Source: `styles/colors/510-light.json`
 
 ## Lumina Full Palette - Golden Sun, Ocean Blue, and Lush Sage Green as Main Colors but also with all Named Colors
 
-Source: `styles/colors/910-default-all.json`
+Source: `src/json/colors/910-default-all.json`
+
+Documentation-only reference; not a theme style variation.
 
 ### Color palette
 

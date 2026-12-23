@@ -93,7 +93,7 @@ test( 'Accent links retain contrast on dark and light surfaces at rest', () => {
 	const root = path.join( __dirname, '..' );
 	const files = [
 		'theme.json',
-		'styles/colors/910-default-all.json',
+		'src/json/colors/910-default-all.json',
 		'styles/colors/110-elements.json',
 		'styles/colors/120-horizon.json',
 		'styles/colors/210-heritage.json',
@@ -149,7 +149,7 @@ test( 'Lightening filters keep main and accent links colorful and readable', asy
 	try {
 		const page = await browser.newPage();
 		for ( const file of [
-			'theme.json', 'styles/colors/910-default-all.json',
+			'theme.json', 'src/json/colors/910-default-all.json',
 			'styles/colors/110-elements.json', 'styles/colors/120-horizon.json',
 			'styles/colors/210-heritage.json', 'styles/colors/230-ember.json',
 			'styles/colors/310-velvet.json', 'styles/colors/320-dusk.json',
@@ -182,11 +182,11 @@ test( 'Lightening filters keep main and accent links colorful and readable', asy
 				element.style.filter = value;
 				return element.style.filter;
 			}, filter );
-			if ( [ 'theme.json', 'styles/colors/910-default-all.json', 'styles/colors/510-light.json' ].includes( file ) ) {
+			if ( [ 'theme.json', 'src/json/colors/910-default-all.json', 'styles/colors/510-light.json' ].includes( file ) ) {
 				assert.equal( filter, elementsFilter, `${ file }: use the Elements filter` );
 			}
 			const inks = [ 'highlight-alt', 'highlight-accent-alt' ];
-			if ( file === 'styles/colors/910-default-all.json' ) {
+			if ( file === 'src/json/colors/910-default-all.json' ) {
 				inks.push( 'highlight-accent-2-alt', 'highlight-accent', 'highlight-accent-2' );
 			}
 			const markup = surfaces.flatMap( ( surface ) => inks.map( ( ink ) =>
@@ -268,7 +268,8 @@ test( 'Adjusted alt surfaces preserve resting link contrast in each mode', async
 	try {
 		const page = await browser.newPage();
 		for ( const [ name, surfaces ] of cases ) {
-			const scheme = JSON.parse( fs.readFileSync( path.join( root, 'styles/colors', `${ name }.json` ), 'utf8' ) );
+			const directory = name === '910-default-all' ? 'src/json/colors' : 'styles/colors';
+			const scheme = JSON.parse( fs.readFileSync( path.join( root, directory, `${ name }.json` ), 'utf8' ) );
 			const palette = { ...basePalette, white: 'hsl(0, 0%, 100%)', ...paletteFor( scheme ) };
 			const mode = scheme.settings.custom.color.theme.mode.replace( /[_-]named$/, '' );
 			const variables = Object.entries( palette ).map( ( [ slug, color ] ) =>

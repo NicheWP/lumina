@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Title: Theme Design Tokens Reference Generator
-# Description: Generates HTML and Markdown references for selected JSON sections in theme.json and color style variations.
+# Description: Generates HTML and Markdown references for selected JSON sections in theme.json, color variations, and documentation references.
 # Parameter: Edit JSON_SECTIONS in this script to include additional JSON paths.
 # Usage:
 #   python3 ./utils/docs-theme.py
@@ -124,12 +124,12 @@ def html_table(columns, rows):
 
 
 source_files = [theme_root / "theme.json"]
-styles_dir = theme_root / "styles" / "colors"
-if styles_dir.is_dir():
-    source_files.extend(
-        path for path in sorted(styles_dir.rglob("*.json"))
-        if not any(marker in path.name for marker in ARCHIVE_MARKERS)
-    )
+for source_dir in (theme_root / "styles" / "colors", theme_root / "src" / "json" / "colors"):
+    if source_dir.is_dir():
+        source_files.extend(
+            path for path in sorted(source_dir.rglob("*.json"))
+            if not any(marker in path.name for marker in ARCHIVE_MARKERS)
+        )
 
 documents = []
 for source in source_files:
@@ -153,6 +153,7 @@ for source in source_files:
             documents.append({
                 "title": title,
                 "source": source_name,
+                "reference": source_name.startswith("src/json/"),
                 "mode": mode,
                 "path": section_path,
                 "label": label,
@@ -161,12 +162,12 @@ for source in source_files:
             })
 
 if not documents:
-    raise SystemExit("No configured JSON sections were found in theme.json or styles/colors/*.json")
+    raise SystemExit("No configured JSON sections were found in the theme, color variations, or documentation references")
 
 md_lines = [
     "# Lumina Theme Design Tokens",
     "",
-    "Generated from `theme.json` and the color style variations.",
+    "Generated from `theme.json`, color style variations, and documentation-only references.",
     "",
 ]
 html_sections = []
@@ -175,6 +176,7 @@ for document in documents:
         f"## {document['title']}",
         "",
         f"Source: `{document['source']}`",
+        *(["", "Documentation-only reference; not a theme style variation."] if document["reference"] else []),
         "",
         f"### {document['label']}",
         "",
@@ -186,13 +188,17 @@ for document in documents:
         f'<span class="badge">{html.escape(str(document["mode"]))}</span>'
         if document["mode"] else ""
     )
+    reference_label = (
+        '\n                    <p class="source">Documentation-only reference; not a theme style variation.</p>'
+        if document["reference"] else ""
+    )
     section_html = html_table(document["columns"], document["rows"])
     html_sections.append(f"""
         <section class="scheme">
             <div class="scheme-heading">
                 <div>
                     <h2>{html.escape(str(document["title"]))}</h2>
-                    <p class="source">Source: <code>{html.escape(document["source"])}</code></p>
+                    <p class="source">Source: <code>{html.escape(document["source"])}</code></p>{reference_label}
                 </div>
                 {mode_badge}
             </div>
@@ -244,7 +250,7 @@ html_document = f"""<!DOCTYPE html>
     <main>
         <header>
             <h1>Lumina Theme Design Tokens</h1>
-            <p class="intro">Generated reference for selected JSON sections in the base theme and color style variations.</p>
+            <p class="intro">Generated reference for selected JSON sections in the base theme, color style variations, and documentation-only references.</p>
             <a href="../index.html">&larr; Back to Documentation Portal</a>
         </header>
         {''.join(html_sections)}

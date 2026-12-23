@@ -27,11 +27,11 @@ npm run docs:scripts
 python3 ./utils/docs-templates.py
 npm run docs:templates
 ``` | `utils/docs-templates.py` |
-| **`docs-theme.py`** | `Python` | **Theme Design Tokens Reference Generator**<br>Generates HTML and Markdown references for selected JSON sections in theme.json and color style variations.<br><br>**Options & Parameters:**<br>• Edit JSON_SECTIONS in this script to include additional JSON paths.<br><br>**Usage:**<br>```bash
+| **`docs-theme.py`** | `Python` | **Theme Design Tokens Reference Generator**<br>Generates HTML and Markdown references for selected JSON sections in theme.json, color variations, and documentation references.<br><br>**Options & Parameters:**<br>• Edit JSON_SECTIONS in this script to include additional JSON paths.<br><br>**Usage:**<br>```bash
 python3 ./utils/docs-theme.py
 npm run docs:theme
 ``` | `utils/docs-theme.py` |
-| **`docs-variables.py`** | `Python` | **Custom CSS Variables Specification Generator**<br>Scans theme.json, style variations, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/theme/variables.html and docs/theme/variables.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
+| **`docs-variables.py`** | `Python` | **Custom CSS Variables Specification Generator**<br>Scans theme.json, style variations, documentation references, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/theme/variables.html and docs/theme/variables.md.<br><br>**Options & Parameters:**<br>• No arguments required; run directly or through npm.<br><br>**Usage:**<br>```bash
 python3 ./utils/docs-variables.py
 npm run docs:variables
 ``` | `utils/docs-variables.py` |

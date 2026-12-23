@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Title: Custom CSS Variables Specification Generator
-# Description: Scans theme.json, style variations, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/theme/variables.html and docs/theme/variables.md.
+# Description: Scans theme.json, style variations, documentation references, SCSS, PHP, and JavaScript to generate the custom-property reference in docs/theme/variables.html and docs/theme/variables.md.
 # Parameter: No arguments required; run directly or through npm.
 # Usage:
 #   python3 ./utils/docs-variables.py
@@ -23,6 +23,7 @@ def camel_to_kebab(s):
 
 json_vars = {}
 variation_vars = {}
+reference_vars = {}
 file_refs = {}
 
 def add_ref(var_name, file_path, line_num, fallback="None", ref_type="SCSS"):
@@ -45,7 +46,7 @@ var_custom_regex = re.compile(r'--wp--custom--[a-zA-Z0-9\-_]+')
 var_slug_regex = re.compile(r'var:custom\|([a-zA-Z0-9\|_\-]+)')
 
 # 1. Flatten settings.custom across theme.json and style variation files
-def scan_json_file(fpath, rel_path):
+def scan_json_file(fpath, rel_path, documentation_only=False):
     try:
         with open(fpath, 'r', encoding='utf-8') as f:
             content = f.read()
@@ -68,6 +69,9 @@ def scan_json_file(fpath, rel_path):
                         val_str = str(v)
                         if rel_path == "theme.json":
                             json_vars[new_prefix] = val_str
+                        elif documentation_only:
+                            if new_prefix not in reference_vars:
+                                reference_vars[new_prefix] = f"{val_str} ({os.path.basename(rel_path)})"
                         else:
                             if new_prefix not in variation_vars:
                                 variation_vars[new_prefix] = f"{val_str} ({os.path.basename(rel_path)})"
@@ -90,14 +94,17 @@ theme_json_path = os.path.join(theme_root, "theme.json")
 if os.path.exists(theme_json_path):
     scan_json_file(theme_json_path, "theme.json")
 
-styles_dir = os.path.join(theme_root, "styles")
-if os.path.exists(styles_dir):
-    for root, _, files in os.walk(styles_dir):
-        for file in sorted(files):
-            if file.endswith('.json') and not ('-SAVE-' in file or '_SAVE_' in file or '-not-used' in file):
-                fpath = os.path.join(root, file)
-                rel_path = os.path.relpath(fpath, theme_root)
-                scan_json_file(fpath, rel_path)
+for source_dir, documentation_only in (
+    (os.path.join(theme_root, "styles"), False),
+    (os.path.join(theme_root, "src", "json"), True),
+):
+    if os.path.exists(source_dir):
+        for root, _, files in os.walk(source_dir):
+            for file in sorted(files):
+                if file.endswith('.json') and not ('-SAVE-' in file or '_SAVE_' in file or '-not-used' in file):
+                    fpath = os.path.join(root, file)
+                    rel_path = os.path.relpath(fpath, theme_root)
+                    scan_json_file(fpath, rel_path, documentation_only)
 
 # 2. Parse SCSS Files
 scss_dir = os.path.join(theme_root, "src", "scss")
@@ -253,7 +260,7 @@ def resolve_ultimate_fallback(var_name, visited=None):
     return "None"
 
 # 5. Consolidate and write documentation outputs
-all_var_names = sorted(list(set(list(json_vars.keys()) + list(variation_vars.keys()) + list(file_refs.keys()))))
+all_var_names = sorted(list(set(list(json_vars.keys()) + list(variation_vars.keys()) + list(reference_vars.keys()) + list(file_refs.keys()))))
 
 var_records = []
 for var_name in all_var_names:
@@ -261,6 +268,8 @@ for var_name in all_var_names:
         json_val = json_vars[var_name]
     elif var_name in variation_vars:
         json_val = f"*(Style Variation)* {variation_vars[var_name]}"
+    elif var_name in reference_vars:
+        json_val = f"*(Documentation reference)* {reference_vars[var_name]}"
     else:
         json_val = "*Not in theme.json*"
 
@@ -286,6 +295,7 @@ for var_name in all_var_names:
 # Write variables.md
 with open(md_file, 'w', encoding='utf-8') as f:
     f.write("# Lumina Theme Architecture: Custom CSS Variables\n\n")
+    f.write("Files under `src/json/` are documentation-only references, not theme style variations.\n\n")
     f.write("| CSS Variable | `theme.json` Value | SCSS Fallback | File References |\n")
     f.write("| :--- | :--- | :--- | :--- |\n")
     for r in var_records:
@@ -342,6 +352,7 @@ html_content = f"""<!DOCTYPE html>
 	<div class="container">
 		<header>
 			<h1>Lumina Custom CSS Variables</h1>
+			<p>Files under <code>src/json/</code> are documentation-only references, not theme style variations.</p>
 			<a href="../index.html">&larr; Back to Documentation Portal</a>
 		</header>
 		<table>

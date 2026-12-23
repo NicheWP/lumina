@@ -57,8 +57,8 @@
     "watch:docs-patterns": "onchange -k -d 500 \"patterns/**/*.php\" -- npm run docs:patterns",
     "watch:docs-parts": "onchange -k -d 500 \"parts/*.html\" -- npm run docs:parts",
     "watch:docs-templates": "onchange -k -d 500 \"templates/*.html\" -- npm run docs:templates",
-    "watch:docs-variables": "onchange -k -d 500 \"theme.json\" \"styles/**/*.json\" \"src/scss/**/*.scss\" \"inc/images.php\" \"utils/docs-variables.py\" -- npm run docs:variables",
-    "watch:docs-theme": "onchange -k -d 500 \"theme.json\" \"styles/colors/**/*.json\" \"utils/docs-theme.py\" -- npm run docs:theme",
+    "watch:docs-variables": "onchange -k -d 500 \"theme.json\" \"styles/**/*.json\" \"src/json/**/*.json\" \"src/scss/**/*.scss\" \"inc/images.php\" \"utils/docs-variables.py\" -- npm run docs:variables",
+    "watch:docs-theme": "onchange -k -d 500 \"theme.json\" \"styles/colors/**/*.json\" \"src/json/colors/**/*.json\" \"utils/docs-theme.py\" -- npm run docs:theme",
     "watch:docs-scripts": "onchange -k -d 500 \"utils/*\" -- npm run docs:scripts",
     "watch:docs": "concurrently --names \"PHP,SCSS,PTRN,PRTS,TMPL,VARS,THEME,UTIL\" -c \"yellow,cyan,green,magenta,blue,red,cyan,white\" \"npm run watch:docs-php\" \"npm run watch:docs-scss\" \"npm run watch:docs-patterns\" \"npm run watch:docs-parts\" \"npm run watch:docs-templates\" \"npm run watch:docs-variables\" \"npm run watch:docs-theme\" \"npm run watch:docs-scripts\"",
 

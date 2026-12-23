@@ -35,7 +35,8 @@ Lumina's color schemes offer distinct expressions of the theme's visual identity
 * **Low Tide (dark):** Deep water, gray stone, and glistening sand suggest a dramatic shoreline after the tide recedes.
 * **Zinc (dark):** Machined metal and gunmetal tones give the palette a restrained, industrial character.
 * **Light (high-key):** Soft linen amber, ocean slate, and sage linen create an airy, luminous treatment.
-* **Lumina Full Palette:** A broad starting palette that exposes the theme's wider range of named colors and semantic roles.
+
+The **Lumina Full Palette** is a documentation-only reference for the theme's wider range of named colors and semantic roles, not an available style variation.
 
 The Lumina Colors Engine and its semantic color registry connect each color role to theme-authored treatments for body text, headings, and links. This gives the theme author control over intended contrast relationships and supports accessible, coherent defaults. Creators should still check contrast when they customize colors and content; the engine does not guarantee WCAG compliance for every possible combination.
 
