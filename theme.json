@@ -1070,7 +1070,7 @@
 		},
 		{
 			"name": "header-centered-nav-fixed",
-			"title": "Fixed header with centered navigation",
+			"title": "Fixed header with centered navigation only",
 			"area": "header"
 		},		
 		{
@@ -1080,7 +1080,7 @@
 		},
 		{
 			"name": "header-logo-fixed",
-			"title": "Fixed header with logo",
+			"title": "Fixed header with logo (no site title)",
 			"area": "header"
 		},
 		{
@@ -1090,7 +1090,7 @@
 		},
 		{
 			"name": "header-fluid",
-			"title": "Fluid header",
+			"title": "Fluid header (not fixed)",
 			"area": "header"
 		},
 		{
