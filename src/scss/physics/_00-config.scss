@@ -298,6 +298,18 @@ $lumina-timing: 		 var(--wp--custom--animation--duration--short, 250ms) var(--wp
 /// @type Transition
 $lumina-timing-medium: 	 var(--wp--custom--animation--duration--medium, 500ms) var(--wp--custom--animation--timing-function, cubic-bezier(0.4, 0, 0.2, 1));
 
+/// Button hover targets shared by block styles and physics.
+///
+/// @group Physics Configuration
+/// @type String
+$button-hover-targets: ".wp-block-button__link, .wp-element-button, input[type='submit']";
+
+/// Button hover transitions combined with physics transitions when needed.
+///
+/// @group Physics Configuration
+/// @type List
+$button-hover-transitions: background-image 0.15s ease, background-color 0.15s ease, filter 0.2s ease, opacity 0.15s ease;
+
 // ==========================================================================
 // 00.3.3 CARDS, OBJECTS, IMAGES, BUTTONS
 // ==========================================================================

@@ -418,18 +418,18 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 	}
 }
 
-/// Applies footer link hover and keyboard-focus highlight actions inside footer contexts.
+/// Applies footer navigation hover and keyboard-focus highlight actions.
 ///
 /// @group Colors Logic
 /// @param {String} $selectors - Container selector string
 /// @param {String} $footer - Action mode ('hover-highlight', 'hover-highlight-alt')
-/// @output Generates scoped footer link hover and focus ink rules
+/// @output Generates scoped footer navigation hover and focus ink rules
 @mixin apply-footer-action($selectors, $footer) {
 
 	@if $footer == 'hover-highlight' {
 		:where(#{$selectors}:is(.site-footer, .footer-info)) {
 
-			&:is(.site-footer, .footer-info) :where(a:not(.wp-element-button, .wp-block-social-link-anchor)):is(:hover, :focus-visible),
+			// &:is(.site-footer, .footer-info) :where(a:not(.wp-element-button, .wp-block-social-link-anchor)):is(:hover, :focus-visible),
 			.wp-block-navigation .wp-block-navigation-item__content:is(:hover, :focus-visible) {
 
 				@extend %engine-link-highlight;
@@ -439,7 +439,7 @@ $excluded-links: ".wp-element-button, .wp-block-social-link-anchor, .wp-block-na
 	} @else if $footer == 'hover-highlight-alt' {
 		:where(#{$selectors}:is(.site-footer, .footer-info)) {
 
-			&:is(.site-footer, .footer-info) :where(a:not(.wp-element-button, .wp-block-social-link-anchor)):is(:hover, :focus-visible),
+			// &:is(.site-footer, .footer-info) :where(a:not(.wp-element-button, .wp-block-social-link-anchor)):is(:hover, :focus-visible),
 			.wp-block-navigation .wp-block-navigation-item__content:is(:hover, :focus-visible) {
 
 				@extend %engine-link-highlight-alt;

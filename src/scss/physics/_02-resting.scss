@@ -1106,6 +1106,14 @@
         box-shadow config.$lumina-timing, 
         outline config.$lumina-timing;
 
+	&:is(#{config.$button-hover-targets}) {
+		transition:
+			transform config.$lumina-timing,
+			box-shadow config.$lumina-timing,
+			outline config.$lumina-timing,
+			#{config.$button-hover-transitions};
+	}
+
 	// Start in place
     transform: translateY(0) scale(1);
     

@@ -35,8 +35,9 @@ if ( ! function_exists( 'lumina_theme_support' ) ) :
 
 		// Wide images: 16:9 and slim 16:4.5
 		add_image_size( 'cropped-large', $wide_size, round( 9 / 16 * $wide_size ), true );
-		set_post_thumbnail_size( $wide_size, round( 9 / 16 * $wide_size ), true );
 		add_image_size( 'cropped-slim', $wide_size, round( 4.5 / 16 * $wide_size ), true );
+
+		set_post_thumbnail_size( $wide_size, round( 9 / 16 * $wide_size ), true );
 
 		// Narrow image: 16/9
 		add_image_size( 'cropped-thumbnail', $content_size, round( 9 / 16 * $content_size ), true );
@@ -44,11 +45,11 @@ if ( ! function_exists( 'lumina_theme_support' ) ) :
 		// Enqueue global styles needed for the editor iframe.
 		add_theme_support( 'editor-styles' );
 
+		// Editor styles. Note: The editor can preview a named scheme before it is saved.
 		$editor_styles = array(
 			'assets/css/theme-styles.css',
 			'assets/css/theme-light-mode.css',
 			'assets/css/theme-dark-mode.css',
-			// The editor can preview a named scheme before it is saved.
 			'assets/css/theme-named-colors.css',
 			'assets/css/theme-engine.css',
 			'assets/css/theme-editor-styles.css',
@@ -173,7 +174,7 @@ if ( ! function_exists( 'lumina_get_asset_version' ) ) :
 	}
 endif;
 
-// ENQUEUE SCRIPTS
+// ENQUEUE STYLES AND SCRIPTS
 add_action( 'wp_enqueue_scripts', 'lumina_load_styles', 20 );
 
 if ( ! function_exists( 'lumina_load_styles' ) ) :
@@ -240,7 +241,7 @@ if ( ! function_exists( 'lumina_load_styles' ) ) :
 	}
 endif;
 
-// INIT HOOK
+// ENQUEUE BLOCK STYLES
 add_action( 'init', 'lumina_load_block_styles', 20 );
 
 if ( ! function_exists( 'lumina_load_block_styles' ) ) :
@@ -308,7 +309,7 @@ if ( ! function_exists( 'lumina_load_block_styles' ) ) :
 	}
 endif;
 
-// TEMPLATE PART AREAS
+// ADD TEMPLATE PART AREAS
 add_filter( 'default_wp_template_part_areas', 'lumina_template_part_areas' );
 
 if ( ! function_exists( 'lumina_template_part_areas' ) ) :
@@ -349,7 +350,7 @@ if ( ! function_exists( 'lumina_template_part_areas' ) ) :
 	}
 endif;
 
-// IMAGE SIZES
+// ADD IMAGE SIZES
 add_filter( 'image_size_names_choose', 'lumina_image_sizes' );
 
 if ( ! function_exists( 'lumina_image_sizes' ) ) :
@@ -373,7 +374,7 @@ if ( ! function_exists( 'lumina_image_sizes' ) ) :
 	}
 endif;
 
-// BODY TAGS
+// ADD ANCHOR TAGS FOR SCROLL TO TOP
 add_action( 'wp_body_open', 'lumina_body_open' );
 
 if ( ! function_exists( 'lumina_body_open' ) && ! is_child_theme() ):
@@ -392,6 +393,7 @@ endif;
 /**
  * Override WordPress Core default block-template viewport meta tag for Lumina
  */
+/*
 add_action( 'wp_head', function() {
 	// 1. Unhook core's private viewport callback before priority 0 executes
 	remove_action( 'wp_head', '_block_template_viewport_meta_tag', 0 );
@@ -399,6 +401,7 @@ add_action( 'wp_head', function() {
 	// 2. Output custom viewport meta tag with safe-area support
 	echo '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />' . "\n";
 }, PHP_INT_MIN );
+*/
 
 // HELPER FOR ENQUEUE STYLES
 if ( ! function_exists( 'lumina_enqueue_style' ) ) :

@@ -252,6 +252,10 @@ $nav-link-targets: ":is(.wp-block-navigation-item__content, .wp-block-pages-list
 /* Subtle opacity transition on link label text */
 .wp-block-navigation-item__content {
 
+	.wp-block-navigation-item__label {
+		transition: opacity var(--wp--custom--animation--duration--short, 250ms) ease-in-out;
+	}
+
 	&:hover,
 	&:focus-visible,
 	&:active {

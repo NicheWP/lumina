@@ -5,6 +5,7 @@ const path = require( 'node:path' );
 const postcss = require( 'postcss' );
 const selectorParser = require( 'postcss-selector-parser' );
 const sass = require( 'sass' );
+const { chromium } = require( 'playwright' );
 
 const root = path.resolve( __dirname, '..' );
 const coreSelectors = [
@@ -77,3 +78,61 @@ for ( const [ format, css ] of styles ) {
 		}
 	} );
 }
+
+test( 'footer navigation label opacity transitions with its link color', async () => {
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	try {
+		const page = await browser.newPage();
+		for ( const [ format, css ] of styles ) {
+			await page.setContent( `
+				<style>
+					:root { --wp--custom--animation--duration--short: 800ms; }
+					a { color: rgb(20, 20, 20); transition: color 800ms ease-in-out; }
+					.site-footer a:hover, .site-footer a:focus-visible { color: rgb(0, 100, 40); }
+					${ css }
+				</style>
+				<footer class="site-footer">
+					<nav class="wp-block-navigation">
+						<a href="#" class="wp-block-navigation-item__content">
+							<span class="wp-block-navigation-item__label">Footer link</span>
+						</a>
+					</nav>
+				</footer>
+			` );
+			const link = page.locator( '.wp-block-navigation-item__content' );
+			const label = link.locator( '.wp-block-navigation-item__label' );
+			assert.equal( await label.evaluate( ( el ) => getComputedStyle( el ).opacity ), '1', format );
+			await link.hover();
+			const result = await label.evaluate( async ( el ) => {
+				await new Promise( requestAnimationFrame );
+				const animation = el.getAnimations().find( ( item ) => item.transitionProperty === 'opacity' );
+				if ( ! animation ) {
+					return null;
+				}
+				animation.pause();
+				animation.currentTime = 400;
+				return {
+					duration: animation.effect.getTiming().duration,
+					opacity: Number( getComputedStyle( el ).opacity ),
+				};
+			} );
+			assert.ok( result, `${ format }: label opacity must animate` );
+			assert.equal( result.duration, 800, `${ format }: label and link must use the same duration` );
+			assert.ok( result.opacity > 0.75 && result.opacity < 1, `${ format }: intermediate opacity` );
+			await label.evaluate( ( el ) => el.getAnimations().forEach( ( animation ) => animation.finish() ) );
+			assert.equal( await label.evaluate( ( el ) => getComputedStyle( el ).opacity ), '0.75', format );
+			await page.mouse.move( 0, 0 );
+			await page.waitForTimeout( 850 );
+			await link.focus();
+			assert.ok( await label.evaluate( ( el ) =>
+				el.getAnimations().some( ( item ) => item.transitionProperty === 'opacity' )
+			), `${ format }: keyboard focus must animate opacity` );
+		}
+	} finally {
+		await browser.close();
+	}
+} );

@@ -203,6 +203,9 @@
 }
 
 /* Subtle opacity transition on link label text */
+.wp-block-navigation-item__content .wp-block-navigation-item__label {
+  transition: opacity var(--wp--custom--animation--duration--short, 250ms) ease-in-out;
+}
 .wp-block-navigation-item__content:hover .wp-block-navigation-item__label, .wp-block-navigation-item__content:focus-visible .wp-block-navigation-item__label, .wp-block-navigation-item__content:active .wp-block-navigation-item__label {
   opacity: var(--wp--custom--color--link--hover-opacity, 0.75);
 }

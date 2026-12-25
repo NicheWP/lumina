@@ -296,6 +296,16 @@ input[type=file]::file-selector-button {
   margin-inline-end: var(--wp--preset--spacing--20, 5px);
 }
 
+/* Solid button hover overlay */
+.wp-block-button:not(.is-style-outline, [class*=is-style-button-outline], .is-style-glass, .is-style-glass-frosted, .is-style-glass-dark) :is(.wp-block-button__link, .wp-element-button, input[type=submit]):not([class*=-gradient-background]):is(:hover, :focus-visible, :active),
+:is(input[type=button],
+input[type=submit][class*=button],
+input[type=submit][class*=submit],
+input[type=reset][class*=button]):not(.wp-element-button):not(:where(.wp-block-button *)):is(:hover, :focus-visible, :active),
+input[type=file]:is(:hover, :focus-visible, :active)::file-selector-button {
+  background-image: linear-gradient(rgba(0, 0, 0, var(--wp--custom--color--button--hover-overlay-opacity, 0.15)), rgba(0, 0, 0, var(--wp--custom--color--button--hover-overlay-opacity, 0.15)));
+}
+
 /* 5. Outline Inheritance Rules */
 .is-style-outline > .wp-element-button, .is-style-outline > .wp-block-button__link, [class*=is-style-button-outline-] > .wp-element-button, [class*=is-style-button-outline-] > .wp-block-button__link {
   color: inherit;

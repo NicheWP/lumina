@@ -25,8 +25,8 @@
 | **Post with featured cover image** | `single-featured-cover` | `Custom (post)` | Custom layout template assigned to post. |
 | **Post with featured image and right sidebar** | `single-featured-image-sidebar-right` | `Custom (post)` | Custom layout template assigned to post. |
 | **Post with featured image** | `single-featured-image` | `Custom (post)` | Custom layout template assigned to post. |
-| **Post with media and text hero** | `single-hero-banner` | `Custom (post)` | Custom layout template assigned to post. |
 | **Post with media and text hero and right sidebar** | `single-hero-sidebar-right` | `Custom (post)` | Custom layout template assigned to post. |
+| **Post with media and text hero** | `single-hero` | `Custom (post)` | Custom layout template assigned to post. |
 | **Post without featured image or top metadata** | `single-noimage-notopmeta` | `Custom (post)` | Custom layout template assigned to post. |
 | **Post without featured image** | `single-noimage` | `Custom (post)` | Custom layout template assigned to post. |
 | **Post without title** | `single-notitle` | `Custom (post)` | Custom layout template assigned to post. |

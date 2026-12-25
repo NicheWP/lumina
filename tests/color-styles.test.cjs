@@ -97,6 +97,183 @@ test( 'link actions distinguish fixed highlight colors from filters', async () =
 	}
 } );
 
+test( 'button hover filters and opacity transition alongside physics effects', async () => {
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	try {
+		const page = await browser.newPage();
+		for ( const format of [ 'source', 'ltr', 'rtl' ] ) {
+			const readCss = ( name ) => format === 'source'
+				? sass.compile( path.join( root, `src/scss/${ name }.scss` ), {
+					loadPaths: [ path.join( root, 'node_modules' ) ],
+				} ).css
+				: fs.readFileSync( path.join( root, `assets/css/${ name }${ format === 'rtl' ? '-rtl' : '' }.css` ), 'utf8' );
+			const css = [ 'blocks/buttons_hover', 'theme-styles', 'theme-engine', 'theme-interactions' ]
+				.map( readCss ).join( '\n' );
+			await page.setContent( `
+				<style>
+					${ css }
+					.wp-block-button a:hover { opacity: 0.75; }
+				</style>
+				<div class="wp-block-buttons">
+					<div class="wp-block-button">
+						<a href="#" class="wp-block-button__link wp-element-button has-demo-gradient-background">Gradient</a>
+					</div>
+				</div>
+			` );
+			const link = page.locator( '.wp-block-button__link' );
+			await link.hover();
+			const result = await link.evaluate( async ( element ) => {
+				await new Promise( requestAnimationFrame );
+				const animations = element.getAnimations();
+				const filter = animations.find( ( item ) => item.transitionProperty === 'filter' );
+				const opacity = animations.find( ( item ) => item.transitionProperty === 'opacity' );
+				if ( ! filter || ! opacity ) {
+					return null;
+				}
+				filter.pause();
+				opacity.pause();
+				filter.currentTime = 100;
+				opacity.currentTime = 75;
+				const style = getComputedStyle( element );
+				return {
+					filter: style.filter,
+					opacity: Number( style.opacity ),
+					filterDuration: filter.effect.getTiming().duration,
+					opacityDuration: opacity.effect.getTiming().duration,
+					transitionProperties: style.transitionProperty,
+				};
+			} );
+			assert.ok( result, `${ format }: both filter and opacity must animate` );
+			assert.equal( result.filterDuration, 200, format );
+			assert.equal( result.opacityDuration, 150, format );
+			const brightness = Number( /brightness\(([\d.]+)\)/.exec( result.filter )?.[ 1 ] );
+			assert.ok( brightness > 1 && brightness < 1.12, `${ format }: intermediate brightness` );
+			assert.ok( result.opacity > 0.75 && result.opacity < 1, `${ format }: intermediate opacity` );
+			assert.match( result.transitionProperties, /transform/ );
+			assert.match( result.transitionProperties, /box-shadow/ );
+		}
+	} finally {
+		await browser.close();
+	}
+} );
+
+test( 'standalone form controls and comment buttons use the solid hover overlay', async () => {
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	try {
+		const page = await browser.newPage();
+		for ( const [ format, styles ] of Object.entries( styleSets ) ) {
+			await page.setContent( `
+				<style>
+					:root { --wp--custom--color--button--hover-overlay-opacity: 0.42; }
+					${ styles[ 'theme-styles' ] }
+					* { transition: none !important; }
+				</style>
+				<input id="button" type="button" value="Button">
+				<input id="submit" class="button" type="submit" value="Submit">
+				<input id="reset" class="button" type="reset" value="Reset">
+				<input id="file" type="file">
+				<div class="wp-block-post-comments-form">
+					<p class="form-submit wp-block-button"><input id="comment" class="wp-block-button__link wp-element-button" type="submit" value="Post Comment"></p>
+				</div>
+				<div class="wp-block-button"><a id="solid" class="wp-block-button__link" href="#">Solid</a></div>
+				<div class="wp-block-button is-style-outline"><a id="outline" class="wp-block-button__link" href="#">Outline</a></div>
+				<div class="wp-block-button is-style-glass"><a id="glass" class="wp-block-button__link" href="#">Glass</a></div>
+				<div class="wp-block-button"><a id="gradient" class="wp-block-button__link has-primary-gradient-background" href="#">Gradient</a></div>
+			` );
+			for ( const id of [ 'button', 'submit', 'reset', 'file', 'comment', 'solid', 'outline', 'glass', 'gradient' ] ) {
+				const element = page.locator( `#${ id }` );
+				const image = () => element.evaluate( ( el ) =>
+					getComputedStyle( el, el.id === 'file' ? '::file-selector-button' : null ).backgroundImage
+				);
+				await page.mouse.move( 0, 0 );
+				assert.equal( await image(), 'none', `${ format } ${ id } resting` );
+				await element.hover();
+				if ( [ 'outline', 'glass', 'gradient' ].includes( id ) ) {
+					assert.equal( await image(), 'none', `${ format } ${ id } hover` );
+				} else {
+					assert.match( await image(), /linear-gradient.*0\.42/, `${ format } ${ id } hover` );
+				}
+			}
+			await page.mouse.move( 0, 0 );
+			await page.locator( '#comment' ).focus();
+			assert.equal( await page.locator( '#comment' ).evaluate( ( el ) => el.matches( ':focus-visible' ) ), true );
+			assert.match( await page.locator( '#comment' ).evaluate( ( el ) => getComputedStyle( el ).backgroundImage ), /linear-gradient.*0\.42/, `${ format } comment focus` );
+		}
+	} finally {
+		await browser.close();
+	}
+} );
+
+test( 'footer highlights navigation without overriding ordinary link hover colors', async () => {
+	const options = { headless: true };
+	if ( process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ) {
+		options.channel = process.env.PLAYWRIGHT_CHROMIUM_CHANNEL;
+	}
+	const browser = await chromium.launch( options );
+	try {
+		const page = await browser.newPage();
+		for ( const [ format, styles ] of Object.entries( styleSets ) ) {
+			for ( const [ mode, container, surface, highlight ] of [
+				[ 'theme-light-mode', 'footer-info', 'primary-dark-alt', 'rgb(220, 230, 240)' ],
+				[ 'theme-light-mode', 'site-footer', 'white', 'rgb(40, 50, 60)' ],
+				[ 'theme-dark-mode', 'site-footer', 'secondary', 'rgb(220, 230, 240)' ],
+			] ) {
+				await page.setContent( `
+					<style>
+						:root {
+							--wp--preset--color--highlight: rgb(220, 230, 240);
+							--wp--preset--color--highlight-alt: rgb(40, 50, 60);
+						}
+						a { color: rgb(10, 20, 30); }
+						:root :where(a:hover, a:focus-visible) { color: rgb(30, 60, 90); }
+						.wp-block-navigation a { color: inherit; }
+						${ styles[ 'theme-styles' ] }
+						${ styles[ 'theme-light-mode' ] }
+						${ styles[ 'theme-dark-mode' ] }
+						* { transition: none !important; }
+					</style>
+					<body class="${ mode }">
+						<div class="${ container } has-${ surface }-background-color">
+							<a id="ordinary" href="#">Ordinary</a>
+							<div class="wp-block-navigation"><a id="navigation" class="wp-block-navigation-item__content" href="#">Navigation</a></div>
+						</div>
+						<div class="has-${ surface }-background-color"><a id="comparison" href="#">Comparison</a></div>
+					</body>
+				` );
+				for ( const state of [ 'hover', 'focus' ] ) {
+					const color = async ( id ) => {
+						const link = page.locator( `#${ id }` );
+						await page.mouse.move( 0, 0 );
+						await link.blur();
+						if ( state === 'hover' ) {
+							await link.hover();
+						} else {
+							await link.focus();
+							assert.equal( await link.evaluate( ( el ) => el.matches( ':focus-visible' ) ), true );
+						}
+						const result = await link.evaluate( ( el ) => getComputedStyle( el ).color );
+						await link.blur();
+						return result;
+					};
+					const ordinary = await color( 'ordinary' );
+					assert.equal( ordinary, await color( 'comparison' ), `${ format } ${ surface } ordinary ${ state }` );
+					assert.equal( await color( 'navigation' ), highlight, `${ format } ${ surface } navigation ${ state }` );
+				}
+			}
+		}
+	} finally {
+		await browser.close();
+	}
+} );
+
 for ( const [ format, styles ] of Object.entries( styleSets ) ) {
 	test( `only semantic gradients have specific color rules (${ format })`, () => {
 		for ( const form of [ 'class', 'inline' ] ) {

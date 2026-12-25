@@ -1432,7 +1432,7 @@
 			"postTypes": ["post"]
 		},
 		{
-			"name": "single-hero-banner",
+			"name": "single-hero",
 			"title": "Post with media and text hero",
 			"postTypes": ["post"]
 		},
