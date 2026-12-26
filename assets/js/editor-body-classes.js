@@ -5,11 +5,14 @@
 
 	let canvasBody = null;
 	let scheduled = false;
-	let mode = window.luminaEditorBodyClasses.includes( 'theme-very-light-mode' )
+	const initialBodyClasses = Array.isArray( window.luminaEditorBodyClasses )
+		? window.luminaEditorBodyClasses
+		: [];
+	let mode = initialBodyClasses.includes( 'theme-very-light-mode' )
 		? 'very-light'
-		: window.luminaEditorBodyClasses.includes( 'theme-dark-mode' ) ? 'dark' : 'light';
-	let scheme = window.luminaEditorBodyClasses.find( ( name ) => name.startsWith( 'color-scheme-' ) );
-	let background = window.luminaEditorBodyClasses.find(
+		: initialBodyClasses.includes( 'theme-dark-mode' ) ? 'dark' : 'light';
+	let scheme = initialBodyClasses.find( ( name ) => name.startsWith( 'color-scheme-' ) );
+	let background = initialBodyClasses.find(
 		( name ) => name === 'is-dark-background' || name === 'is-light-background'
 	);
 	const trackBackground = Boolean( background );
@@ -115,22 +118,31 @@
 			( node.tagName === 'STYLE' || node.querySelector( 'style' ) );
 	}
 
-	// Global style previews update the canvas styles asynchronously.
+	// Global style previews update <style> nodes in head or body asynchronously.
 	new MutationObserver( ( mutations ) => {
+		let shouldSync = false;
 		for ( const mutation of mutations ) {
 			if ( mutation.target === document.documentElement ) {
 				updateBody();
 			}
 			if (
-				mutation.target.nodeName === 'STYLE' ||
-				mutation.target.parentNode?.nodeName === 'STYLE' ||
-				Array.from( mutation.addedNodes ).some( containsStyle ) ||
-				Array.from( mutation.removedNodes ).some( containsStyle )
+				! shouldSync && (
+					mutation.target.nodeName === 'STYLE' ||
+					mutation.target.parentNode?.nodeName === 'STYLE' ||
+					Array.from( mutation.addedNodes ).some( containsStyle ) ||
+					Array.from( mutation.removedNodes ).some( containsStyle )
+				)
 			) {
-				scheduleSync();
+				shouldSync = true;
 			}
+		}
+		if ( shouldSync ) {
+			scheduleSync();
 		}
 	} ).observe( document.documentElement, { childList: true, characterData: true, subtree: true } );
 	updateClasses();
 	updateBody();
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', updateBody, { once: true } );
+	}
 } )();

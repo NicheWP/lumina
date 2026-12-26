@@ -60,8 +60,11 @@
 					// Floating header overlays hero: Cover starts at Y=0 and needs FULL 100vh
 					headerOffsetForCover = 0;
 
-					var computedTop = getComputedStyle(wrapper[0]).getPropertyValue('--header-top-offset').trim();
-					var floatingOffset = parseFloat(computedTop) || 24;
+					var computedMarginTop = parseFloat(getComputedStyle(wrapper[0]).marginTop);
+					var computedOffsetVar = parseFloat(getComputedStyle(wrapper[0]).getPropertyValue('--header-top-offset'));
+					var floatingOffset = !Number.isNaN(computedMarginTop) && computedMarginTop > 0
+						? computedMarginTop
+						: (!Number.isNaN(computedOffsetVar) ? computedOffsetVar : 24);
 					topOffset = physicalHeight + floatingOffset + adminBarHeight;
 				}
 			} else {
@@ -75,9 +78,17 @@
 			document.body.style.setProperty('--wp--custom--header--offset', headerOffsetForCover + 'px');
 		}
 
-		// Run once on load and update on window resize / orientation change
+		// Run once on load and update on window load / resize / orientation change / header resize
 		updateHeaderHeight();
-		$(window).on('resize orientationchange', updateHeaderHeight);
+		$(window).on('load resize orientationchange', updateHeaderHeight);
+
+		if (window.ResizeObserver) {
+			var headerWrapperEl = $('.wp-site-blocks > :first-child');
+			var observedHeader = headerWrapperEl.find('.site-header').get(0) || headerWrapperEl.filter('.site-header').get(0);
+			if (observedHeader) {
+				new ResizeObserver(updateHeaderHeight).observe(observedHeader);
+			}
+		}
 		
 		// 4. Core Scroll Engine
 		function scrollToTarget(target, animate) {
@@ -99,9 +110,14 @@
 			var calculated = minDuration + (distance * 0.45);
 			var duration = Math.min(maxDuration, Math.max(minDuration, calculated));
 
-			$('html, body').animate({
-				scrollTop: destination
-			}, duration, 'luminaSmooth');
+			$('html, body')
+				.stop(true)
+				.one('wheel mousewheel touchmove DOMMouseScroll mousedown', function() {
+					$('html, body').stop(true);
+				})
+				.animate({
+					scrollTop: destination
+				}, duration, 'luminaSmooth');
 		}
 
 		function getHashTarget(hash) {
@@ -154,14 +170,18 @@
 		}
 
 		function isSamePageLink(link) {
-			var currentUrl = new URL(window.location.href);
-			var linkUrl = new URL(link.href, currentUrl.href);
-			linkUrl.hash = '';
-			currentUrl.hash = '';
+			try {
+				var currentUrl = new URL(window.location.href);
+				var linkUrl = new URL(link.href, currentUrl.href);
+				linkUrl.hash = '';
+				currentUrl.hash = '';
 
-			return linkUrl.origin === currentUrl.origin
-				&& normalizePathname(linkUrl.pathname) === normalizePathname(currentUrl.pathname)
-				&& linkUrl.search === currentUrl.search;
+				return linkUrl.origin === currentUrl.origin
+					&& normalizePathname(linkUrl.pathname) === normalizePathname(currentUrl.pathname)
+					&& linkUrl.search === currentUrl.search;
+			} catch (error) {
+				return false;
+			}
 		}
 
 		links.click(function(event) {

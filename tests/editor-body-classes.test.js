@@ -109,6 +109,61 @@ test( 'initializes the editor in very-light mode without a light-mode class', as
 	expect( classes.contains( 'theme-dark-mode' ) ).toBe( false );
 } );
 
+test.each( [ 'light', 'dark' ] )(
+	'adds the initial %s mode when the canvas body is created later',
+	async ( initialMode ) => {
+		const iframe = document.createElement( 'iframe' );
+		document.body.appendChild( iframe );
+		const canvas = iframe.contentWindow;
+		canvas.document.body.remove();
+		canvas.luminaEditorBodyClasses = [
+			`theme-${ initialMode }-mode`,
+			'color-scheme-elements',
+		];
+		canvas.eval( script );
+
+		const body = canvas.document.createElement( 'body' );
+		canvas.document.documentElement.appendChild( body );
+		await waitForStyles();
+		expect( body.classList.contains( `theme-${ initialMode }-mode` ) ).toBe( false );
+
+		body.className = 'block-editor-iframe__body editor-styles-wrapper';
+		await waitForStyles();
+		expect( body.classList.contains( `theme-${ initialMode }-mode` ) ).toBe( true );
+		expect( body.classList.contains( 'color-scheme-elements' ) ).toBe( true );
+		expect( body.classList.contains( `theme-${ initialMode === 'light' ? 'dark' : 'light' }-mode` ) ).toBe( false );
+	}
+);
+
+test.each( [
+	[ 'light', 'dark' ],
+	[ 'dark', 'light' ],
+] )(
+	'updates iframe classes from %s to %s when preview styles change in the body',
+	async ( initialMode, previewMode ) => {
+		const { canvas } = createCanvas( false, initialMode );
+		await waitForStyles();
+		const body = canvas.document.body;
+		const style = canvas.document.createElement( 'style' );
+		setThemeStyles( style, previewMode, 'low-tide', 'rgb(33, 45, 59)' );
+		body.appendChild( style );
+		await waitForStyles();
+
+		expect( body.classList.contains( `theme-${ previewMode }-mode` ) ).toBe( true );
+		expect( body.classList.contains( `theme-${ initialMode }-mode` ) ).toBe( false );
+		expect( body.classList.contains( 'color-scheme-low-tide' ) ).toBe( true );
+
+		setThemeStyles( style, initialMode, 'elements', 'rgb(249, 247, 246)' );
+		await waitForStyles();
+		expect( body.classList.contains( `theme-${ initialMode }-mode` ) ).toBe( true );
+		expect( body.classList.contains( `theme-${ previewMode }-mode` ) ).toBe( false );
+		expect( body.classList.contains( 'color-scheme-elements' ) ).toBe( true );
+
+		style.remove();
+		await waitForStyles();
+	}
+);
+
 test( 'preserves WordPress dark-theme class and handles canvas body replacement', async () => {
 	const { canvas } = createCanvas();
 	await waitForStyles();

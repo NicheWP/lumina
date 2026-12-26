@@ -36,12 +36,12 @@
 | **Footer with site motto, social icons, and site info** | `footer-motto-social-site` | `footer` | Structural template part component. |
 | **Footer with colored social icons, map, and contact info** | `footer-social-map-static` | `footer` | Structural template part component. |
 | **Footer wrapper** | `footer` | `uncategorized` | Structural template part component. |
-| **Fixed header with centered navigation** | `header-centered-nav-fixed` | `header` | Structural template part component. |
+| **Fixed header with centered navigation only** | `header-centered-nav-fixed` | `header` | Structural template part component. |
 | **Colored fixed header** | `header-colored-fixed` | `header` | Structural template part component. |
 | **Dark fixed header** | `header-dark-fixed` | `header` | Structural template part component. |
 | **Fixed header** | `header-fixed` | `header` | Structural template part component. |
-| **Fluid header** | `header-fluid` | `header` | Structural template part component. |
-| **Fixed header with logo** | `header-logo-fixed` | `header` | Structural template part component. |
+| **Fluid header (not fixed)** | `header-fluid` | `header` | Structural template part component. |
+| **Fixed header with logo (no site title)** | `header-logo-fixed` | `header` | Structural template part component. |
 | **Header wrapper** | `header` | `uncategorized` | Structural template part component. |
 | **Home title** | `home-title` | `title` | Structural template part component. |
 | **Jetpack sharing buttons** | `jetpack-sharing` | `content` | Structural template part component. |
